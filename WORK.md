@@ -5,6 +5,20 @@ this_file: WORK.md
 
 Earlier entries are in the git history of this file.
 
+## 2026-11-24: Documentation theme
+
+- Adopted fly-january 0.1.1 with `chrome: none`. The local build and CI use
+  `src_docs/mkdocs.yml`. The tracked Pages output is in `docs/`.
+- Kept the combined print guide at `print_page/` by running the existing
+  print renderer inside Fly’s page template. The build checks its 106 chapters,
+  contents links, assets and exclusion from search.
+- `./build.sh docs` passed with 107 Markdown files checked and zero warnings.
+  Static checks found neutral chrome and working Fly asset paths on all 108
+  HTML pages. The print edition retained the same 2,772 unresolved in-article
+  fragment targets as a strict build from the previous configuration.
+- `./test.sh` passed with 2,064 Python, 66 ICU and 14 reviewer tests.
+  Ruff checks and the reviewer production build passed.
+
 ## 2026-10-04: Issue 160 glossary and QPH reconciliation
 
 - Fixed whole-term matching for appended Qt shortcut annotations in ASCII and

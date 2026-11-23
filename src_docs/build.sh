@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # this_file: src_docs/build.sh
 #
-# Build or serve the vexy-localizzy book (ProperDocs + MaterialX over MkDocs).
+# Build or serve the vexy-localizzy book with ProperDocs and fly-january.
 #
 # Usage:
 #   src_docs/build.sh          # markdown checks, then strict build into ../docs
@@ -19,11 +19,12 @@ cd "${SCRIPT_DIR}"
 
 COMMAND="${1:-build}"
 
-# Run a command inside the pinned ProperDocs + MaterialX tool environment.
+# Run a command inside the pinned documentation tool environment.
 docs_uvx() {
   uvx --python 3.13 --from properdocs==1.6.7 \
     --with mkdocs==1.6.1 \
     --with mkdocs-materialx==10.1.8 \
+    --with fly-january==0.1.1 \
     --with mkdocs-print-site-plugin==2.9 \
     --with mkdocs-glightbox==0.5.2 \
     --with vexy-mkdocs-strip-number-prefix==1.0.12 \
@@ -65,6 +66,7 @@ case "${COMMAND}" in
   build)
     check_markdown
     docs_uvx properdocs build --strict -f mkdocs.yml
+    docs_uvx python check_print.py
     touch ../docs/.nojekyll
     ;;
   --docs)

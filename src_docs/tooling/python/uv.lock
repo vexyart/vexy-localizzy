@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = "==3.13.*"
 
 [[package]]
@@ -112,6 +112,21 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d8/53/6f443c9a4a8358a93a6792e2acffb9d9d5cb0a5cfd8802644b7b1c9a02e4/colorama-0.4.6.tar.gz", hash = "sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44", size = 27697, upload-time = "2022-10-25T02:36:22.414Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl", hash = "sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6", size = 25335, upload-time = "2022-10-25T02:36:20.889Z" },
+]
+
+[[package]]
+name = "fly-january"
+version = "0.1.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "mkdocs" },
+    { name = "mkdocs-materialx" },
+    { name = "properdocs" },
+    { name = "vexy-python-markdown-figure-groups" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/8e/1e/6727b25c3b795fd4806996659f8a737ed9e876f5f65d03b63e08b7b2b36b/fly_january-0.1.1.tar.gz", hash = "sha256:79ae05b67751380c3840e3c6c44e7d882749d3246fc601764fd82976bb38fa61", size = 236565, upload-time = "2026-11-23T22:08:14.906Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/97/c7/6aa6dcf671168fed5ea74d2863a7be4ec72a390745dc419468205a84572d/fly_january-0.1.1-py3-none-any.whl", hash = "sha256:7922f58074bcfea54429b849f68b650e0005eba5f3bfb4630d70f94258b4db27", size = 225670, upload-time = "2026-11-23T22:08:13.234Z" },
 ]
 
 [[package]]
@@ -305,6 +320,18 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/82/5f/bbb59ac0a84e32f63d46c129cb0b56c788807b0253253a97a7bb68a0aacb/mkdocs_materialx-10.1.8.tar.gz", hash = "sha256:53f76693411725296b49392ead856b249c17efb4bbf7889dcdb04f66c5f1b18a", size = 4257316, upload-time = "2026-06-19T14:44:26.295Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/fc/a2/5c8585ce5e8272cd91ff80a69c8fde279e1968c844e0340c1b9c7adb11f1/mkdocs_materialx-10.1.8-py3-none-any.whl", hash = "sha256:6ba5d5426a5eb80cc441912ce6b3669718f6012ed7a89aed01ab8411a6d5991b", size = 10206933, upload-time = "2026-06-19T14:44:23.501Z" },
+]
+
+[[package]]
+name = "mkdocs-print-site-plugin"
+version = "2.9"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "mkdocs" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/2f/20/21a0fcb3a9b631f7135227fd660fe38d7ebe293d7b763378a3dc4dbf7f87/mkdocs_print_site_plugin-2.9.tar.gz", hash = "sha256:fb7f749a73e606e97bec7f871d9fa55ea76ba6d806d7ce124c814ac2327f537a", size = 233307, upload-time = "2026-09-08T11:30:00.048Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5d/d6/c1a77877a1206fc164dfded3aa7e0232a9580816da517946509ff14e1945/mkdocs_print_site_plugin-2.9-py3-none-any.whl", hash = "sha256:bd26729160b5e2eec49f027448d1c54086f50b91ba5a0a5999d9d0e75938c345", size = 22165, upload-time = "2026-09-08T11:29:58.93Z" },
 ]
 
 [[package]]
@@ -556,12 +583,14 @@ name = "vexy-localizzy-docs-tooling"
 version = "0.0.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "fly-january" },
     { name = "markdown" },
     { name = "mkdocs" },
     { name = "mkdocs-awesome-nav" },
     { name = "mkdocs-glightbox" },
     { name = "mkdocs-material-extensions" },
     { name = "mkdocs-materialx" },
+    { name = "mkdocs-print-site-plugin" },
     { name = "properdocs" },
     { name = "pymdown-extensions" },
     { name = "vexy-mkdocs-strip-number-prefix" },
@@ -569,12 +598,14 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "fly-january", specifier = "==0.1.1" },
     { name = "markdown", specifier = "==3.10.2" },
     { name = "mkdocs", specifier = "==1.6.1" },
     { name = "mkdocs-awesome-nav", specifier = "==3.3.0" },
     { name = "mkdocs-glightbox", specifier = "==0.5.2" },
     { name = "mkdocs-material-extensions", specifier = "==1.3.1" },
     { name = "mkdocs-materialx", specifier = "==10.1.8" },
+    { name = "mkdocs-print-site-plugin", specifier = "==2.9" },
     { name = "properdocs", specifier = "==1.6.7" },
     { name = "pymdown-extensions", specifier = "==11.0.1" },
     { name = "vexy-mkdocs-strip-number-prefix", specifier = "==1.0.12" },
@@ -590,6 +621,18 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/69/72/b91460cf942dea2d76e4be46e1f5e01bbe71648564bec98ea4fde643a48e/vexy_mkdocs_strip_number_prefix-1.0.12.tar.gz", hash = "sha256:5f3cc8ba224d5c739e750c9ff83e3bfe915a8e6f7edb3a67a1d768790f6284d0", size = 15903, upload-time = "2026-05-12T13:59:28.842Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/43/86/8c7342c47ebb2961584ecd1c9e5c4946e7410478017e16971f6ebd9e5664/vexy_mkdocs_strip_number_prefix-1.0.12-py3-none-any.whl", hash = "sha256:c970da5b5914dbe884560bf54eeb07ea530edec5927e16da3cccf67de27010d0", size = 9618, upload-time = "2026-05-12T13:59:27.607Z" },
+]
+
+[[package]]
+name = "vexy-python-markdown-figure-groups"
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "markdown" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/12/60/b2d7a64fe0859970ecca8f1b2ccfbecf5db73f343622b2220595f457bba3/vexy_python_markdown_figure_groups-0.1.0.tar.gz", hash = "sha256:7b7c506d9e792e387e57fffd0f55be918b93a5e0dc9a536967d5ce8f06d75b11", size = 15214, upload-time = "2026-11-23T21:16:35.527Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d8/9b/5a41e6a7efb428e7e945086eae47e081b551880d0d24b7b69114c9f343b3/vexy_python_markdown_figure_groups-0.1.0-py3-none-any.whl", hash = "sha256:9224022a735492d1aa25c669f12c44733ecd76c8c76921c90c45b81f0d628b8a", size = 11609, upload-time = "2026-11-23T21:16:34.565Z" },
 ]
 
 [[package]]

@@ -37,12 +37,16 @@
       
     
     
+  
       <link rel="stylesheet" href="../../assets/stylesheets/main.314bbef5.min.css">
       
         
         <link rel="stylesheet" href="../../assets/stylesheets/palette.a45159b5.min.css">
       
     
+  <link rel="stylesheet" data-fly-photoswipe="" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../assets/fly/fly.css?v=24c03d88bb">
+
     
 
     
@@ -53,14 +57,6 @@
     
       
     
-    
-      <link rel="stylesheet" href="../../css/print-site.css">
-    
-      <link rel="stylesheet" href="../../css/print-site-materialx.css">
-    
-      <link rel="stylesheet" href="https://i.fontlab.com/fltheme26/1.0.0/components.css">
-    
-      <link rel="stylesheet" href="https://i.fontlab.com/fltheme26/1.0.0/theme.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -69,7 +65,17 @@
     
     
   
-  <script src="https://i.vexy.art/menu/vexy.js" defer=""></script>
+  <script>try{if(sessionStorage.getItem("fly-l2")==="in"){document.documentElement.dataset.flyL2="in";sessionStorage.removeItem("fly-l2")}}catch(e){}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200,0,0&amp;icon_names=arrow_back,arrow_forward,dark_mode,light_mode&amp;display=block">
+  <script>try{document.fonts.load('20px "Material Symbols Outlined"',"arrow_backarrow_forwarddark_modelight_mode").then(function(f){if(f.length)document.documentElement.classList.add("fly-msym")})}catch(e){}</script>
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin="">
+  <link rel="preconnect" href="https://p.typekit.net" crossorigin="">
+  <link rel="stylesheet" href="https://use.typekit.net/cmv5add.css" data-fly-font="">
+  <link rel="stylesheet" href="https://use.typekit.net/cna4jfp.css" data-fly-font="">
+  <link rel="stylesheet" href="https://use.typekit.net/wck5koo.css" data-fly-font="">
 
   <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
@@ -88,7 +94,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="red" data-mx-topbar="glass">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass" class="fly-margin-left fly-chrome-none" data-fly-hue="cherry">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -109,7 +115,6 @@
     </div>
     
     
-  <vexy-menu site-label="Localization" site-url="https://vexy.dev/vexy-localizzy/" mode="dark" mobile-menu="materialx" mobile-search="materialx"></vexy-menu>
   
       
 
@@ -148,7 +153,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="red" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
@@ -158,7 +163,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="red" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
@@ -221,7 +226,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
   </div>
   <div class="md-source__repository">
-    vexyart/vexy-localizzy
+    GitHub
   </div>
 </a>
       </div>
@@ -498,7 +503,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
   </div>
   <div class="md-source__repository">
-    vexyart/vexy-localizzy
+    GitHub
   </div>
 </a>
     </div>
@@ -507,6 +512,7 @@
     
       
       
+  
   
   
   
@@ -534,6 +540,7 @@
     
       
       
+  
   
   
   
@@ -588,12 +595,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Part 1. Foundations">
     
   
     Part 1. Foundations
@@ -616,12 +624,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/what-this-part-knows/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="101. What this part knows">
     
   
     101. What this part knows
@@ -644,12 +653,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/what-localization-is/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="102. What localization is: GILT, locale, and the difference between translating and adapting">
     
   
     102. What localization is: GILT, locale, and the difference between translating and adapting
@@ -672,12 +682,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/a-short-history/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="103. A short history: from code pages and DOS to continuous delivery">
     
   
     103. A short history: from code pages and DOS to continuous delivery
@@ -700,12 +711,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/characters-and-encodings/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="104. Characters and encodings: Unicode, normalization and what a string is">
     
   
     104. Characters and encodings: Unicode, normalization and what a string is
@@ -728,12 +740,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/locales-and-cldr/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="105. Locales and CLDR: language tags, regions, scripts and the data behind formats">
     
   
     105. Locales and CLDR: language tags, regions, scripts and the data behind formats
@@ -756,12 +769,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/numbers-dates-and-units/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="106. Numbers, dates, currencies and units: display conventions without changing values">
     
   
     106. Numbers, dates, currencies and units: display conventions without changing values
@@ -784,12 +798,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/plurals-gender-and-message-formats/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="107. Plurals, gender and message formats: CLDR categories, ICU MessageFormat, Qt %n">
     
   
     107. Plurals, gender and message formats: CLDR categories, ICU MessageFormat, Qt %n
@@ -812,12 +827,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/scripts-direction-and-fonts/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="108. Scripts, text direction and fonts: bidi, shaping and rendering">
     
   
     108. Scripts, text direction and fonts: bidi, shaping and rendering
@@ -840,12 +856,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/space-and-growth/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="109. Space and growth: expansion, truncation, wrapping and layout that survives translation">
     
   
     109. Space and growth: expansion, truncation, wrapping and layout that survives translation
@@ -868,12 +885,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/culture-and-cost/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="110. Culture, law and cost: what to adapt, what to leave, and what it costs">
     
   
     110. Culture, law and cost: what to adapt, what to leave, and what it costs
@@ -899,6 +917,7 @@
     
       
       
+  
   
   
   
@@ -953,12 +972,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Part 2. Internationalization engineering">
     
   
     Part 2. Internationalization engineering
@@ -981,12 +1001,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/what-this-part-knows/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="201. What this part knows">
     
   
     201. What this part knows
@@ -1009,12 +1030,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/world-ready-design/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="202. World-ready design: separating code from text, data from presentation">
     
   
     202. World-ready design: separating code from text, data from presentation
@@ -1037,12 +1059,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/externalizing-strings/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="203. Externalizing strings: keys, contexts, comments and the message-key model">
     
   
     203. Externalizing strings: keys, contexts, comments and the message-key model
@@ -1065,12 +1088,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/placeholders-and-grammar/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="204. Placeholders and grammar: variables, ordering, agreement and the no-concatenation rule">
     
   
     204. Placeholders and grammar: variables, ordering, agreement and the no-concatenation rule
@@ -1093,12 +1117,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/qt-instrumentation/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="205. Qt instrumentation: tr(), contexts, disambiguation, NOOP macros and .ui files">
     
   
     205. Qt instrumentation: tr(), contexts, disambiguation, NOOP macros and .ui files
@@ -1121,12 +1146,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/qt-toolchain-and-runtime/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="206. The Qt toolchain and runtime: lupdate, lrelease, lconvert, QTranslator, language switching">
     
   
     206. The Qt toolchain and runtime: lupdate, lrelease, lconvert, QTranslator, language switching
@@ -1149,12 +1175,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/web-and-typescript/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="207. Web and TypeScript: Intl, i18next, FormatJS, Lingui and typed keys">
     
   
     207. Web and TypeScript: Intl, i18next, FormatJS, Lingui and typed keys
@@ -1177,12 +1204,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/mirroring-and-rtl/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="208. Mirroring and right-to-left interfaces: layout, icons and mixed direction">
     
   
     208. Mirroring and right-to-left interfaces: layout, icons and mixed direction
@@ -1205,12 +1233,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/rendering-and-opentype/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="209. Rendering text: OpenType features, fallback fonts and complex scripts">
     
   
     209. Rendering text: OpenType features, fallback fonts and complex scripts
@@ -1233,12 +1262,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/testing-world-readiness/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="210. Testing world-readiness: pseudo-localization, locale switching and mixed data">
     
   
     210. Testing world-readiness: pseudo-localization, locale switching and mixed data
@@ -1264,6 +1294,7 @@
     
       
       
+  
   
   
   
@@ -1318,12 +1349,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Part 3. Formats and data">
     
   
     Part 3. Formats and data
@@ -1346,12 +1378,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/what-this-part-knows/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="301. What this part knows">
     
   
     301. What this part knows
@@ -1374,12 +1407,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/qt-ts/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="302. Qt Linguist TS: contexts, numerus forms, states and what lupdate rewrites">
     
   
     302. Qt Linguist TS: contexts, numerus forms, states and what lupdate rewrites
@@ -1402,12 +1436,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/gettext-po/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="303. Gettext PO: msgctxt, plural headers, fuzzy and the tooling around it">
     
   
     303. Gettext PO: msgctxt, plural headers, fuzzy and the tooling around it
@@ -1430,12 +1465,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/xliff/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="304. XLIFF 1.2 and 2.1: the interchange format and its two dialects">
     
   
     304. XLIFF 1.2 and 2.1: the interchange format and its two dialects
@@ -1458,12 +1494,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/json-android-apple/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="305. JSON, Android XML and Apple strings: the application formats">
     
   
     305. JSON, Android XML and Apple strings: the application formats
@@ -1486,12 +1523,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/tmx-and-tbx/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="306. TMX and TBX: exchanging memories and terminology">
     
   
     306. TMX and TBX: exchanging memories and terminology
@@ -1514,12 +1552,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/the-canonical-model/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="307. The canonical model: one typed representation and the loss every conversion accepts">
     
   
     307. The canonical model: one typed representation and the loss every conversion accepts
@@ -1542,12 +1581,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/conversion-tools/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="308. Conversion tools: lconvert, Translate Toolkit, Okapi and when to write your own">
     
   
     308. Conversion tools: lconvert, Translate Toolkit, Okapi and when to write your own
@@ -1570,12 +1610,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/byte-preserving-edits/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="309. Byte-preserving edits: splice writers, diffs a reviewer can read, and provenance">
     
   
     309. Byte-preserving edits: splice writers, diffs a reviewer can read, and provenance
@@ -1598,12 +1639,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/identity-and-upgrade/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="310. Identity and upgrade: matching messages across versions, retired strings, fresh catalogs">
     
   
     310. Identity and upgrade: matching messages across versions, retired strings, fresh catalogs
@@ -1629,6 +1671,7 @@
     
       
       
+  
   
   
     
@@ -1688,12 +1731,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Part 4. Terminology and memories">
     
   
     Part 4. Terminology and memories
@@ -1716,12 +1760,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../what-this-part-knows/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="401. What this part knows">
     
   
     401. What this part knows
@@ -1744,12 +1789,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../terminology-work/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="402. Terminology work: concepts, terms, definitions and why one meaning gets one word">
     
   
     402. Terminology work: concepts, terms, definitions and why one meaning gets one word
@@ -1772,12 +1818,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../a-glossary-schema/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="403. A glossary schema: term, definition, status, collision, translatable, sources">
     
   
     403. A glossary schema: term, definition, status, collision, translatable, sources
@@ -1800,12 +1847,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../the-fallback-original-term/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="404. The fallback original term: a plain English rendering for when the term will not travel">
     
   
     404. The fallback original term: a plain English rendering for when the term will not travel
@@ -1826,13 +1874,13 @@
                 
   
   
+  
     
   
   
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
         
@@ -1842,7 +1890,7 @@
           
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="405. Core and project memories: glossaries versus whole strings, and why a term lives in one place">
     
   
     405. Core and project memories: glossaries versus whole strings, and why a term lives in one place
@@ -1860,7 +1908,7 @@
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="405. Core and project memories: glossaries versus whole strings, and why a term lives in one place">
     
   
     405. Core and project memories: glossaries versus whole strings, and why a term lives in one place
@@ -1881,12 +1929,14 @@
   
   
   
+  
+    
     
   
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Contents
+      405. Core and project memories: glossaries versus whole strings, and why a term lives in one place
     </label>
     <ul class="md-nav__list" data-md-component="toc">
       
@@ -1999,12 +2049,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../evidence-and-attestation/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="406. Evidence and attestation: choosing a translation from professional usage, not by translating the word">
     
   
     406. Evidence and attestation: choosing a translation from professional usage, not by translating the word
@@ -2027,12 +2078,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../house-voice-across-languages/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="407. House voice across languages: humor, Power names, Smart features, down-to-earth terms">
     
   
     407. House voice across languages: humor, Power names, Smart features, down-to-earth terms
@@ -2055,12 +2107,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../word-formation-and-derivation/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="408. Word formation and derivation: verbs and adjectives from a noun, native compounds, collective nouns">
     
   
     408. Word formation and derivation: verbs and adjectives from a noun, native compounds, collective nouns
@@ -2083,12 +2136,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../do-not-translate-with-restraint/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="409. Do-not-translate with restraint: brands, trademarks, identifiers, and everything else that may inflect">
     
   
     409. Do-not-translate with restraint: brands, trademarks, identifiers, and everything else that may inflect
@@ -2111,12 +2165,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../ledgers-and-decisions/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="410. Ledgers and decisions: recording every change with its reason so the next catalog cannot regress">
     
   
     410. Ledgers and decisions: recording every change with its reason so the next catalog cannot regress
@@ -2142,6 +2197,7 @@
     
       
       
+  
   
   
   
@@ -2196,12 +2252,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Part 5. Translating the interface">
     
   
     Part 5. Translating the interface
@@ -2224,12 +2281,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/what-this-part-knows/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="501. What this part knows">
     
   
     501. What this part knows
@@ -2252,12 +2310,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/headline-style/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="502. Headline style: keeping the compression of a compact source string">
     
   
     502. Headline style: keeping the compression of a compact source string
@@ -2280,12 +2339,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/no-added-detail/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="503. No added detail: pair not kerning pair, mask not mask layer, and the reverse">
     
   
     503. No added detail: pair not kerning pair, mask not mask layer, and the reverse
@@ -2308,12 +2368,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/mnemonics-shortcuts-and-keys/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="504. Mnemonics, shortcuts and key names: what the catalog may and may not change">
     
   
     504. Mnemonics, shortcuts and key names: what the catalog may and may not change
@@ -2336,12 +2397,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/plurals-in-practice/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="505. Plurals in practice: three Qt forms, four CLDR categories, fractions and zero">
     
   
     505. Plurals in practice: three Qt forms, four CLDR categories, fractions and zero
@@ -2364,12 +2426,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/placeholders-and-agreement/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="506. Placeholders and agreement: label and value, case, gender and runtime assembly">
     
   
     506. Placeholders and agreement: label and value, case, gender and runtime assembly
@@ -2392,12 +2455,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/registers-of-the-interface/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="507. Registers of the interface: labels, tooltips, help, manuals and store copy">
     
   
     507. Registers of the interface: labels, tooltips, help, manuals and store copy
@@ -2420,12 +2484,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/source-text-as-evidence/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="508. Source text as evidence: wrong strings, source defects and translating the behavior">
     
   
     508. Source text as evidence: wrong strings, source defects and translating the behavior
@@ -2448,12 +2513,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/language-portraits/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="509. Four language portraits: German compounds, Spanish dialect, French spacing, Polish cases">
     
   
     509. Four language portraits: German compounds, Spanish dialect, French spacing, Polish cases
@@ -2476,12 +2542,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/review-in-the-running-app/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="510. Review in the running application: width, wrapping, mixed direction and the screenshot">
     
   
     510. Review in the running application: width, wrapping, mixed direction and the screenshot
@@ -2507,6 +2574,7 @@
     
       
       
+  
   
   
   
@@ -2561,12 +2629,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Part 6. Machine translation and AI">
     
   
     Part 6. Machine translation and AI
@@ -2589,12 +2658,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/what-this-part-knows/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="601. What this part knows">
     
   
     601. What this part knows
@@ -2617,12 +2687,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/from-rules-to-models/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="602. From rules to models: statistical, neural and large language model translation">
     
   
     602. From rules to models: statistical, neural and large language model translation
@@ -2645,12 +2716,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/context-engineering/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="603. Context engineering: what a model needs to translate a label correctly">
     
   
     603. Context engineering: what a model needs to translate a label correctly
@@ -2673,12 +2745,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/memory-first-pipelines/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="604. Memory-first pipelines: kept, memory, engine, pending">
     
   
     604. Memory-first pipelines: kept, memory, engine, pending
@@ -2701,12 +2774,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/glossary-enforcement/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="605. Glossary enforcement: sending the right terms, checking that they arrived">
     
   
     605. Glossary enforcement: sending the right terms, checking that they arrived
@@ -2729,12 +2803,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/the-placeholder-protocol/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="606. The placeholder protocol: parse, instruct, validate, repair">
     
   
     606. The placeholder protocol: parse, instruct, validate, repair
@@ -2757,12 +2832,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/routing-batching-and-cost/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="607. Routing, batching, caching and cost: which model for which string">
     
   
     607. Routing, batching, caching and cost: which model for which string
@@ -2785,12 +2861,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/quality-estimation-and-judges/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="608. Quality estimation and judges: QE metrics, LLM-as-judge, MQM scoring and their limits">
     
   
     608. Quality estimation and judges: QE metrics, LLM-as-judge, MQM scoring and their limits
@@ -2813,12 +2890,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/post-editing/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="609. Post-editing: what a human does with a draft, and how the draft-to-final diff feeds the glossary">
     
   
     609. Post-editing: what a human does with a draft, and how the draft-to-final diff feeds the glossary
@@ -2841,12 +2919,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/data-terms-and-trust/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="610. Data terms, privacy and trust: unreleased strings, provider policies and reproducibility">
     
   
     610. Data terms, privacy and trust: unreleased strings, provider policies and reproducibility
@@ -2872,6 +2951,7 @@
     
       
       
+  
   
   
   
@@ -2926,12 +3006,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Part 7. Process, quality and delivery">
     
   
     Part 7. Process, quality and delivery
@@ -2954,12 +3035,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/what-this-part-knows/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="701. What this part knows">
     
   
     701. What this part knows
@@ -2982,12 +3064,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/continuous-localization/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="702. Continuous localization: the loop from source change to compiled catalog">
     
   
     702. Continuous localization: the loop from source change to compiled catalog
@@ -3010,12 +3093,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/branches-and-merges/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="703. Branches, merges and conflicts: keeping git the source of truth">
     
   
     703. Branches, merges and conflicts: keeping git the source of truth
@@ -3038,12 +3122,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/the-qa-gate/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="704. The quality gate: deterministic checks, estimation, judges and the residual for humans">
     
   
     704. The quality gate: deterministic checks, estimation, judges and the residual for humans
@@ -3066,12 +3151,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/lqa-and-mqm/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="705. Linguistic quality assurance: MQM families, severities, thresholds and sign-off">
     
   
     705. Linguistic quality assurance: MQM families, severities, thresholds and sign-off
@@ -3094,12 +3180,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/pseudo-localization-and-layout/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="706. Pseudo-localization and layout testing: catching breakage before a translator sees it">
     
   
     706. Pseudo-localization and layout testing: catching breakage before a translator sees it
@@ -3122,12 +3209,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/review-tools-and-people/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="707. Review tools and people: what a reviewer needs on screen, and how reviewers rotate">
     
   
     707. Review tools and people: what a reviewer needs on screen, and how reviewers rotate
@@ -3150,12 +3238,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/vendors-tms-and-projects/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="708. Vendors, translation management systems and project management">
     
   
     708. Vendors, translation management systems and project management
@@ -3178,12 +3267,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/help-docs-and-media/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="709. Help, documentation, graphics and media: the content beyond the catalog">
     
   
     709. Help, documentation, graphics and media: the content beyond the catalog
@@ -3206,12 +3296,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/release-provenance-and-roadmap/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="710. Release, provenance and the roadmap: shipping, auditing, and what to build next">
     
   
     710. Release, provenance and the roadmap: shipping, auditing, and what to build next
@@ -3237,6 +3328,7 @@
     
       
       
+  
   
   
   
@@ -3291,12 +3383,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Part 8. The toolkit">
     
   
     Part 8. The toolkit
@@ -3319,12 +3412,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/getting-started/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Getting started">
     
   
     Getting started
@@ -3347,12 +3441,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/project/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Project configuration">
     
   
     Project configuration
@@ -3375,12 +3470,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/cli/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Command-line reference">
     
   
     Command-line reference
@@ -3403,12 +3499,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/scanning/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Scanning Qt source">
     
   
     Scanning Qt source
@@ -3431,12 +3528,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/qt-tools/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Qt extraction, release and launch">
     
   
     Qt extraction, release and launch
@@ -3459,12 +3557,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/pseudo/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Pseudo-localization">
     
   
     Pseudo-localization
@@ -3487,12 +3586,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/upgrade/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Upgrading a Qt catalog">
     
   
     Upgrading a Qt catalog
@@ -3515,12 +3615,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/formats/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Catalog formats">
     
   
     Catalog formats
@@ -3543,12 +3644,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/memories/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Translating with memories">
     
   
     Translating with memories
@@ -3571,12 +3673,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/translation/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Translation batches and cache">
     
   
     Translation batches and cache
@@ -3599,12 +3702,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/json-files/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Translating JSON text files">
     
   
     Translating JSON text files
@@ -3627,12 +3731,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/quality/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Translation content QA">
     
   
     Translation content QA
@@ -3655,12 +3760,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/review/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Browser catalog review">
     
   
     Browser catalog review
@@ -3683,12 +3789,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/editorial/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Editorial review">
     
   
     Editorial review
@@ -3711,12 +3818,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/vocabulary/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Vocabulary corpus">
     
   
     Vocabulary corpus
@@ -3739,12 +3847,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/ci/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Continuous localization">
     
   
     Continuous localization
@@ -3767,12 +3876,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/troubleshooting/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Troubleshooting">
     
   
     Troubleshooting
@@ -3795,12 +3905,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/extraction/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Extract translation-memory pairs">
     
   
     Extract translation-memory pairs
@@ -3823,12 +3934,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/legacy-sources/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Legacy source projections">
     
   
     Legacy source projections
@@ -3851,12 +3963,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/corpus/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Corpus">
     
   
     Corpus
@@ -3875,6 +3988,7 @@
             
               
                 
+  
   
   
   
@@ -3898,7 +4012,7 @@
             
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Experimental">
     
   
     Experimental
@@ -3925,6 +4039,7 @@
             
               
                 
+  
   
   
   
@@ -3957,6 +4072,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/distillation/" class="md-nav__link">
         
@@ -3981,6 +4097,7 @@
             
               
                 
+  
   
   
   
@@ -4021,6 +4138,7 @@
   
   
   
+  
     
     
     
@@ -4040,7 +4158,7 @@
             
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Design">
     
   
     Design
@@ -4067,6 +4185,7 @@
             
               
                 
+  
   
   
   
@@ -4099,6 +4218,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../toolkit/design/review/" class="md-nav__link">
         
@@ -4123,6 +4243,7 @@
             
               
                 
+  
   
   
   
@@ -4170,6 +4291,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../topics/" class="md-nav__link">
         
@@ -4193,6 +4315,7 @@
     
       
       
+  
   
   
   
@@ -4237,12 +4360,14 @@
   
   
   
+  
+    
     
   
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Contents
+      405. Core and project memories: glossaries versus whole strings, and why a term lives in one place
     </label>
     <ul class="md-nav__list" data-md-component="toc">
       
@@ -4406,9 +4531,9 @@
   
 
 
-<h1 id="405-core-and-project-memories-glossaries-versus-whole-strings-and-why-a-term-lives-in-one-place">405. Core and project memories: glossaries versus whole strings, and why a term lives in one place<a class="headerlink" href="#405-core-and-project-memories-glossaries-versus-whole-strings-and-why-a-term-lives-in-one-place" title="Permanent link">¶</a></h1>
+<h1 id="405-core-and-project-memories-glossaries-versus-whole-strings-and-why-a-term-lives-in-one-place">405. Core and project memories: glossaries versus whole strings, and why a term lives in one place<a aria-label="Permanent link" class="headerlink" href="#405-core-and-project-memories-glossaries-versus-whole-strings-and-why-a-term-lives-in-one-place" title="Permanent link">¶</a></h1>
 <p>A translation memory stores pairs of source and target text so that the work done once need not be done again. A glossary stores pairs of source and target terms so that the same concept gets the same word everywhere. Both can be written in TMX, both are consulted during translation, and teams routinely mix them up. This chapter separates the two jobs, shows how a toolkit uses each, and explains why a term must live in exactly one of them.</p>
-<h2 id="two-kinds-of-reuse">Two kinds of reuse<a class="headerlink" href="#two-kinds-of-reuse" title="Permanent link">¶</a></h2>
+<h2 id="two-kinds-of-reuse">Two kinds of reuse<a aria-label="Permanent link" class="headerlink" href="#two-kinds-of-reuse" title="Permanent link">¶</a></h2>
 <p>Translation memory is old technology. Esselink (2000) describes it as a database of translated sentences, matched against new source text by segment, with a percentage score for near misses: a stored "To search for text" retrieved as a fuzzy match for "To search for and replace text", with the difference highlighted. The same chapter describes terminology tools as separate systems that store terms, equivalents, definitions and context, and that insert the approved term into the translation environment on lookup. In Esselink's workflow the project glossary is linked to the memory tool so that the translator sees both at once.</p>
 <p>The distinction Esselink draws is the one that still matters. A memory reuses <em>text</em>. A glossary governs <em>words inside text</em>. A memory answers "have we translated this string before?" A glossary answers "how do we say this concept, in whatever sentence it appears?"</p>
 <p>The FontLab localization keeps the two as separate files per language, both in TMX 1.4:</p>
@@ -4453,7 +4578,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="the-core-memory-fixes-concepts">The core memory fixes concepts<a class="headerlink" href="#the-core-memory-fixes-concepts" title="Permanent link">¶</a></h3>
+<h3 id="the-core-memory-fixes-concepts">The core memory fixes concepts<a aria-label="Permanent link" class="headerlink" href="#the-core-memory-fixes-concepts" title="Permanent link">¶</a></h3>
 <p>The core memory holds one unit per glossary term, with the English term, the target term, the status, the English definition as a note and, where useful, a translator's note in the target language. A translation engine receives the relevant units as a glossary: the term must be rendered this way, inflected as the sentence requires.</p>
 <p>The <code>vexy-localizzy</code> toolkit uses the core memory in two ways when it translates a catalog:</p>
 <ul>
@@ -4461,7 +4586,7 @@
 <li><strong>Term hits.</strong> A message whose whole text is a term, ignoring case, tags and accelerators, takes the term's rendering directly, with the first letter capitalized if the label starts with a capital.</li>
 </ul>
 <p>By default only approved and do-not-translate units are used. A proposed translation stays out of the prompt until someone approves it, which is the difference between a glossary and a list of guesses.</p>
-<h3 id="the-project-memory-recycles-strings">The project memory recycles strings<a class="headerlink" href="#the-project-memory-recycles-strings" title="Permanent link">¶</a></h3>
+<h3 id="the-project-memory-recycles-strings">The project memory recycles strings<a aria-label="Permanent link" class="headerlink" href="#the-project-memory-recycles-strings" title="Permanent link">¶</a></h3>
 <p>The project memory holds one unit per reviewed message: <code>Menu|Save</code>, <code>DlgKerning|Pair</code>, or, for a plural message, one unit per numerus form. Its sources match verbatim; <code>vexy-localizzy</code> normalizes only Unicode NFC and line endings, so case, spacing, punctuation, accelerators and placeholders all count. Among units with the same source, a match is classified:</p>
 <table>
 <thead>
@@ -4494,22 +4619,22 @@
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span>--direct-memory<span class="w"> </span>de-fontlab-ui.tmx<span class="w"> </span>--glossary-memory<span class="w"> </span>de-core.tmx<span class="w"> </span>--memory-only
 </span></code></pre></div>
 <p>Every hit, from either memory, passes the same quality gate as a model draft: a missing <code>%1</code>, a changed tag or a lost accelerator rejects it, and the next candidate is tried.</p>
-<h2 id="why-a-term-lives-in-one-place">Why a term lives in one place<a class="headerlink" href="#why-a-term-lives-in-one-place" title="Permanent link">¶</a></h2>
+<h2 id="why-a-term-lives-in-one-place">Why a term lives in one place<a aria-label="Permanent link" class="headerlink" href="#why-a-term-lives-in-one-place" title="Permanent link">¶</a></h2>
 <p>If <em>Kerning</em> appears as a source in both memories, the two answers can diverge. A reviewer changes the core memory; the project memory, generated from last month's catalog, still says the old word; and the next upgrade fills the string from the project memory because a verbatim match outranks a term. Two answers for one string is how a memory starts contradicting itself.</p>
 <p>The FontLab data enforces the separation from both sides. The styleguide's <code>check_tm.py</code> fails the build when an English source of a core memory appears, compared without regard to case, in the same language's project memory. And when <code>vexy-localizzy</code> builds a project memory from a finished catalog, it leaves out exactly the messages that the glossary's whole-string tier would fill:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>localizzy<span class="w"> </span>tm<span class="w"> </span>build-ui<span class="w"> </span>fontlab_de.ts<span class="w"> </span>de-fontlab-ui.tmx<span class="w"> </span>--exclude-memory<span class="w"> </span>de-core.tmx
 </span></code></pre></div>
 <p>The exclusion is narrow on purpose. <code>&amp;Kerning</code> with its accelerator, <code>Kerning %1</code> with its placeholder, and every plural message stay in the project memory, because the term tier would not fill them correctly. Only a bare label identical to a term moves out.</p>
-<h2 id="what-a-match-is-worth">What a match is worth<a class="headerlink" href="#what-a-match-is-worth" title="Permanent link">¶</a></h2>
+<h2 id="what-a-match-is-worth">What a match is worth<a aria-label="Permanent link" class="headerlink" href="#what-a-match-is-worth" title="Permanent link">¶</a></h2>
 <p>A verbatim match in the same context is reused. Everything else is a proposal, and the FontLab memory guidance explains why in terms the older books would recognize.</p>
 <p><strong>A fuzzy match is a draft.</strong> Roturier (2015) shows four English sentences about <em>Save as</em> in the <em>File</em> menu. Three say the same thing in different words; the fourth shares most of the words and means something else. A character-based score ranks the fourth close to the first. The editing effort, Roturier notes, grows when segments differ in meaning rather than punctuation, and grows again in languages with case inflection, where the same English phrase needs a different ending as subject or object. German and Polish are such languages.</p>
 <p><strong>A source match in another context is a proposal.</strong> <em>Close</em> on a button and <em>Close</em> as the state of a path are different German words.</p>
 <p><strong>A sentence match needs its neighbours.</strong> Esselink (2000) observed that sentence-level segmentation yields more full matches than paragraph-level, but that those matches must be checked because the surrounding sentences may have changed. For help text, prefer a match whose neighbours also match.</p>
 <p><strong>Only today's quality is worth reusing.</strong> When an old translation is bad, retranslating costs less than repairing it. A memory that is not fed the final, corrected text goes stale.</p>
-<h2 id="keeping-memories-useful">Keeping memories useful<a class="headerlink" href="#keeping-memories-useful" title="Permanent link">¶</a></h2>
+<h2 id="keeping-memories-useful">Keeping memories useful<a aria-label="Permanent link" class="headerlink" href="#keeping-memories-useful" title="Permanent link">¶</a></h2>
 <p>Memories decay. Roturier (2015) recommends exporting metadata with each unit: creation date, the authors of source and target, and the number of times it was reused. That metadata is what lets someone prune a memory without rereading it. The FontLab practice regenerates the project memory from the reviewed catalog after every review, rather than editing it, so it cannot contain a string the catalog no longer has.</p>
 <p>The core memory is edited only through the decision process (<a href="../ledgers-and-decisions/">chapter 410</a>), and a changed decision is pushed into it the same day. After the founder's update of 29 September 2026 changed 51 Polish terms, the core memory was updated, the Polish catalog and help were rewritten, and the project memory was rebuilt from the rewritten catalog. The order matters: the concept changes first, the strings follow, and the cache is regenerated last.</p>
-<h2 id="a-worked-example-one-label-two-memories">A worked example: one label, two memories<a class="headerlink" href="#a-worked-example-one-label-two-memories" title="Permanent link">¶</a></h2>
+<h2 id="a-worked-example-one-label-two-memories">A worked example: one label, two memories<a aria-label="Permanent link" class="headerlink" href="#a-worked-example-one-label-two-memories" title="Permanent link">¶</a></h2>
 <p>A new FontLab build adds the message <code>MainWindow|Power Brush</code>. The German catalog is upgraded with both memories.</p>
 <ol>
 <li>The project memory has no unit with this source in <code>MainWindow</code>, but it has <code>DlgBrushes|Power Brush</code> with <em>Power-Pinsel</em>. That is a <code>source</code> match: written unfinished, for review.</li>
@@ -4518,7 +4643,7 @@
 <li>The reviewer confirms it in the running application, and the next project memory build leaves this bare label out, because the term tier fills it.</li>
 </ol>
 <p>The same message in Polish gets <em>Pędzel mocy</em> from the Polish core memory. Nothing in the project memory had to know that the Polish term changed in September 2026.</p>
-<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">¶</a></h2>
+<h2 id="sources">Sources<a aria-label="Permanent link" class="headerlink" href="#sources" title="Permanent link">¶</a></h2>
 <ul>
 <li>Bert Esselink, <em>A Practical Guide to Localization</em>, 2000 (chapter 11: translation memory tools, segmentation, fuzzy matching; chapter 12: reference materials)</li>
 <li>Johann Roturier, <em>Localizing Apps: A Practical Guide for Translators and Translation Students</em>, 2015 (section 5.3: translation memory)</li>
@@ -4597,35 +4722,21 @@
       
       <nav class="md-footer__inner md-grid" aria-label="Footer">
         
-          
           <a href="../the-fallback-original-term/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 404. The fallback original term: a plain English rendering for when the term will not travel">
-            <div class="md-footer__button md-icon">
-              
+            <div class="md-footer__button md-icon fly-arrow fly-arrow--back" aria-hidden="true">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
             </div>
             <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              <div class="md-ellipsis">
-                404. The fallback original term: a plain English rendering for when the term will not travel
-              </div>
+              <div class="md-ellipsis">404. The fallback original term: a plain English rendering for when the term will not travel</div>
             </div>
           </a>
         
         
-          
           <a href="../evidence-and-attestation/" class="md-footer__link md-footer__link--next" aria-label="Next: 406. Evidence and attestation: choosing a translation from professional usage, not by translating the word">
             <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                406. Evidence and attestation: choosing a translation from professional usage, not by translating the word
-              </div>
+              <div class="md-ellipsis">406. Evidence and attestation: choosing a translation from professional usage, not by translating the word</div>
             </div>
-            <div class="md-footer__button md-icon">
-              
+            <div class="md-footer__button md-icon fly-arrow fly-arrow--forward" aria-hidden="true">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
             </div>
           </a>
@@ -4633,23 +4744,9 @@
       </nav>
     
   
-  <div class="md-footer-meta md-typeset">
-    <div class="md-footer-meta__inner md-grid">
-      <div class="md-copyright">
   
-  
-    Made with
-    <a href="https://jaywhj.github.io/mkdocs-materialx/" target="_blank" rel="noopener">
-      MaterialX
-    </a>
-  
-</div>
-      
-    </div>
-  </div>
 </footer>
       
-  <vexy-footer mode="dark"></vexy-footer>
 
     </div>
     <div class="md-dialog" data-md-component="dialog">
@@ -4663,15 +4760,13 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "code": {"fold": {"enabled": true}}, "features": ["navigation.path", "navigation.tabs", "navigation.top", "navigation.footer", "toc.follow", "content.code.annotate", "content.code.copy", "content.code.select", "content.tabs.link", "content.footnote.tooltips", "content.tooltips"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
+  
       <script src="../../assets/javascripts/bundle.fc193f93.min.js"></script>
       
-        <script src="../../js/print-site.js"></script>
-      
-        <script src="https://i.fontlab.com/fltheme26/1.0.0/basecoat.js"></script>
-      
-        <script src="https://i.fontlab.com/fltheme26/1.0.0/theme.js"></script>
-      
     
+  <script src="../../assets/fly/fly-bridge.js?v=86c9984233"></script>
+  <script type="module" src="../../assets/fly/fly.js?v=f51ac22526"></script>
+
   
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 </script></body></html>

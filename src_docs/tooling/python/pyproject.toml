@@ -7,6 +7,8 @@ dependencies = [
   "properdocs==1.6.7",
   "mkdocs==1.6.1",
   "mkdocs-materialx==10.1.8",
+  "fly-january==0.1.1",
+  "mkdocs-print-site-plugin==2.9",
   "mkdocs-glightbox==0.5.2",
   "mkdocs-awesome-nav==3.3.0",
   "vexy-mkdocs-strip-number-prefix==1.0.12",

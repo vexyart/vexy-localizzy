@@ -4,7 +4,7 @@ site_description: "A seven-part book on software localization, from the document
 site_url: https://vexy.dev/vexy-localizzy/
 site_author: Vexy
 repo_url: https://github.com/vexyart/vexy-localizzy
-repo_name: vexyart/vexy-localizzy
+repo_name: GitHub
 edit_uri: edit/main/src_docs/md/
 
 docs_dir: md
@@ -13,7 +13,7 @@ site_dir: ../docs
 use_directory_urls: true
 
 theme:
-  name: materialx
+  name: fly-january
   custom_dir: overrides
   font: false
   code:
@@ -33,14 +33,10 @@ theme:
     - content.tooltips
   palette:
     - scheme: default
-      primary: black
-      accent: red
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - scheme: slate
-      primary: black
-      accent: red
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
@@ -93,9 +89,13 @@ markdown_extensions:
   - material.extensions.code_download
 
 plugins:
-  - materialx/meta
-  - materialx/tags
-  - materialx/search:
+  - fly
+  - meta
+  - tags:
+      filters:
+        exclude:
+          - print_page.md
+  - search:
       enabled: true
   - glightbox
   - strip-number-prefix:
@@ -104,14 +104,10 @@ plugins:
   - awesome-nav:
       filename: nav.yml
 
-# Shared FontLab theme 2026 (fontlab-www-docstheme), served from i.fontlab.com.
-  - print-site:
-      add_to_navigation: true
-      print_page_title: Print this guide
-extra_css:
-  - https://i.fontlab.com/fltheme26/1.0.0/components.css
-  - https://i.fontlab.com/fltheme26/1.0.0/theme.css
+hooks:
+  - print_guide.py
 
-extra_javascript:
-  - https://i.fontlab.com/fltheme26/1.0.0/basecoat.js
-  - https://i.fontlab.com/fltheme26/1.0.0/theme.js
+extra:
+  fly:
+    chrome: none
+    hue: cherry

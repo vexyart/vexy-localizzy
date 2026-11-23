@@ -1,0 +1,19 @@
+{# this_file: src_docs/overrides/print.html #}
+{% extends "main.html" %}
+
+{% block styles %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ 'css/print-site.css' | url }}">
+  <link rel="stylesheet" href="{{ 'css/print-site-materialx.css' | url }}">
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ 'js/print-site.js' | url }}"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      remove_material_navigation();
+      generate_toc();
+    });
+  </script>
+{% endblock %}

@@ -37,12 +37,16 @@
       
     
     
+  
       <link rel="stylesheet" href="../../assets/stylesheets/main.314bbef5.min.css">
       
         
         <link rel="stylesheet" href="../../assets/stylesheets/palette.a45159b5.min.css">
       
     
+  <link rel="stylesheet" data-fly-photoswipe="" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../assets/fly/fly.css?v=24c03d88bb">
+
     
 
     
@@ -53,14 +57,6 @@
     
       
     
-    
-      <link rel="stylesheet" href="../../css/print-site.css">
-    
-      <link rel="stylesheet" href="../../css/print-site-materialx.css">
-    
-      <link rel="stylesheet" href="https://i.fontlab.com/fltheme26/1.0.0/components.css">
-    
-      <link rel="stylesheet" href="https://i.fontlab.com/fltheme26/1.0.0/theme.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -69,7 +65,17 @@
     
     
   
-  <script src="https://i.vexy.art/menu/vexy.js" defer=""></script>
+  <script>try{if(sessionStorage.getItem("fly-l2")==="in"){document.documentElement.dataset.flyL2="in";sessionStorage.removeItem("fly-l2")}}catch(e){}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200,0,0&amp;icon_names=arrow_back,arrow_forward,dark_mode,light_mode&amp;display=block">
+  <script>try{document.fonts.load('20px "Material Symbols Outlined"',"arrow_backarrow_forwarddark_modelight_mode").then(function(f){if(f.length)document.documentElement.classList.add("fly-msym")})}catch(e){}</script>
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin="">
+  <link rel="preconnect" href="https://p.typekit.net" crossorigin="">
+  <link rel="stylesheet" href="https://use.typekit.net/cmv5add.css" data-fly-font="">
+  <link rel="stylesheet" href="https://use.typekit.net/cna4jfp.css" data-fly-font="">
+  <link rel="stylesheet" href="https://use.typekit.net/wck5koo.css" data-fly-font="">
 
   <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
             html.glightbox-open { overflow: initial; height: 100%; }
@@ -88,7 +94,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="red" data-mx-topbar="glass">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass" class="fly-margin-left fly-chrome-none" data-fly-hue="cherry">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -109,7 +115,6 @@
     </div>
     
     
-  <vexy-menu site-label="Localization" site-url="https://vexy.dev/vexy-localizzy/" mode="dark" mobile-menu="materialx" mobile-search="materialx"></vexy-menu>
   
       
 
@@ -148,7 +153,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="red" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
@@ -158,7 +163,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="red" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
@@ -221,7 +226,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
   </div>
   <div class="md-source__repository">
-    vexyart/vexy-localizzy
+    GitHub
   </div>
 </a>
       </div>
@@ -498,7 +503,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
   </div>
   <div class="md-source__repository">
-    vexyart/vexy-localizzy
+    GitHub
   </div>
 </a>
     </div>
@@ -507,6 +512,7 @@
     
       
       
+  
   
   
   
@@ -534,6 +540,7 @@
     
       
       
+  
   
   
   
@@ -588,12 +595,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Part 1. Foundations">
     
   
     Part 1. Foundations
@@ -616,12 +624,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/what-this-part-knows/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="101. What this part knows">
     
   
     101. What this part knows
@@ -644,12 +653,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/what-localization-is/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="102. What localization is: GILT, locale, and the difference between translating and adapting">
     
   
     102. What localization is: GILT, locale, and the difference between translating and adapting
@@ -672,12 +682,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/a-short-history/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="103. A short history: from code pages and DOS to continuous delivery">
     
   
     103. A short history: from code pages and DOS to continuous delivery
@@ -700,12 +711,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/characters-and-encodings/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="104. Characters and encodings: Unicode, normalization and what a string is">
     
   
     104. Characters and encodings: Unicode, normalization and what a string is
@@ -728,12 +740,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/locales-and-cldr/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="105. Locales and CLDR: language tags, regions, scripts and the data behind formats">
     
   
     105. Locales and CLDR: language tags, regions, scripts and the data behind formats
@@ -756,12 +769,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/numbers-dates-and-units/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="106. Numbers, dates, currencies and units: display conventions without changing values">
     
   
     106. Numbers, dates, currencies and units: display conventions without changing values
@@ -784,12 +798,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/plurals-gender-and-message-formats/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="107. Plurals, gender and message formats: CLDR categories, ICU MessageFormat, Qt %n">
     
   
     107. Plurals, gender and message formats: CLDR categories, ICU MessageFormat, Qt %n
@@ -812,12 +827,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/scripts-direction-and-fonts/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="108. Scripts, text direction and fonts: bidi, shaping and rendering">
     
   
     108. Scripts, text direction and fonts: bidi, shaping and rendering
@@ -840,12 +856,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/space-and-growth/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="109. Space and growth: expansion, truncation, wrapping and layout that survives translation">
     
   
     109. Space and growth: expansion, truncation, wrapping and layout that survives translation
@@ -868,12 +885,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../foundations/culture-and-cost/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="110. Culture, law and cost: what to adapt, what to leave, and what it costs">
     
   
     110. Culture, law and cost: what to adapt, what to leave, and what it costs
@@ -899,6 +917,7 @@
     
       
       
+  
   
   
   
@@ -953,12 +972,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Part 2. Internationalization engineering">
     
   
     Part 2. Internationalization engineering
@@ -981,12 +1001,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/what-this-part-knows/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="201. What this part knows">
     
   
     201. What this part knows
@@ -1009,12 +1030,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/world-ready-design/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="202. World-ready design: separating code from text, data from presentation">
     
   
     202. World-ready design: separating code from text, data from presentation
@@ -1037,12 +1059,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/externalizing-strings/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="203. Externalizing strings: keys, contexts, comments and the message-key model">
     
   
     203. Externalizing strings: keys, contexts, comments and the message-key model
@@ -1065,12 +1088,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/placeholders-and-grammar/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="204. Placeholders and grammar: variables, ordering, agreement and the no-concatenation rule">
     
   
     204. Placeholders and grammar: variables, ordering, agreement and the no-concatenation rule
@@ -1093,12 +1117,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/qt-instrumentation/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="205. Qt instrumentation: tr(), contexts, disambiguation, NOOP macros and .ui files">
     
   
     205. Qt instrumentation: tr(), contexts, disambiguation, NOOP macros and .ui files
@@ -1121,12 +1146,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/qt-toolchain-and-runtime/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="206. The Qt toolchain and runtime: lupdate, lrelease, lconvert, QTranslator, language switching">
     
   
     206. The Qt toolchain and runtime: lupdate, lrelease, lconvert, QTranslator, language switching
@@ -1149,12 +1175,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/web-and-typescript/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="207. Web and TypeScript: Intl, i18next, FormatJS, Lingui and typed keys">
     
   
     207. Web and TypeScript: Intl, i18next, FormatJS, Lingui and typed keys
@@ -1177,12 +1204,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/mirroring-and-rtl/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="208. Mirroring and right-to-left interfaces: layout, icons and mixed direction">
     
   
     208. Mirroring and right-to-left interfaces: layout, icons and mixed direction
@@ -1205,12 +1233,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/rendering-and-opentype/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="209. Rendering text: OpenType features, fallback fonts and complex scripts">
     
   
     209. Rendering text: OpenType features, fallback fonts and complex scripts
@@ -1233,12 +1262,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../engineering/testing-world-readiness/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="210. Testing world-readiness: pseudo-localization, locale switching and mixed data">
     
   
     210. Testing world-readiness: pseudo-localization, locale switching and mixed data
@@ -1264,6 +1294,7 @@
     
       
       
+  
   
   
   
@@ -1318,12 +1349,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Part 3. Formats and data">
     
   
     Part 3. Formats and data
@@ -1346,12 +1378,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/what-this-part-knows/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="301. What this part knows">
     
   
     301. What this part knows
@@ -1374,12 +1407,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/qt-ts/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="302. Qt Linguist TS: contexts, numerus forms, states and what lupdate rewrites">
     
   
     302. Qt Linguist TS: contexts, numerus forms, states and what lupdate rewrites
@@ -1402,12 +1436,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/gettext-po/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="303. Gettext PO: msgctxt, plural headers, fuzzy and the tooling around it">
     
   
     303. Gettext PO: msgctxt, plural headers, fuzzy and the tooling around it
@@ -1430,12 +1465,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/xliff/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="304. XLIFF 1.2 and 2.1: the interchange format and its two dialects">
     
   
     304. XLIFF 1.2 and 2.1: the interchange format and its two dialects
@@ -1458,12 +1494,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/json-android-apple/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="305. JSON, Android XML and Apple strings: the application formats">
     
   
     305. JSON, Android XML and Apple strings: the application formats
@@ -1486,12 +1523,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/tmx-and-tbx/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="306. TMX and TBX: exchanging memories and terminology">
     
   
     306. TMX and TBX: exchanging memories and terminology
@@ -1514,12 +1552,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/the-canonical-model/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="307. The canonical model: one typed representation and the loss every conversion accepts">
     
   
     307. The canonical model: one typed representation and the loss every conversion accepts
@@ -1542,12 +1581,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/conversion-tools/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="308. Conversion tools: lconvert, Translate Toolkit, Okapi and when to write your own">
     
   
     308. Conversion tools: lconvert, Translate Toolkit, Okapi and when to write your own
@@ -1570,12 +1610,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/byte-preserving-edits/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="309. Byte-preserving edits: splice writers, diffs a reviewer can read, and provenance">
     
   
     309. Byte-preserving edits: splice writers, diffs a reviewer can read, and provenance
@@ -1598,12 +1639,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../formats/identity-and-upgrade/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="310. Identity and upgrade: matching messages across versions, retired strings, fresh catalogs">
     
   
     310. Identity and upgrade: matching messages across versions, retired strings, fresh catalogs
@@ -1629,6 +1671,7 @@
     
       
       
+  
   
   
   
@@ -1683,12 +1726,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../terminology/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Part 4. Terminology and memories">
     
   
     Part 4. Terminology and memories
@@ -1711,12 +1755,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../terminology/what-this-part-knows/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="401. What this part knows">
     
   
     401. What this part knows
@@ -1739,12 +1784,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../terminology/terminology-work/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="402. Terminology work: concepts, terms, definitions and why one meaning gets one word">
     
   
     402. Terminology work: concepts, terms, definitions and why one meaning gets one word
@@ -1767,12 +1813,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../terminology/a-glossary-schema/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="403. A glossary schema: term, definition, status, collision, translatable, sources">
     
   
     403. A glossary schema: term, definition, status, collision, translatable, sources
@@ -1795,12 +1842,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../terminology/the-fallback-original-term/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="404. The fallback original term: a plain English rendering for when the term will not travel">
     
   
     404. The fallback original term: a plain English rendering for when the term will not travel
@@ -1823,12 +1871,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../terminology/core-and-project-memories/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="405. Core and project memories: glossaries versus whole strings, and why a term lives in one place">
     
   
     405. Core and project memories: glossaries versus whole strings, and why a term lives in one place
@@ -1851,12 +1900,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../terminology/evidence-and-attestation/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="406. Evidence and attestation: choosing a translation from professional usage, not by translating the word">
     
   
     406. Evidence and attestation: choosing a translation from professional usage, not by translating the word
@@ -1879,12 +1929,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../terminology/house-voice-across-languages/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="407. House voice across languages: humor, Power names, Smart features, down-to-earth terms">
     
   
     407. House voice across languages: humor, Power names, Smart features, down-to-earth terms
@@ -1907,12 +1958,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../terminology/word-formation-and-derivation/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="408. Word formation and derivation: verbs and adjectives from a noun, native compounds, collective nouns">
     
   
     408. Word formation and derivation: verbs and adjectives from a noun, native compounds, collective nouns
@@ -1935,12 +1987,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../terminology/do-not-translate-with-restraint/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="409. Do-not-translate with restraint: brands, trademarks, identifiers, and everything else that may inflect">
     
   
     409. Do-not-translate with restraint: brands, trademarks, identifiers, and everything else that may inflect
@@ -1963,12 +2016,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../terminology/ledgers-and-decisions/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="410. Ledgers and decisions: recording every change with its reason so the next catalog cannot regress">
     
   
     410. Ledgers and decisions: recording every change with its reason so the next catalog cannot regress
@@ -1994,6 +2048,7 @@
     
       
       
+  
   
   
   
@@ -2048,12 +2103,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Part 5. Translating the interface">
     
   
     Part 5. Translating the interface
@@ -2076,12 +2132,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/what-this-part-knows/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="501. What this part knows">
     
   
     501. What this part knows
@@ -2104,12 +2161,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/headline-style/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="502. Headline style: keeping the compression of a compact source string">
     
   
     502. Headline style: keeping the compression of a compact source string
@@ -2132,12 +2190,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/no-added-detail/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="503. No added detail: pair not kerning pair, mask not mask layer, and the reverse">
     
   
     503. No added detail: pair not kerning pair, mask not mask layer, and the reverse
@@ -2160,12 +2219,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/mnemonics-shortcuts-and-keys/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="504. Mnemonics, shortcuts and key names: what the catalog may and may not change">
     
   
     504. Mnemonics, shortcuts and key names: what the catalog may and may not change
@@ -2188,12 +2248,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/plurals-in-practice/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="505. Plurals in practice: three Qt forms, four CLDR categories, fractions and zero">
     
   
     505. Plurals in practice: three Qt forms, four CLDR categories, fractions and zero
@@ -2216,12 +2277,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/placeholders-and-agreement/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="506. Placeholders and agreement: label and value, case, gender and runtime assembly">
     
   
     506. Placeholders and agreement: label and value, case, gender and runtime assembly
@@ -2244,12 +2306,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/registers-of-the-interface/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="507. Registers of the interface: labels, tooltips, help, manuals and store copy">
     
   
     507. Registers of the interface: labels, tooltips, help, manuals and store copy
@@ -2272,12 +2335,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/source-text-as-evidence/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="508. Source text as evidence: wrong strings, source defects and translating the behavior">
     
   
     508. Source text as evidence: wrong strings, source defects and translating the behavior
@@ -2300,12 +2364,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/language-portraits/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="509. Four language portraits: German compounds, Spanish dialect, French spacing, Polish cases">
     
   
     509. Four language portraits: German compounds, Spanish dialect, French spacing, Polish cases
@@ -2328,12 +2393,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../interface/review-in-the-running-app/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="510. Review in the running application: width, wrapping, mixed direction and the screenshot">
     
   
     510. Review in the running application: width, wrapping, mixed direction and the screenshot
@@ -2359,6 +2425,7 @@
     
       
       
+  
   
   
   
@@ -2413,12 +2480,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Part 6. Machine translation and AI">
     
   
     Part 6. Machine translation and AI
@@ -2441,12 +2509,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/what-this-part-knows/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="601. What this part knows">
     
   
     601. What this part knows
@@ -2469,12 +2538,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/from-rules-to-models/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="602. From rules to models: statistical, neural and large language model translation">
     
   
     602. From rules to models: statistical, neural and large language model translation
@@ -2497,12 +2567,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/context-engineering/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="603. Context engineering: what a model needs to translate a label correctly">
     
   
     603. Context engineering: what a model needs to translate a label correctly
@@ -2525,12 +2596,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/memory-first-pipelines/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="604. Memory-first pipelines: kept, memory, engine, pending">
     
   
     604. Memory-first pipelines: kept, memory, engine, pending
@@ -2553,12 +2625,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/glossary-enforcement/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="605. Glossary enforcement: sending the right terms, checking that they arrived">
     
   
     605. Glossary enforcement: sending the right terms, checking that they arrived
@@ -2581,12 +2654,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/the-placeholder-protocol/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="606. The placeholder protocol: parse, instruct, validate, repair">
     
   
     606. The placeholder protocol: parse, instruct, validate, repair
@@ -2609,12 +2683,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/routing-batching-and-cost/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="607. Routing, batching, caching and cost: which model for which string">
     
   
     607. Routing, batching, caching and cost: which model for which string
@@ -2637,12 +2712,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/quality-estimation-and-judges/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="608. Quality estimation and judges: QE metrics, LLM-as-judge, MQM scoring and their limits">
     
   
     608. Quality estimation and judges: QE metrics, LLM-as-judge, MQM scoring and their limits
@@ -2665,12 +2741,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/post-editing/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="609. Post-editing: what a human does with a draft, and how the draft-to-final diff feeds the glossary">
     
   
     609. Post-editing: what a human does with a draft, and how the draft-to-final diff feeds the glossary
@@ -2693,12 +2770,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../machine-translation/data-terms-and-trust/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="610. Data terms, privacy and trust: unreleased strings, provider policies and reproducibility">
     
   
     610. Data terms, privacy and trust: unreleased strings, provider policies and reproducibility
@@ -2724,6 +2802,7 @@
     
       
       
+  
   
   
   
@@ -2778,12 +2857,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Part 7. Process, quality and delivery">
     
   
     Part 7. Process, quality and delivery
@@ -2806,12 +2886,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/what-this-part-knows/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="701. What this part knows">
     
   
     701. What this part knows
@@ -2834,12 +2915,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/continuous-localization/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="702. Continuous localization: the loop from source change to compiled catalog">
     
   
     702. Continuous localization: the loop from source change to compiled catalog
@@ -2862,12 +2944,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/branches-and-merges/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="703. Branches, merges and conflicts: keeping git the source of truth">
     
   
     703. Branches, merges and conflicts: keeping git the source of truth
@@ -2890,12 +2973,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/the-qa-gate/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="704. The quality gate: deterministic checks, estimation, judges and the residual for humans">
     
   
     704. The quality gate: deterministic checks, estimation, judges and the residual for humans
@@ -2918,12 +3002,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/lqa-and-mqm/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="705. Linguistic quality assurance: MQM families, severities, thresholds and sign-off">
     
   
     705. Linguistic quality assurance: MQM families, severities, thresholds and sign-off
@@ -2946,12 +3031,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/pseudo-localization-and-layout/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="706. Pseudo-localization and layout testing: catching breakage before a translator sees it">
     
   
     706. Pseudo-localization and layout testing: catching breakage before a translator sees it
@@ -2974,12 +3060,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/review-tools-and-people/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="707. Review tools and people: what a reviewer needs on screen, and how reviewers rotate">
     
   
     707. Review tools and people: what a reviewer needs on screen, and how reviewers rotate
@@ -3002,12 +3089,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/vendors-tms-and-projects/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="708. Vendors, translation management systems and project management">
     
   
     708. Vendors, translation management systems and project management
@@ -3030,12 +3118,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/help-docs-and-media/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="709. Help, documentation, graphics and media: the content beyond the catalog">
     
   
     709. Help, documentation, graphics and media: the content beyond the catalog
@@ -3058,12 +3147,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../process/release-provenance-and-roadmap/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="710. Release, provenance and the roadmap: shipping, auditing, and what to build next">
     
   
     710. Release, provenance and the roadmap: shipping, auditing, and what to build next
@@ -3089,6 +3179,7 @@
     
       
       
+  
   
   
     
@@ -3148,12 +3239,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Part 8. The toolkit">
     
   
     Part 8. The toolkit
@@ -3176,12 +3268,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../getting-started/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Getting started">
     
   
     Getting started
@@ -3204,12 +3297,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../project/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Project configuration">
     
   
     Project configuration
@@ -3230,13 +3324,13 @@
                 
   
   
+  
     
   
   
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
         
@@ -3246,7 +3340,7 @@
           
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Command-line reference">
     
   
     Command-line reference
@@ -3264,7 +3358,7 @@
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Command-line reference">
     
   
     Command-line reference
@@ -3285,12 +3379,14 @@
   
   
   
+  
+    
     
   
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Contents
+      Command-line reference
     </label>
     <ul class="md-nav__list" data-md-component="toc">
       
@@ -3826,12 +3922,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../scanning/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Scanning Qt source">
     
   
     Scanning Qt source
@@ -3854,12 +3951,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../qt-tools/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Qt extraction, release and launch">
     
   
     Qt extraction, release and launch
@@ -3882,12 +3980,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../pseudo/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Pseudo-localization">
     
   
     Pseudo-localization
@@ -3910,12 +4009,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../upgrade/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Upgrading a Qt catalog">
     
   
     Upgrading a Qt catalog
@@ -3938,12 +4038,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../formats/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Catalog formats">
     
   
     Catalog formats
@@ -3966,12 +4067,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../memories/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Translating with memories">
     
   
     Translating with memories
@@ -3994,12 +4096,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../translation/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Translation batches and cache">
     
   
     Translation batches and cache
@@ -4022,12 +4125,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../json-files/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Translating JSON text files">
     
   
     Translating JSON text files
@@ -4050,12 +4154,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../quality/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Translation content QA">
     
   
     Translation content QA
@@ -4078,12 +4183,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../review/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Browser catalog review">
     
   
     Browser catalog review
@@ -4106,12 +4212,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../editorial/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Editorial review">
     
   
     Editorial review
@@ -4134,12 +4241,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../vocabulary/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Vocabulary corpus">
     
   
     Vocabulary corpus
@@ -4162,12 +4270,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../ci/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Continuous localization">
     
   
     Continuous localization
@@ -4190,12 +4299,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../troubleshooting/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Troubleshooting">
     
   
     Troubleshooting
@@ -4218,12 +4328,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../extraction/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Extract translation-memory pairs">
     
   
     Extract translation-memory pairs
@@ -4246,12 +4357,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../legacy-sources/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Legacy source projections">
     
   
     Legacy source projections
@@ -4274,12 +4386,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../corpus/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Corpus">
     
   
     Corpus
@@ -4298,6 +4411,7 @@
             
               
                 
+  
   
   
   
@@ -4321,7 +4435,7 @@
             
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Experimental">
     
   
     Experimental
@@ -4348,6 +4462,7 @@
             
               
                 
+  
   
   
   
@@ -4380,6 +4495,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../distillation/" class="md-nav__link">
         
@@ -4404,6 +4520,7 @@
             
               
                 
+  
   
   
   
@@ -4444,6 +4561,7 @@
   
   
   
+  
     
     
     
@@ -4463,7 +4581,7 @@
             
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Design">
     
   
     Design
@@ -4490,6 +4608,7 @@
             
               
                 
+  
   
   
   
@@ -4522,6 +4641,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../design/review/" class="md-nav__link">
         
@@ -4546,6 +4666,7 @@
             
               
                 
+  
   
   
   
@@ -4593,6 +4714,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="../../topics/" class="md-nav__link">
         
@@ -4616,6 +4738,7 @@
     
       
       
+  
   
   
   
@@ -4660,12 +4783,14 @@
   
   
   
+  
+    
     
   
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Contents
+      Command-line reference
     </label>
     <ul class="md-nav__list" data-md-component="toc">
       
@@ -5252,11 +5377,11 @@
   
 
 
-<h1 id="command-line-reference">Command-line reference<a class="headerlink" href="#command-line-reference" title="Permanent link">¶</a></h1>
+<h1 id="command-line-reference">Command-line reference<a aria-label="Permanent link" class="headerlink" href="#command-line-reference" title="Permanent link">¶</a></h1>
 <p>Generated by <code>scripts/gen_cli_docs.py</code> from <code>localizzy … --help</code>; do not edit by
 hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for booleans,
 <code>--noflag</code>. List flags take comma-separated values.</p>
-<h2 id="localizzy">localizzy<a class="headerlink" href="#localizzy" title="Permanent link">¶</a></h2>
+<h2 id="localizzy">localizzy<a aria-label="Permanent link" class="headerlink" href="#localizzy" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>NAME
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    localizzy
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
@@ -5317,7 +5442,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-0-58"><a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a>     translate_json
 </span><span id="__span-0-59"><a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a>       Translate flat JSON file SOURCE ({key: Markdown text}) into --target at --out.
 </span></code></pre></div>
-<h2 id="localizzy-source-fix">localizzy source-fix<a class="headerlink" href="#localizzy-source-fix" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-source-fix">localizzy source-fix<a aria-label="Permanent link" class="headerlink" href="#localizzy-source-fix" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>NAME
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    localizzy source-fix
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
@@ -5333,7 +5458,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>     apply
 </span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>       Apply finished English edits; --dry-run prints a diff without writing.
 </span></code></pre></div>
-<h2 id="localizzy-source-fix-prepare">localizzy source-fix prepare<a class="headerlink" href="#localizzy-source-fix-prepare" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-source-fix-prepare">localizzy source-fix prepare<a aria-label="Permanent link" class="headerlink" href="#localizzy-source-fix-prepare" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>NAME
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    localizzy source-fix prepare - Create the Linguist mirror and snapshot; refuse to overwrite existing work.
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
@@ -5359,7 +5484,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>NOTES
 </span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-source-fix-apply">localizzy source-fix apply<a class="headerlink" href="#localizzy-source-fix-apply" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-source-fix-apply">localizzy source-fix apply<a aria-label="Permanent link" class="headerlink" href="#localizzy-source-fix-apply" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>NAME
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    localizzy source-fix apply - Apply finished English edits; --dry-run prints a diff without writing.
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
@@ -5399,7 +5524,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-3-37"><a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a>NOTES
 </span><span id="__span-3-38"><a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-translate">localizzy translate<a class="headerlink" href="#localizzy-translate" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-translate">localizzy translate<a aria-label="Permanent link" class="headerlink" href="#localizzy-translate" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>NAME
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    localizzy translate - Translate CATALOG into --target using memories, then an optional engine.
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
@@ -5488,7 +5613,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-4-86"><a id="__codelineno-4-86" name="__codelineno-4-86" href="#__codelineno-4-86"></a>NOTES
 </span><span id="__span-4-87"><a id="__codelineno-4-87" name="__codelineno-4-87" href="#__codelineno-4-87"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-upgrade">localizzy upgrade<a class="headerlink" href="#localizzy-upgrade" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-upgrade">localizzy upgrade<a aria-label="Permanent link" class="headerlink" href="#localizzy-upgrade" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>NAME
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    localizzy upgrade - Port APPROVED translations onto FRESH lupdate output; write NEW and RETIRED.
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
@@ -5556,7 +5681,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-5-65"><a id="__codelineno-5-65" name="__codelineno-5-65" href="#__codelineno-5-65"></a>NOTES
 </span><span id="__span-5-66"><a id="__codelineno-5-66" name="__codelineno-5-66" href="#__codelineno-5-66"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-convert">localizzy convert<a class="headerlink" href="#localizzy-convert" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-convert">localizzy convert<a aria-label="Permanent link" class="headerlink" href="#localizzy-convert" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>NAME
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    localizzy convert - Convert catalogs; use source_format=i18next for application JSON.
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
@@ -5597,7 +5722,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-6-38"><a id="__codelineno-6-38" name="__codelineno-6-38" href="#__codelineno-6-38"></a>NOTES
 </span><span id="__span-6-39"><a id="__codelineno-6-39" name="__codelineno-6-39" href="#__codelineno-6-39"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-qa">localizzy qa<a class="headerlink" href="#localizzy-qa" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-qa">localizzy qa<a aria-label="Permanent link" class="headerlink" href="#localizzy-qa" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>NAME
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    localizzy qa - Run the deterministic content checks on a catalog; exit 1 on blocking findings.
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
@@ -5659,7 +5784,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-7-59"><a id="__codelineno-7-59" name="__codelineno-7-59" href="#__codelineno-7-59"></a>NOTES
 </span><span id="__span-7-60"><a id="__codelineno-7-60" name="__codelineno-7-60" href="#__codelineno-7-60"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-pseudo">localizzy pseudo<a class="headerlink" href="#localizzy-pseudo" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-pseudo">localizzy pseudo<a aria-label="Permanent link" class="headerlink" href="#localizzy-pseudo" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>NAME
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    localizzy pseudo - Write a pseudo-localized copy of CATALOG to OUT (format from OUT's suffix).
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
@@ -5691,7 +5816,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-8-29"><a id="__codelineno-8-29" name="__codelineno-8-29" href="#__codelineno-8-29"></a>NOTES
 </span><span id="__span-8-30"><a id="__codelineno-8-30" name="__codelineno-8-30" href="#__codelineno-8-30"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-review">localizzy review<a class="headerlink" href="#localizzy-review" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-review">localizzy review<a aria-label="Permanent link" class="headerlink" href="#localizzy-review" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>NAME
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    localizzy review - Serve catalogs with the optional review UI and API.
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
@@ -5727,7 +5852,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-9-33"><a id="__codelineno-9-33" name="__codelineno-9-33" href="#__codelineno-9-33"></a>NOTES
 </span><span id="__span-9-34"><a id="__codelineno-9-34" name="__codelineno-9-34" href="#__codelineno-9-34"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-inventory">localizzy inventory<a class="headerlink" href="#localizzy-inventory" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-inventory">localizzy inventory<a aria-label="Permanent link" class="headerlink" href="#localizzy-inventory" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>NAME
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    localizzy inventory - Inventory all .tmx and .ts XML catalogs recursively under ROOT.
 </span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
@@ -5751,7 +5876,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a>NOTES
 </span><span id="__span-10-22"><a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-vocab">localizzy vocab<a class="headerlink" href="#localizzy-vocab" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-vocab">localizzy vocab<a aria-label="Permanent link" class="headerlink" href="#localizzy-vocab" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>NAME
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    localizzy vocab - Inspect a vocabulary corpus at PATH: stats, list, validate, export or compare.
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
@@ -5796,7 +5921,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-11-42"><a id="__codelineno-11-42" name="__codelineno-11-42" href="#__codelineno-11-42"></a>NOTES
 </span><span id="__span-11-43"><a id="__codelineno-11-43" name="__codelineno-11-43" href="#__codelineno-11-43"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-doctor">localizzy doctor<a class="headerlink" href="#localizzy-doctor" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-doctor">localizzy doctor<a aria-label="Permanent link" class="headerlink" href="#localizzy-doctor" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>NAME
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    localizzy doctor - Report platform, Python, external tools and optional extras; install nothing.
 </span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
@@ -5806,7 +5931,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>DESCRIPTION
 </span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>    Report platform, Python, external tools and optional extras; install nothing.
 </span></code></pre></div>
-<h2 id="localizzy-init">localizzy init<a class="headerlink" href="#localizzy-init" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-init">localizzy init<a aria-label="Permanent link" class="headerlink" href="#localizzy-init" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>NAME
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    localizzy init - Write a starter localizzy.toml under ROOT; an existing file is kept unless --force.
 </span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
@@ -5824,7 +5949,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>        Type: bool
 </span><span id="__span-13-16"><a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>        Default: False
 </span></code></pre></div>
-<h2 id="localizzy-diff">localizzy diff<a class="headerlink" href="#localizzy-diff" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-diff">localizzy diff<a aria-label="Permanent link" class="headerlink" href="#localizzy-diff" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>NAME
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    localizzy diff - Compare approved catalog OLD with fresh catalog NEW; print a Markdown report.
 </span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
@@ -5850,7 +5975,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-14-23"><a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a>NOTES
 </span><span id="__span-14-24"><a id="__codelineno-14-24" name="__codelineno-14-24" href="#__codelineno-14-24"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-shard">localizzy shard<a class="headerlink" href="#localizzy-shard" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-shard">localizzy shard<a aria-label="Permanent link" class="headerlink" href="#localizzy-shard" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>NAME
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    localizzy shard
 </span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
@@ -5866,7 +5991,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>     merge
 </span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>       Fill the --target template of SOURCE from translated SHARDS into --out.
 </span></code></pre></div>
-<h2 id="localizzy-shard-split">localizzy shard split<a class="headerlink" href="#localizzy-shard-split" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-shard-split">localizzy shard split<a aria-label="Permanent link" class="headerlink" href="#localizzy-shard-split" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>NAME
 </span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    localizzy shard split - Split catalog SOURCE into --parts shards in OUT_DIR, keeping contexts whole.
 </span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
@@ -5894,7 +6019,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-16-25"><a id="__codelineno-16-25" name="__codelineno-16-25" href="#__codelineno-16-25"></a>NOTES
 </span><span id="__span-16-26"><a id="__codelineno-16-26" name="__codelineno-16-26" href="#__codelineno-16-26"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-shard-merge">localizzy shard merge<a class="headerlink" href="#localizzy-shard-merge" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-shard-merge">localizzy shard merge<a aria-label="Permanent link" class="headerlink" href="#localizzy-shard-merge" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>NAME
 </span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    localizzy shard merge - Fill the --target template of SOURCE from translated SHARDS into --out.
 </span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
@@ -5925,7 +6050,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-17-28"><a id="__codelineno-17-28" name="__codelineno-17-28" href="#__codelineno-17-28"></a>NOTES
 </span><span id="__span-17-29"><a id="__codelineno-17-29" name="__codelineno-17-29" href="#__codelineno-17-29"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-translate_json">localizzy translate_json<a class="headerlink" href="#localizzy-translate_json" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-translate_json">localizzy translate_json<a aria-label="Permanent link" class="headerlink" href="#localizzy-translate_json" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>NAME
 </span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>    localizzy translate_json - Translate flat JSON file SOURCE ({key: Markdown text}) into --target at --out.
 </span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>
@@ -6004,7 +6129,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-18-76"><a id="__codelineno-18-76" name="__codelineno-18-76" href="#__codelineno-18-76"></a>NOTES
 </span><span id="__span-18-77"><a id="__codelineno-18-77" name="__codelineno-18-77" href="#__codelineno-18-77"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-editorial">localizzy editorial<a class="headerlink" href="#localizzy-editorial" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-editorial">localizzy editorial<a aria-label="Permanent link" class="headerlink" href="#localizzy-editorial" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>NAME
 </span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>    localizzy editorial
 </span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
@@ -6020,7 +6145,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>     apply
 </span><span id="__span-19-14"><a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a>       Apply accepted CANDIDATES (from ``review``) to CATALOG and write LEDGER.
 </span></code></pre></div>
-<h2 id="localizzy-editorial-review">localizzy editorial review<a class="headerlink" href="#localizzy-editorial-review" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-editorial-review">localizzy editorial review<a aria-label="Permanent link" class="headerlink" href="#localizzy-editorial-review" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>NAME
 </span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>    localizzy editorial review - Ask a model to review the --target translation in CATALOG; append proposals to OUT.
 </span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
@@ -6094,7 +6219,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-20-71"><a id="__codelineno-20-71" name="__codelineno-20-71" href="#__codelineno-20-71"></a>NOTES
 </span><span id="__span-20-72"><a id="__codelineno-20-72" name="__codelineno-20-72" href="#__codelineno-20-72"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-editorial-apply">localizzy editorial apply<a class="headerlink" href="#localizzy-editorial-apply" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-editorial-apply">localizzy editorial apply<a aria-label="Permanent link" class="headerlink" href="#localizzy-editorial-apply" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>NAME
 </span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>    localizzy editorial apply - Apply accepted CANDIDATES (from ``review``) to CATALOG and write LEDGER.
 </span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>
@@ -6157,7 +6282,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-21-60"><a id="__codelineno-21-60" name="__codelineno-21-60" href="#__codelineno-21-60"></a>NOTES
 </span><span id="__span-21-61"><a id="__codelineno-21-61" name="__codelineno-21-61" href="#__codelineno-21-61"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-project">localizzy project<a class="headerlink" href="#localizzy-project" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-project">localizzy project<a aria-label="Permanent link" class="headerlink" href="#localizzy-project" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>NAME
 </span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>    localizzy project
 </span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>
@@ -6176,7 +6301,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-22-16"><a id="__codelineno-22-16" name="__codelineno-22-16" href="#__codelineno-22-16"></a>     build_ui
 </span><span id="__span-22-17"><a id="__codelineno-22-17" name="__codelineno-22-17" href="#__codelineno-22-17"></a>       Rebuild the project memory of CODE from its approved catalog.
 </span></code></pre></div>
-<h2 id="localizzy-project-upgrade">localizzy project upgrade<a class="headerlink" href="#localizzy-project-upgrade" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-project-upgrade">localizzy project upgrade<a aria-label="Permanent link" class="headerlink" href="#localizzy-project-upgrade" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>NAME
 </span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>    localizzy project upgrade - Port the approved catalog of CODE onto the fresh lupdate output.
 </span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>
@@ -6225,7 +6350,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-23-46"><a id="__codelineno-23-46" name="__codelineno-23-46" href="#__codelineno-23-46"></a>NOTES
 </span><span id="__span-23-47"><a id="__codelineno-23-47" name="__codelineno-23-47" href="#__codelineno-23-47"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-project-translate">localizzy project translate<a class="headerlink" href="#localizzy-project-translate" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-project-translate">localizzy project translate<a aria-label="Permanent link" class="headerlink" href="#localizzy-project-translate" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>NAME
 </span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>    localizzy project translate - Fill the catalog of CODE from its memories, then the engine.
 </span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>
@@ -6270,7 +6395,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-24-42"><a id="__codelineno-24-42" name="__codelineno-24-42" href="#__codelineno-24-42"></a>NOTES
 </span><span id="__span-24-43"><a id="__codelineno-24-43" name="__codelineno-24-43" href="#__codelineno-24-43"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-project-build_ui">localizzy project build_ui<a class="headerlink" href="#localizzy-project-build_ui" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-project-build_ui">localizzy project build_ui<a aria-label="Permanent link" class="headerlink" href="#localizzy-project-build_ui" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>NAME
 </span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>    localizzy project build_ui - Rebuild the project memory of CODE from its approved catalog.
 </span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>
@@ -6297,7 +6422,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-25-24"><a id="__codelineno-25-24" name="__codelineno-25-24" href="#__codelineno-25-24"></a>NOTES
 </span><span id="__span-25-25"><a id="__codelineno-25-25" name="__codelineno-25-25" href="#__codelineno-25-25"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-qt">localizzy qt<a class="headerlink" href="#localizzy-qt" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-qt">localizzy qt<a aria-label="Permanent link" class="headerlink" href="#localizzy-qt" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>NAME
 </span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>    localizzy qt
 </span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>
@@ -6321,7 +6446,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-26-21"><a id="__codelineno-26-21" name="__codelineno-26-21" href="#__codelineno-26-21"></a>     release
 </span><span id="__span-26-22"><a id="__codelineno-26-22" name="__codelineno-26-22" href="#__codelineno-26-22"></a>       Compile .ts catalogs to .qm with Qt lrelease, beside each catalog or in --out-dir.
 </span></code></pre></div>
-<h2 id="localizzy-qt-scan">localizzy qt scan<a class="headerlink" href="#localizzy-qt-scan" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-qt-scan">localizzy qt scan<a aria-label="Permanent link" class="headerlink" href="#localizzy-qt-scan" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>NAME
 </span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>    localizzy qt scan - Audit Qt/C++ sources and .ui forms for strings that will not translate.
 </span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>
@@ -6362,7 +6487,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-27-38"><a id="__codelineno-27-38" name="__codelineno-27-38" href="#__codelineno-27-38"></a>        Type: Optional[str | None]
 </span><span id="__span-27-39"><a id="__codelineno-27-39" name="__codelineno-27-39" href="#__codelineno-27-39"></a>        Default: None
 </span></code></pre></div>
-<h2 id="localizzy-qt-extract">localizzy qt extract<a class="headerlink" href="#localizzy-qt-extract" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-qt-extract">localizzy qt extract<a aria-label="Permanent link" class="headerlink" href="#localizzy-qt-extract" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>NAME
 </span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>    localizzy qt extract - Run Qt lupdate over source directories or .pro files into PREFIX_&lt;locale&gt;.ts.
 </span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>
@@ -6403,7 +6528,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-28-38"><a id="__codelineno-28-38" name="__codelineno-28-38" href="#__codelineno-28-38"></a>        Type: Optional[str | None]
 </span><span id="__span-28-39"><a id="__codelineno-28-39" name="__codelineno-28-39" href="#__codelineno-28-39"></a>        Default: None
 </span></code></pre></div>
-<h2 id="localizzy-qt-release">localizzy qt release<a class="headerlink" href="#localizzy-qt-release" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-qt-release">localizzy qt release<a aria-label="Permanent link" class="headerlink" href="#localizzy-qt-release" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>NAME
 </span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>    localizzy qt release - Compile .ts catalogs to .qm with Qt lrelease, beside each catalog or in --out-dir.
 </span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>
@@ -6422,7 +6547,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-29-16"><a id="__codelineno-29-16" name="__codelineno-29-16" href="#__codelineno-29-16"></a>        Type: Optional[str | None]
 </span><span id="__span-29-17"><a id="__codelineno-29-17" name="__codelineno-29-17" href="#__codelineno-29-17"></a>        Default: None
 </span></code></pre></div>
-<h2 id="localizzy-qt-applang">localizzy qt applang<a class="headerlink" href="#localizzy-qt-applang" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-qt-applang">localizzy qt applang<a aria-label="Permanent link" class="headerlink" href="#localizzy-qt-applang" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>NAME
 </span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>    localizzy qt applang
 </span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>
@@ -6441,7 +6566,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-30-16"><a id="__codelineno-30-16" name="__codelineno-30-16" href="#__codelineno-30-16"></a>     write_commands
 </span><span id="__span-30-17"><a id="__codelineno-30-17" name="__codelineno-30-17" href="#__codelineno-30-17"></a>       Write one double-clickable &lt;name&gt;-&lt;lang&gt;.command launcher per UI language into OUT.
 </span></code></pre></div>
-<h2 id="localizzy-qt-applang-list">localizzy qt applang list<a class="headerlink" href="#localizzy-qt-applang-list" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-qt-applang-list">localizzy qt applang list<a aria-label="Permanent link" class="headerlink" href="#localizzy-qt-applang-list" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>NAME
 </span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>    localizzy qt applang list - List the UI languages compiled into a macOS Qt app as PREFIX_&lt;lang&gt;.qm resources.
 </span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>
@@ -6465,7 +6590,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-31-21"><a id="__codelineno-31-21" name="__codelineno-31-21" href="#__codelineno-31-21"></a>NOTES
 </span><span id="__span-31-22"><a id="__codelineno-31-22" name="__codelineno-31-22" href="#__codelineno-31-22"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-qt-applang-run">localizzy qt applang run<a class="headerlink" href="#localizzy-qt-applang-run" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-qt-applang-run">localizzy qt applang run<a aria-label="Permanent link" class="headerlink" href="#localizzy-qt-applang-run" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>NAME
 </span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>    localizzy qt applang run - Launch a macOS Qt app in UI language LANG; --new starts a separate instance.
 </span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a>
@@ -6491,7 +6616,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-32-23"><a id="__codelineno-32-23" name="__codelineno-32-23" href="#__codelineno-32-23"></a>NOTES
 </span><span id="__span-32-24"><a id="__codelineno-32-24" name="__codelineno-32-24" href="#__codelineno-32-24"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-qt-applang-write_commands">localizzy qt applang write_commands<a class="headerlink" href="#localizzy-qt-applang-write_commands" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-qt-applang-write_commands">localizzy qt applang write_commands<a aria-label="Permanent link" class="headerlink" href="#localizzy-qt-applang-write_commands" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>NAME
 </span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>    localizzy qt applang write_commands - Write one double-clickable &lt;name&gt;-&lt;lang&gt;.command launcher per UI language into OUT.
 </span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>
@@ -6517,7 +6642,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-33-23"><a id="__codelineno-33-23" name="__codelineno-33-23" href="#__codelineno-33-23"></a>NOTES
 </span><span id="__span-33-24"><a id="__codelineno-33-24" name="__codelineno-33-24" href="#__codelineno-33-24"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-tm">localizzy tm<a class="headerlink" href="#localizzy-tm" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-tm">localizzy tm<a aria-label="Permanent link" class="headerlink" href="#localizzy-tm" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>NAME
 </span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>    localizzy tm
 </span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a>
@@ -6563,7 +6688,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-34-43"><a id="__codelineno-34-43" name="__codelineno-34-43" href="#__codelineno-34-43"></a>     extract
 </span><span id="__span-34-44"><a id="__codelineno-34-44" name="__codelineno-34-44" href="#__codelineno-34-44"></a>       Extract selected TMX pairs from bilingual, paired or multilingual resources.
 </span></code></pre></div>
-<h2 id="localizzy-tm-tmx2qph">localizzy tm tmx2qph<a class="headerlink" href="#localizzy-tm-tmx2qph" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-tm-tmx2qph">localizzy tm tmx2qph<a aria-label="Permanent link" class="headerlink" href="#localizzy-tm-tmx2qph" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>NAME
 </span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>    localizzy tm tmx2qph - Convert a TMX file to a Qt phrase book, retaining every pair in input order.
 </span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>
@@ -6601,7 +6726,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-35-35"><a id="__codelineno-35-35" name="__codelineno-35-35" href="#__codelineno-35-35"></a>NOTES
 </span><span id="__span-35-36"><a id="__codelineno-35-36" name="__codelineno-35-36" href="#__codelineno-35-36"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-tm-tmx2html">localizzy tm tmx2html<a class="headerlink" href="#localizzy-tm-tmx2html" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-tm-tmx2html">localizzy tm tmx2html<a aria-label="Permanent link" class="headerlink" href="#localizzy-tm-tmx2html" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>NAME
 </span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>    localizzy tm tmx2html - Render a TMX as a self-contained HTML table with filters and click-to-copy.
 </span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a>
@@ -6642,7 +6767,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-36-38"><a id="__codelineno-36-38" name="__codelineno-36-38" href="#__codelineno-36-38"></a>NOTES
 </span><span id="__span-36-39"><a id="__codelineno-36-39" name="__codelineno-36-39" href="#__codelineno-36-39"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-tm-build_ui">localizzy tm build_ui<a class="headerlink" href="#localizzy-tm-build_ui" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-tm-build_ui">localizzy tm build_ui<a aria-label="Permanent link" class="headerlink" href="#localizzy-tm-build_ui" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>NAME
 </span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>    localizzy tm build_ui - Build a project memory (every finished message) from a Qt .ts catalog.
 </span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>
@@ -6674,7 +6799,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-37-29"><a id="__codelineno-37-29" name="__codelineno-37-29" href="#__codelineno-37-29"></a>NOTES
 </span><span id="__span-37-30"><a id="__codelineno-37-30" name="__codelineno-37-30" href="#__codelineno-37-30"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-tm-lookup">localizzy tm lookup<a class="headerlink" href="#localizzy-tm-lookup" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-tm-lookup">localizzy tm lookup<a aria-label="Permanent link" class="headerlink" href="#localizzy-tm-lookup" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>NAME
 </span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>    localizzy tm lookup - Look up every source of TS in the ``&lt;lang&gt;-*.tmx`` memories of TMX_DIR.
 </span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>
@@ -6712,7 +6837,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-38-35"><a id="__codelineno-38-35" name="__codelineno-38-35" href="#__codelineno-38-35"></a>NOTES
 </span><span id="__span-38-36"><a id="__codelineno-38-36" name="__codelineno-38-36" href="#__codelineno-38-36"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-tm-glossary_json">localizzy tm glossary_json<a class="headerlink" href="#localizzy-tm-glossary_json" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-tm-glossary_json">localizzy tm glossary_json<a aria-label="Permanent link" class="headerlink" href="#localizzy-tm-glossary_json" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>NAME
 </span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a>    localizzy tm glossary_json - Write a {source term: {code: translation}} JSON view of glossary memories to OUT.
 </span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a>
@@ -6751,7 +6876,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-39-36"><a id="__codelineno-39-36" name="__codelineno-39-36" href="#__codelineno-39-36"></a>NOTES
 </span><span id="__span-39-37"><a id="__codelineno-39-37" name="__codelineno-39-37" href="#__codelineno-39-37"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-tm-ts2tmx">localizzy tm ts2tmx<a class="headerlink" href="#localizzy-tm-ts2tmx" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-tm-ts2tmx">localizzy tm ts2tmx<a aria-label="Permanent link" class="headerlink" href="#localizzy-tm-ts2tmx" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>NAME
 </span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>    localizzy tm ts2tmx - Convert one .ts file or every .ts under a folder to TMX (legacy language policy).
 </span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>
@@ -6783,7 +6908,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-40-29"><a id="__codelineno-40-29" name="__codelineno-40-29" href="#__codelineno-40-29"></a>NOTES
 </span><span id="__span-40-30"><a id="__codelineno-40-30" name="__codelineno-40-30" href="#__codelineno-40-30"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-tm-po2tmx">localizzy tm po2tmx<a class="headerlink" href="#localizzy-tm-po2tmx" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-tm-po2tmx">localizzy tm po2tmx<a aria-label="Permanent link" class="headerlink" href="#localizzy-tm-po2tmx" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>NAME
 </span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>    localizzy tm po2tmx - Convert one .po file or every .po under a folder to TMX (legacy language policy).
 </span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a>
@@ -6819,7 +6944,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-41-33"><a id="__codelineno-41-33" name="__codelineno-41-33" href="#__codelineno-41-33"></a>NOTES
 </span><span id="__span-41-34"><a id="__codelineno-41-34" name="__codelineno-41-34" href="#__codelineno-41-34"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-tm-lproj2tmx">localizzy tm lproj2tmx<a class="headerlink" href="#localizzy-tm-lproj2tmx" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-tm-lproj2tmx">localizzy tm lproj2tmx<a aria-label="Permanent link" class="headerlink" href="#localizzy-tm-lproj2tmx" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>NAME
 </span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a>    localizzy tm lproj2tmx - Scan a directory for Apple .lproj resources and .loctable files; write &lt;lang&gt;.tmx.
 </span><span id="__span-42-3"><a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a>
@@ -6859,7 +6984,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-42-37"><a id="__codelineno-42-37" name="__codelineno-42-37" href="#__codelineno-42-37"></a>        Default: None
 </span><span id="__span-42-38"><a id="__codelineno-42-38" name="__codelineno-42-38" href="#__codelineno-42-38"></a>        directory to scan recursively (app bundle or extracted glossary).
 </span></code></pre></div>
-<h2 id="localizzy-tm-adobe2tmx">localizzy tm adobe2tmx<a class="headerlink" href="#localizzy-tm-adobe2tmx" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-tm-adobe2tmx">localizzy tm adobe2tmx<a aria-label="Permanent link" class="headerlink" href="#localizzy-tm-adobe2tmx" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>NAME
 </span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a>    localizzy tm adobe2tmx - Convert an Adobe app folder's localization resources into per-language TMX.
 </span><span id="__span-43-3"><a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a>
@@ -6902,7 +7027,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-43-40"><a id="__codelineno-43-40" name="__codelineno-43-40" href="#__codelineno-43-40"></a>NOTES
 </span><span id="__span-43-41"><a id="__codelineno-43-41" name="__codelineno-43-41" href="#__codelineno-43-41"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-tm-oss2tmx">localizzy tm oss2tmx<a class="headerlink" href="#localizzy-tm-oss2tmx" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-tm-oss2tmx">localizzy tm oss2tmx<a aria-label="Permanent link" class="headerlink" href="#localizzy-tm-oss2tmx" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>NAME
 </span><span id="__span-44-2"><a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a>    localizzy tm oss2tmx - Fetch upstream translations of open-source apps and write &lt;app&gt;/&lt;lang&gt;.tmx.
 </span><span id="__span-44-3"><a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a>
@@ -6942,7 +7067,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-44-37"><a id="__codelineno-44-37" name="__codelineno-44-37" href="#__codelineno-44-37"></a>NOTES
 </span><span id="__span-44-38"><a id="__codelineno-44-38" name="__codelineno-44-38" href="#__codelineno-44-38"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-tm-norm">localizzy tm norm<a class="headerlink" href="#localizzy-tm-norm" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-tm-norm">localizzy tm norm<a aria-label="Permanent link" class="headerlink" href="#localizzy-tm-norm" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>NAME
 </span><span id="__span-45-2"><a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a>    localizzy tm norm - Rename every .tmx under a folder to its shortest BCP 47 tag (legacy tmxnorm).
 </span><span id="__span-45-3"><a id="__codelineno-45-3" name="__codelineno-45-3" href="#__codelineno-45-3"></a>
@@ -6970,7 +7095,7 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
 </span><span id="__span-45-25"><a id="__codelineno-45-25" name="__codelineno-45-25" href="#__codelineno-45-25"></a>NOTES
 </span><span id="__span-45-26"><a id="__codelineno-45-26" name="__codelineno-45-26" href="#__codelineno-45-26"></a>    You can also use flags syntax for POSITIONAL ARGUMENTS
 </span></code></pre></div>
-<h2 id="localizzy-tm-extract">localizzy tm extract<a class="headerlink" href="#localizzy-tm-extract" title="Permanent link">¶</a></h2>
+<h2 id="localizzy-tm-extract">localizzy tm extract<a aria-label="Permanent link" class="headerlink" href="#localizzy-tm-extract" title="Permanent link">¶</a></h2>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>NAME
 </span><span id="__span-46-2"><a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a>    localizzy tm extract - Extract selected TMX pairs from bilingual, paired or multilingual resources.
 </span><span id="__span-46-3"><a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a>
@@ -7085,35 +7210,21 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
       
       <nav class="md-footer__inner md-grid" aria-label="Footer">
         
-          
           <a href="../project/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Project configuration">
-            <div class="md-footer__button md-icon">
-              
+            <div class="md-footer__button md-icon fly-arrow fly-arrow--back" aria-hidden="true">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
             </div>
             <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Previous
-              </span>
-              <div class="md-ellipsis">
-                Project configuration
-              </div>
+              <div class="md-ellipsis">Project configuration</div>
             </div>
           </a>
         
         
-          
           <a href="../scanning/" class="md-footer__link md-footer__link--next" aria-label="Next: Scanning Qt source">
             <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Scanning Qt source
-              </div>
+              <div class="md-ellipsis">Scanning Qt source</div>
             </div>
-            <div class="md-footer__button md-icon">
-              
+            <div class="md-footer__button md-icon fly-arrow fly-arrow--forward" aria-hidden="true">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
             </div>
           </a>
@@ -7121,23 +7232,9 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
       </nav>
     
   
-  <div class="md-footer-meta md-typeset">
-    <div class="md-footer-meta__inner md-grid">
-      <div class="md-copyright">
   
-  
-    Made with
-    <a href="https://jaywhj.github.io/mkdocs-materialx/" target="_blank" rel="noopener">
-      MaterialX
-    </a>
-  
-</div>
-      
-    </div>
-  </div>
 </footer>
       
-  <vexy-footer mode="dark"></vexy-footer>
 
     </div>
     <div class="md-dialog" data-md-component="dialog">
@@ -7151,15 +7248,13 @@ hand. Fire accepts <code>--flag value</code>, <code>--flag=value</code> and, for
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "code": {"fold": {"enabled": true}}, "features": ["navigation.path", "navigation.tabs", "navigation.top", "navigation.footer", "toc.follow", "content.code.annotate", "content.code.copy", "content.code.select", "content.tabs.link", "content.footnote.tooltips", "content.tooltips"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
+  
       <script src="../../assets/javascripts/bundle.fc193f93.min.js"></script>
       
-        <script src="../../js/print-site.js"></script>
-      
-        <script src="https://i.fontlab.com/fltheme26/1.0.0/basecoat.js"></script>
-      
-        <script src="https://i.fontlab.com/fltheme26/1.0.0/theme.js"></script>
-      
     
+  <script src="../../assets/fly/fly-bridge.js?v=86c9984233"></script>
+  <script type="module" src="../../assets/fly/fly.js?v=f51ac22526"></script>
+
   
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
 </script></body></html>

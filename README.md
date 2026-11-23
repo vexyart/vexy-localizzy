@@ -257,8 +257,9 @@ message. See [memories](src_docs/md/8-toolkit/memories.md).
 
 The book and the package documentation are published as one site at
 [vexy.dev/vexy-localizzy](https://vexy.dev/vexy-localizzy/).
-The source is `src_docs/md`; `docs/` is the build output. The
-[toolkit part](https://vexy.dev/vexy-localizzy/toolkit/) holds these pages:
+Run `./build.sh docs` to check the Markdown in `src_docs/md` and rebuild
+`docs/` in strict mode. The site uses fly-january 0.1.1 with `chrome: none`.
+The [toolkit part](https://vexy.dev/vexy-localizzy/toolkit/) holds these pages:
 
 - [Getting started](src_docs/md/8-toolkit/getting-started.md): install, extras, a first run.
 - [Project file](src_docs/md/8-toolkit/project.md): `localizzy.toml` and the `project` commands.
