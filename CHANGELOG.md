@@ -46,6 +46,7 @@ and direct TMX/table/QPH parity checks. Runtime UI review is not claimed.
 
 ## Unreleased
 
+- Build the documentation with fly-january 0.3.0 or later.
 - PyPI Trusted Publishing runs through `release.yml` (`949bc89`). The owner must keep the trusted publisher for project `vexy-localizzy` configured for repository `vexyart/vexy-localizzy`, workflow `release.yml`, environment `pypi`. PyPI’s 1.1.2 wheel and sdist attestations confirm this mapping.
 - PyPI supplies abersetz 1.1.1 for the translation extra, verified by installing Localizzy 1.1.2 in a clean Python 3.12 tool environment.
 - Verified the published translation, sources and review extras together: `doctor`, memory-only translation (one memory hit), QA (eight units), Qt scan (one UI file) and the reviewer (eight units over HTTP).

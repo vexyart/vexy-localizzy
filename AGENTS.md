@@ -5,5 +5,5 @@ this_file: AGENTS.md
 
 Run `./build.sh docs` after changing `src_docs/`. It checks the Markdown and
 strictly rebuilds the tracked GitHub Pages site in `docs/`. Configure the theme
-in `src_docs/mkdocs.yml`. This unofficial site uses fly-january 0.2.1 with
+in `src_docs/mkdocs.yml`. This unofficial site uses fly-january 0.3.0 or later with
 `extra.fly.chrome: none`.

@@ -9,7 +9,7 @@
 #   src_docs/build.sh check    # markdown checks only (no dashes, banned words, headers)
 #   src_docs/build.sh --docs [properdocs build options]   # plain build, no checks
 #
-# Needs only uv (uvx): every tool runs from pinned packages, so the same command
+# Needs only uv (uvx): every tool runs from declared dependencies, so the same command
 # works locally and in .github/workflows/docs.yml.
 
 set -euo pipefail
@@ -19,12 +19,12 @@ cd "${SCRIPT_DIR}"
 
 COMMAND="${1:-build}"
 
-# Run a command inside the pinned documentation tool environment.
+# Run a command inside the documentation tool environment.
 docs_uvx() {
   uvx --python 3.13 --from properdocs==1.6.7 \
     --with mkdocs==1.6.1 \
     --with mkdocs-materialx==10.1.8 \
-    --with fly-january==0.2.1 \
+    --with 'fly-january>=0.3.0' \
     --with mkdocs-print-site-plugin==2.9 \
     --with mkdocs-glightbox==0.5.2 \
     --with vexy-mkdocs-strip-number-prefix==1.0.12 \
