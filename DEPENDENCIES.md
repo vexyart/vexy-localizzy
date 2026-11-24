@@ -131,14 +131,12 @@ line-edit/plain-text values omitted by quiht-core 1.0.8.
 
 The optional `translation` extra requires `abersetz>=1.1,<2` for glossary and
 example prompt construction and output extraction, together with OpenAI's SDK.
-abersetz 1.1 is not on PyPI yet, so `[tool.uv.sources]` resolves it from the
-sibling checkout `../../github.twardoch/pub/abersetz` as an editable path source;
-that checkout's hatch-vcs version reads `1.0.29.dev0` until the 1.1 tag exists.
-Switch the source back to PyPI once 1.1 is published. The transport calls the
-public `LlmEngine(..., max_attempts=1)` so that each request is one attempt;
-Localizzy owns fallback and cooldown policy. `TRANSPORT_ID` (`abersetz:1.1;…`) is
-part of the translation cache key, so a changed engine version starts a new cache
-entry. No translation engine implementation is vendored.
+PyPI provides abersetz 1.1.1. The development lock still uses the editable
+sibling checkout `../../github.twardoch/pub/abersetz`. The switch to PyPI is
+tracked in PLAN.md. The transport calls `LlmEngine(..., max_attempts=1)` once
+per attempt. Localizzy owns fallback and cooldown policy. The translation cache
+key includes `TRANSPORT_ID` with a fixed abersetz version. No translation engine
+implementation is vendored.
 
 `formats/qt_numerus.py` holds Qt Linguist's numerus form count per language. It
 was read from qttools `src/linguist/shared/numerus.cpp` (branch 5.15) on

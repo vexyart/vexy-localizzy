@@ -46,6 +46,10 @@ and direct TMX/table/QPH parity checks. Runtime UI review is not claimed.
 
 ## Unreleased
 
+- PyPI Trusted Publishing runs through `release.yml` (`949bc89`). The owner must keep the trusted publisher for project `vexy-localizzy` configured for repository `vexyart/vexy-localizzy`, workflow `release.yml`, environment `pypi`. PyPI’s 1.1.2 wheel and sdist attestations confirm this mapping.
+- PyPI supplies abersetz 1.1.1 for the translation extra, verified by installing Localizzy 1.1.2 in a clean Python 3.12 tool environment.
+- Verified the published translation, sources and review extras together: `doctor`, memory-only translation (one memory hit), QA (eight units), Qt scan (one UI file) and the reviewer (eight units over HTTP).
+
 - Site now uses the fly-january 0.2.1 theme (chrome: none).
 
 ### 2026-10-01: Limits found while drafting new languages
@@ -285,16 +289,13 @@ Fixes for the issue 145 code review. Each finding has a regression test.
   numeric regions (`es-419`), writes European Portuguese as `pt-PT`, and maps
   Apple `pt.lproj` and `Portuguese.lproj` to `pt-BR`. Two po2tmx goldens were
   updated because their inputs exercise this; the golden README records it.
-- **L18**. Glossary term hits are written unfinished by default. The default
-  `--finish-on` for `translate` and `upgrade` is now `id,context`.
+- **L18**. Glossary term hits default to unfinished in `translate` and `upgrade` (`--finish-on id,context`, regression tests in `3cbf3aa`).
 - **L19**. A glossary TU with an unknown `x-status` such as `deprecated` is
   excluded instead of aborting the whole glossary load.
 - **L20**. `build-ui` writes `x-numerus-form` for one-form plurals (zh, ja,
   ko), so such messages match their own reviewed translation.
-- **L21**. `translate` exits 1 whenever the result is not ready, not only when
-  units are pending.
-- **L22**. The Qt numerus table knows Norwegian `no` (2 forms) and strips a
-  Qt `@modifier` such as `sr@latin` before parsing.
+- **L21**. `translate` exits 1 for `ready: false`, including a kept target that fails QA (CLI regression in `8c7fb01`).
+- **L22**. The Qt numerus table gives Norwegian `no` two forms and Serbian `sr@latin` three by stripping Qt’s `@modifier` (regression tests in `53bd31b`).
 
 ### 2026-09-28: module consolidation
 

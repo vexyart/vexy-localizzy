@@ -3,63 +3,37 @@ this_file: PLAN.md
 ---
 # Plan
 
-vexy-localizzy is the localization software: catalogs, memories, memory-aware
-translation, TS upgrades, QA, review, Qt tooling. `abersetz` is the engine below
-it; a project (its `localizzy.toml`, catalogs, memories and review records) sits
-on top. The package never holds a product path, name or language roster.
+## Release dependency
 
-[TODO.md](TODO.md) is the flat backlog, [CHANGELOG.md](CHANGELOG.md) records
-what shipped, [WORK.md](WORK.md) holds the current checkpoint and test results.
+- Switch the abersetz development dependency to PyPI. Remove the editable source, refresh the root lock and sync the translation extra without a sibling checkout.
 
-## 1. Release gates
+## Catalog upgrades and translation
 
-1. **Engine pin.** The `translation` extra needs `abersetz>=1.1`. Until abersetz
-   1.1 is on PyPI the extra installs only from a checkout. Publish abersetz
-   first, then drop the editable `[tool.uv.sources]` entry and refresh `uv.lock`.
-2. **Fresh-install check.** In a clean environment: `uv tool install
-   'vexy-localizzy[translation,sources,review]'`, then `localizzy doctor`, a
-   memory-only `translate`, `qa`, `qt scan` and `review` on the example data.
-3. **Trusted publishing.** A tag-triggered GitHub Actions workflow that builds
-   the wheel (with the review frontend already built) and publishes through PyPI
-   trusted publishing. Needs the PyPI project to name the workflow; until then
-   releases are built and uploaded by hand.
+- Preserve provenance and disambiguate relocated and loose matches. Drop stale `extra-localizzy-key` on relocated and fuzzy ports. Index id-bearing APPROVED rows by context, source and comment too. Check changed IDs and equal sources with different comments.
+- Revive returning vanished messages as unfinished. Upgrade a FRESH message whose only APPROVED match is vanished and check its text and state.
+- Keep empty-source FRESH messages from consuming APPROVED rows. Check that every APPROVED ordinal is actually ported or retired, including a candidate encountered first by an empty row.
+- Assign competing fuzzy matches by descending score. Reverse the FRESH rows and check that the best pair still wins.
+- Write NEW, RETIRED and the upgrade report as one transaction. Inject a failure during the second and third writes and compare all three outputs with their previous bytes.
+- Share the translate and upgrade cache validation identity. Check reuse across compatible commands and invalidation when the installed abersetz version changes.
+- Splice only the translation subtree of an edited TS message. Change a translation and compare FRESH-owned markup and numeric character references byte for byte.
+- Restore the earlier RETIRED file when project upgrade fails. Force a failure after RETIRED is written, including an error other than pending messages, and check the original bytes.
+- Write replacement shards before removing old shards. Fail the second write during `shard split --force` and check the prior set survives.
+- Give provider and engine outages a distinct CLI exit code. Compare a simulated outage with invalid input, which exits 2.
+- Preserve keyboard shortcuts in pseudo-localization. Check `Ctrl+S` alone and inside a label.
+- Preserve package re-exports when rerunning the module mover. Run the rewriter twice on imports of `TextPolicy` from `qa` and `Corpus` from `corpus`.
 
-## 2. Upgrade and translation engine
+## Qt tools
 
-The open findings of the September 2026 review, in [TODO.md](TODO.md): provenance
-keys on relocated and fuzzy ports, vanished-message revival, empty-source
-candidates, fuzzy assignment by score, one transaction for NEW, RETIRED and the
-report, one cache identity for translate and upgrade, and a splice writer that
-re-renders only the translation subtree. Each needs a failing test first.
+- Resolve relative compilation directories against the database directory. Run from another working directory and check the source path and clang working directory.
+- Verify the clang scanner on a real compilation database and move the two scope rules to the AST. Compare diagnostics on a real project, then check `QT-NS-004` and `QT-STATIC-005` against namespace and static-scope examples.
+- Evaluate the two proposed Qt scanner rules. Try `QCoreApplication::translate` with an undeclared context and a lambda calling `tr()` before translator installation.
+- Prototype assisted Qt instrumentation as a dry-run diff. Check proposed `tr()` wrappers and `Q_OBJECT` insertions against scanner findings.
 
-## 3. Qt source scanner
+## Quality and integrations
 
-- The clang engine is the engine of record for context drift and non-literal
-  arguments, but only with a compilation database. Verify it on a real project
-  with `compile_commands.json`, then move namespace and static-scope detection
-  (`QT-NS-004`, `QT-STATIC-005`) to the AST as well.
-- Detectors are additive. Candidates: `QCoreApplication::translate` with a
-  context that no class declares, and `tr()` inside a lambda captured before a
-  translator is installed.
-
-## 4. Quality layers
-
-- Calibrate the judge layer against human review ledgers before using its score
-  as a gate; report agreement, not only a threshold.
-- Decide whether COMET quality estimation earns an extra (it pulls in a large
-  model runtime) or stays a documented manual install.
-- A nightly benchmark: export the example vocabulary corpus, translate it, run
-  `vocab compare`, and keep the series. The pieces exist; the schedule does not.
-
-## 5. Later, each with its own acceptance scenario
-
-- **Assisted instrumentation.** `qt fix`: propose `tr()` wrapping and `Q_OBJECT`
-  insertions for scanner findings as a diff; dry run by default, never a silent
-  source edit.
-- **TMS synchronization.** Crowdin or Weblate push and pull with explicit
-  catalog ownership and a round-trip check that proves no reviewed target
-  changed.
-- **Model re-benchmarking.** Quarterly comparison of translation models on the
-  vocabulary corpus and a held-out reviewed catalog.
-- **ICU translation.** Catalog translation refuses ICU plural messages until an
-  application supplies its format policy; design that policy input.
+- Calibrate judge scores against human review. Measure agreement on review ledgers before using scores as a gate.
+- Decide how to offer COMET quality estimation. Exercise a real model before choosing a package extra or keeping the documented manual install.
+- Keep a nightly vocabulary benchmark series. Run export, translate and compare on a schedule and retain successive results.
+- Re-benchmark translation models quarterly. Compare model results on the vocabulary corpus and a held-out reviewed catalog.
+- Define catalog ownership for Crowdin or Weblate synchronization. Round-trip a catalog and verify that reviewed targets survive.
+- Define the application format policy for ICU translation. Exercise a plural message with an explicit policy before enabling catalog translation.
