@@ -5,7 +5,7 @@ this_file: DEPENDENCIES.md
 
 | Package | Role |
 |---|---|
-| fly-january 0.3.0 or later | Theme and plugin for the ProperDocs documentation build |
+| fly-january 0.4.0 or later (remote theme assets) | Theme and plugin for the ProperDocs documentation build |
 | lxml 6.1.x | Streaming XML parsing, preservation of inline XML, no external entity expansion |
 | langcodes 3.5.x | BCP 47 canonicalization without inventing locale mappings |
 | fluent.syntax 0.19.0 (`sources` extra) | Published Fluent AST/parser/serializer for bounded legacy message, term, attribute and selector projections |

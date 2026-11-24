@@ -13,7 +13,7 @@ site_dir: ../docs
 use_directory_urls: true
 
 theme:
-  name: fly-january
+  name: fly-january-remote
   custom_dir: overrides
   font: false
   code:
