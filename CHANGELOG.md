@@ -46,7 +46,7 @@ and direct TMX/table/QPH parity checks. Runtime UI review is not claimed.
 
 ## Unreleased
 
-- Site now uses the fly-january 0.1.1 theme (chrome: none).
+- Site now uses the fly-january 0.2.1 theme (chrome: none).
 
 ### 2026-10-01: Limits found while drafting new languages
 

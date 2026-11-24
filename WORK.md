@@ -7,7 +7,7 @@ Earlier entries are in the git history of this file.
 
 ## 2026-11-24: Documentation theme
 
-- Adopted fly-january 0.1.1 with `chrome: none`. The local build and CI use
+- Adopted fly-january 0.2.1 with `chrome: none`. The local build and CI use
   `src_docs/mkdocs.yml`. The tracked Pages output is in `docs/`.
 - Kept the combined print guide at `print_page/` by running the existing
   print renderer inside Fly’s page template. The build checks its 106 chapters,
