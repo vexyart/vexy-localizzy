@@ -4564,8 +4564,7 @@ refused when the catalog of CODE already exists and <code>--out</code> is absent
 approved catalog, leaving out pairs that the glossary memories already serve.</p>
 <p>The engine model comes from <code>--model</code>, else the first <code>fallback_models</code>
 entry; the rest of that list are the fallbacks. Without either, a command that
-needs the engine stops with <code>No model: pass --model or list fallback_models
-under [translate]</code>. <code>[translate].style_file</code> is resolved against the directory
+needs the engine stops with <code>No model: pass --model or list fallback_models under [translate]</code>. <code>[translate].style_file</code> is resolved against the directory
 of <code>localizzy.toml</code>.</p>
 <p>The general commands (<code>upgrade</code>, <code>translate</code>, <code>tm build_ui</code>) still take
 explicit paths and ignore <code>localizzy.toml</code>. Use them in scripts that own their

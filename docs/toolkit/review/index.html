@@ -4492,8 +4492,7 @@ Successful edits return the new catalog projection/revision. Invalid edits retur
 <p>Supply the native plural keys for each configured catalog. <code>targets</code> must contain
 every slot for the edited message: <code>scalar</code>, <code>variant:0</code>, or native plural keys
 such as <code>0</code>, <code>1</code> and <code>2:0</code> for a plural length variant. Edits cannot change source
-text, metadata or the native target shape. Configure <code>policies={catalog_id:
-TextPolicy(...)}</code> when a catalog uses a different placeholder syntax.</p>
+text, metadata or the native target shape. Configure <code>policies={catalog_id: TextPolicy(...)}</code> when a catalog uses a different placeholder syntax.</p>
 <p>Drafts remain <code>needs_review</code>; approval sets <code>approved</code>. Both actions reject
 structural QA failures. Approval of unchanged text additionally requires a
 nonblank <code>reason</code>, retained in the journal. Other messages are preserved, including

@@ -4389,9 +4389,7 @@
 <p>Install the <code>embeddings</code> extra and use <code>CachedSelector</code> with a configured transport
 and fallback policy. The optional <code>llm</code> extra supplies the OpenAI-compatible
 transport; <code>clustering</code> supplies bounded partition generation.</p>
-<p><code>run_pass(items, selector, output, expected_count=..., source_identity=...,
-embedding_identity=..., rare_locales=...)</code> consumes <code>ClusterEntry(cluster_id,
-entry, vector)</code> values ordered by <code>(cluster_id, entry.id)</code>. Every source ID must
+<p><code>run_pass(items, selector, output, expected_count=..., source_identity=..., embedding_identity=..., rare_locales=...)</code> consumes <code>ClusterEntry(cluster_id, entry, vector)</code> values ordered by <code>(cluster_id, entry.id)</code>. Every source ID must
 occur exactly once. Entries are strict <code>DistillationEntry</code> records; vectors must
 be normalized and belong to the stated embedding space. Supply the embedding
 cache's complete identity, including <code>dimensions</code>, and an immutable corpus
@@ -4439,8 +4437,7 @@ and vectors; cluster assignments may change if those retained entries are
 reclustered. The predecessor's file checksum is recorded. A third pass is allowed.
 Final TMX export and full-corpus acceptance are separate gates; a bounded sample
 pass is not evidence that a whole corpus has been distilled.</p>
-<p>Use <code>Corpus.export_tmx(path, entry_ids=retained_ids, source_snapshot=...,
-entry_map_sha256=...)</code> for the retained source set. Pass both fingerprints from
+<p>Use <code>Corpus.export_tmx(path, entry_ids=retained_ids, source_snapshot=..., entry_map_sha256=...)</code> for the retained source set. Pass both fingerprints from
 classification input preparation, not the pass-file hash. The entry-map digest
 binds numeric IDs to source text and inline XML; importing identical files in a
 different order can otherwise change those IDs. A changed corpus, unknown/inactive source or

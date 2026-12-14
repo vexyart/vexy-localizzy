@@ -4436,8 +4436,7 @@ locale result contributes its memory identity to the context's style field.</p>
 glossary and reference digests. Use the current <code>abersetz_transport.TRANSPORT_ID</code>;
 version 2 includes the ordered example provenance in the actual model prompt.
 Changing a context or its source evidence cannot silently reuse an old request.</p>
-<p><code>EmbeddingCache.search_many(texts, source_ids=..., query_batch_size=32,
-batch_size=256, limit=5)</code> exposes the generic exact search independently. It
+<p><code>EmbeddingCache.search_many(texts, source_ids=..., query_batch_size=32, batch_size=256, limit=5)</code> exposes the generic exact search independently. It
 validates the whole source selection before inference, shares vector decoding
 across bounded query blocks, and restores existing caller transactions on failure.
 <code>None</code> searches every cached source; an empty selection returns empty results
@@ -4482,8 +4481,7 @@ cannot fit fails explicitly; source text and references are never truncated.</p>
 <p>Implementation references: <a href="https://numpy.org/doc/stable/reference/generated/numpy.lexsort.html">NumPy stable multi-key sorting</a>
 and <a href="https://www.sqlite.org/lang_savepoint.html">SQLite savepoint semantics</a>.</p>
 <h2 id="embedding-cache-and-clustering">Embedding cache and clustering<a aria-label="Permanent link" class="headerlink" href="#embedding-cache-and-clustering" title="Permanent link">¶</a></h2>
-<p>The <code>embeddings</code> extra provides <code>experimental.embeddings.EmbeddingCache(path,
-engine)</code> for a published <code>uubed.embeddings.Embedder</code>.
+<p>The <code>embeddings</code> extra provides <code>experimental.embeddings.EmbeddingCache(path, engine)</code> for a published <code>uubed.embeddings.Embedder</code>.
 <code>embed([(source_id, text), ...])</code> consumes bounded batches and commits completed
 vectors for reuse after an interruption. <code>vectors()</code> streams explicit IDs and
 checksummed float32 vectors, and <code>search(text)</code> performs bounded-memory cosine
@@ -4493,8 +4491,7 @@ reconciliation; a readable cache does not imply it. For CPU MiniLM inference,
 install <code>sentence-transformers&gt;=5.2,&lt;6</code> and <code>transformers&gt;=4.57.6,&lt;5</code>, then use
 <code>Embedder("minilm", device="cpu", precision="float32")</code>. The caller owns and
 closes the engine.</p>
-<p>The <code>clustering</code> extra provides <code>experimental.clustering.cluster_embeddings(cache,
-output, expected_count=...)</code>. It streams bounded batches into MiniBatchKMeans and
+<p>The <code>clustering</code> extra provides <code>experimental.clustering.cluster_embeddings(cache, output, expected_count=...)</code>. It streams bounded batches into MiniBatchKMeans and
 publishes an immutable SQLite partition with source IDs, centres, distances and
 the input identity. Cluster membership proposes candidates; it does not
 authorize deleting entries.</p>

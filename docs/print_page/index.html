@@ -6987,24 +6987,36 @@ toolkit that grew out of that work, but it is written for any team that ships
 text.</p>
 <h2 id="index-the-seven-parts-and-the-toolkit">The seven parts, and the toolkit<a aria-label="Permanent link" class="headerlink" href="#index-the-seven-parts-and-the-toolkit" title="Permanent link">¶</a></h2>
 <ol>
-<li><strong><a href="#foundations">Foundations</a>.</strong> Locales, encodings, formats,
-   plurals, scripts, space and cost: the facts every other part assumes.</li>
-<li><strong><a href="#engineering">Engineering</a>.</strong> Preparing code for translation:
+<li>
+<p><strong><a href="#foundations">Foundations</a>.</strong> Locales, encodings, formats,
+   plurals, scripts, space and cost: the facts every other part assumes.</p>
+</li>
+<li>
+<p><strong><a href="#engineering">Engineering</a>.</strong> Preparing code for translation:
    externalized strings, placeholders, the Qt and web toolchains, mirroring,
-   rendering and world-readiness tests.</li>
-<li><strong><a href="#formats">Formats</a>.</strong> Qt TS, gettext PO, XLIFF, JSON, Android,
+   rendering and world-readiness tests.</p>
+</li>
+<li>
+<p><strong><a href="#formats">Formats</a>.</strong> Qt TS, gettext PO, XLIFF, JSON, Android,
    Apple, TMX and TBX; the canonical model, conversion, byte-preserving edits
-   and message identity across versions.</li>
-<li><strong><a href="#terminology">Terminology</a>.</strong> Glossaries, the fallback original
+   and message identity across versions.</p>
+</li>
+<li>
+<p><strong><a href="#terminology">Terminology</a>.</strong> Glossaries, the fallback original
    term, core and project memories, evidence-based term choice, the house voice
-   across languages, word formation and the ledger.</li>
-<li><strong><a href="#interface">Interface</a>.</strong> Translating compact strings: headline
+   across languages, word formation and the ledger.</p>
+</li>
+<li>
+<p><strong><a href="#interface">Interface</a>.</strong> Translating compact strings: headline
    style, no added detail, mnemonics and keys, plurals, placeholders, registers,
-   source defects and review in the running application.</li>
-<li><strong><a href="#machine-translation">Machine translation</a>.</strong> From rule-based
+   source defects and review in the running application.</p>
+</li>
+<li>
+<p><strong><a href="#machine-translation">Machine translation</a>.</strong> From rule-based
    systems to language models; context, memory-first pipelines, glossary
    enforcement, the placeholder protocol, routing and cost, quality estimation,
-   post-editing and trust.</li>
+   post-editing and trust.</p>
+</li>
 <li>
 <p><strong><a href="#process">Process</a>.</strong> Continuous localization, branches, the
    quality gate, linguistic quality assurance, pseudo-localization, review tools,
@@ -15148,8 +15160,7 @@ refused when the catalog of CODE already exists and <code>--out</code> is absent
 approved catalog, leaving out pairs that the glossary memories already serve.</p>
 <p>The engine model comes from <code>--model</code>, else the first <code>fallback_models</code>
 entry; the rest of that list are the fallbacks. Without either, a command that
-needs the engine stops with <code>No model: pass --model or list fallback_models
-under [translate]</code>. <code>[translate].style_file</code> is resolved against the directory
+needs the engine stops with <code>No model: pass --model or list fallback_models under [translate]</code>. <code>[translate].style_file</code> is resolved against the directory
 of <code>localizzy.toml</code>.</p>
 <p>The general commands (<code>upgrade</code>, <code>translate</code>, <code>tm build_ui</code>) still take
 explicit paths and ignore <code>localizzy.toml</code>. Use them in scripts that own their
@@ -17644,8 +17655,7 @@ written with CLDR's count for French or Russian is wrong for both formats:</p>
 <p>French gettext uses <code>plural=(n &gt; 1)</code>, so zero takes the singular. CLDR's
 <code>many</code> for French covers large round numbers in compact notation, and its
 <code>other</code> for Russian and Polish covers fractions; neither has a slot of its own
-in Qt or gettext. Never reorder or drop forms in a round trip. <code>qa
---plural-forms auto</code> derives the expected count from these tables, and
+in Qt or gettext. Never reorder or drop forms in a round trip. <code>qa --plural-forms auto</code> derives the expected count from these tables, and
 <code>localizzy convert</code> requires an explicit <code>--plural_forms</code> rule for new PO
 plural output rather than guessing one.</p>
 <h2 id="toolkit-formats-xliff">XLIFF<a aria-label="Permanent link" class="headerlink" href="#toolkit-formats-xliff" title="Permanent link">¶</a></h2>
@@ -18138,8 +18148,7 @@ completed slots and stay untranslated. Generated complete messages stay
 <code>needs_review</code>, which writes as unfinished TS text.</p>
 <p>Pass <code>reviewed=</code> to reuse approved targets only when source/context and native
 shape match and current QA passes. Inconsistent target/variant aliases are
-rejected. For intentional unchanged labels, supply <code>invariants={key:
-InvariantApproval(source_hash=..., reason=...)}</code> using <code>compute_source_hash(unit)</code>.
+rejected. For intentional unchanged labels, supply <code>invariants={key: InvariantApproval(source_hash=..., reason=...)}</code> using <code>compute_source_hash(unit)</code>.
 Unchanged generated text otherwise receives a review finding.</p>
 <p><code>ready</code> requires all eligible messages to have acceptable candidates or explicit
 reviewed/invariant dispositions. It is not semantic approval or proof of native
@@ -18563,8 +18572,7 @@ Successful edits return the new catalog projection/revision. Invalid edits retur
 <p>Supply the native plural keys for each configured catalog. <code>targets</code> must contain
 every slot for the edited message: <code>scalar</code>, <code>variant:0</code>, or native plural keys
 such as <code>0</code>, <code>1</code> and <code>2:0</code> for a plural length variant. Edits cannot change source
-text, metadata or the native target shape. Configure <code>policies={catalog_id:
-TextPolicy(...)}</code> when a catalog uses a different placeholder syntax.</p>
+text, metadata or the native target shape. Configure <code>policies={catalog_id: TextPolicy(...)}</code> when a catalog uses a different placeholder syntax.</p>
 <p>Drafts remain <code>needs_review</code>; approval sets <code>approved</code>. Both actions reject
 structural QA failures. Approval of unchanged text additionally requires a
 nonblank <code>reason</code>, retained in the journal. Other messages are preserved, including
@@ -19513,9 +19521,7 @@ rubric, input and locale coverage; selection keys also include the policy.</p></
 <p>Install the <code>embeddings</code> extra and use <code>CachedSelector</code> with a configured transport
 and fallback policy. The optional <code>llm</code> extra supplies the OpenAI-compatible
 transport; <code>clustering</code> supplies bounded partition generation.</p>
-<p><code>run_pass(items, selector, output, expected_count=..., source_identity=...,
-embedding_identity=..., rare_locales=...)</code> consumes <code>ClusterEntry(cluster_id,
-entry, vector)</code> values ordered by <code>(cluster_id, entry.id)</code>. Every source ID must
+<p><code>run_pass(items, selector, output, expected_count=..., source_identity=..., embedding_identity=..., rare_locales=...)</code> consumes <code>ClusterEntry(cluster_id, entry, vector)</code> values ordered by <code>(cluster_id, entry.id)</code>. Every source ID must
 occur exactly once. Entries are strict <code>DistillationEntry</code> records; vectors must
 be normalized and belong to the stated embedding space. Supply the embedding
 cache's complete identity, including <code>dimensions</code>, and an immutable corpus
@@ -19563,8 +19569,7 @@ and vectors; cluster assignments may change if those retained entries are
 reclustered. The predecessor's file checksum is recorded. A third pass is allowed.
 Final TMX export and full-corpus acceptance are separate gates; a bounded sample
 pass is not evidence that a whole corpus has been distilled.</p>
-<p>Use <code>Corpus.export_tmx(path, entry_ids=retained_ids, source_snapshot=...,
-entry_map_sha256=...)</code> for the retained source set. Pass both fingerprints from
+<p>Use <code>Corpus.export_tmx(path, entry_ids=retained_ids, source_snapshot=..., entry_map_sha256=...)</code> for the retained source set. Pass both fingerprints from
 classification input preparation, not the pass-file hash. The entry-map digest
 binds numeric IDs to source text and inline XML; importing identical files in a
 different order can otherwise change those IDs. A changed corpus, unknown/inactive source or
@@ -19634,8 +19639,7 @@ locale result contributes its memory identity to the context's style field.</p>
 glossary and reference digests. Use the current <code>abersetz_transport.TRANSPORT_ID</code>;
 version 2 includes the ordered example provenance in the actual model prompt.
 Changing a context or its source evidence cannot silently reuse an old request.</p>
-<p><code>EmbeddingCache.search_many(texts, source_ids=..., query_batch_size=32,
-batch_size=256, limit=5)</code> exposes the generic exact search independently. It
+<p><code>EmbeddingCache.search_many(texts, source_ids=..., query_batch_size=32, batch_size=256, limit=5)</code> exposes the generic exact search independently. It
 validates the whole source selection before inference, shares vector decoding
 across bounded query blocks, and restores existing caller transactions on failure.
 <code>None</code> searches every cached source; an empty selection returns empty results
@@ -19680,8 +19684,7 @@ cannot fit fails explicitly; source text and references are never truncated.</p>
 <p>Implementation references: <a href="https://numpy.org/doc/stable/reference/generated/numpy.lexsort.html">NumPy stable multi-key sorting</a>
 and <a href="https://www.sqlite.org/lang_savepoint.html">SQLite savepoint semantics</a>.</p>
 <h2 id="toolkit-retrieval-embedding-cache-and-clustering">Embedding cache and clustering<a aria-label="Permanent link" class="headerlink" href="#toolkit-retrieval-embedding-cache-and-clustering" title="Permanent link">¶</a></h2>
-<p>The <code>embeddings</code> extra provides <code>experimental.embeddings.EmbeddingCache(path,
-engine)</code> for a published <code>uubed.embeddings.Embedder</code>.
+<p>The <code>embeddings</code> extra provides <code>experimental.embeddings.EmbeddingCache(path, engine)</code> for a published <code>uubed.embeddings.Embedder</code>.
 <code>embed([(source_id, text), ...])</code> consumes bounded batches and commits completed
 vectors for reuse after an interruption. <code>vectors()</code> streams explicit IDs and
 checksummed float32 vectors, and <code>search(text)</code> performs bounded-memory cosine
@@ -19691,8 +19694,7 @@ reconciliation; a readable cache does not imply it. For CPU MiniLM inference,
 install <code>sentence-transformers&gt;=5.2,&lt;6</code> and <code>transformers&gt;=4.57.6,&lt;5</code>, then use
 <code>Embedder("minilm", device="cpu", precision="float32")</code>. The caller owns and
 closes the engine.</p>
-<p>The <code>clustering</code> extra provides <code>experimental.clustering.cluster_embeddings(cache,
-output, expected_count=...)</code>. It streams bounded batches into MiniBatchKMeans and
+<p>The <code>clustering</code> extra provides <code>experimental.clustering.cluster_embeddings(cache, output, expected_count=...)</code>. It streams bounded batches into MiniBatchKMeans and
 publishes an immutable SQLite partition with source IDs, centres, distances and
 the input identity. Cluster membership proposes candidates; it does not
 authorize deleting entries.</p></section></section>

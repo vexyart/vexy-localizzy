@@ -4675,8 +4675,7 @@ written with CLDR's count for French or Russian is wrong for both formats:</p>
 <p>French gettext uses <code>plural=(n &gt; 1)</code>, so zero takes the singular. CLDR's
 <code>many</code> for French covers large round numbers in compact notation, and its
 <code>other</code> for Russian and Polish covers fractions; neither has a slot of its own
-in Qt or gettext. Never reorder or drop forms in a round trip. <code>qa
---plural-forms auto</code> derives the expected count from these tables, and
+in Qt or gettext. Never reorder or drop forms in a round trip. <code>qa --plural-forms auto</code> derives the expected count from these tables, and
 <code>localizzy convert</code> requires an explicit <code>--plural_forms</code> rule for new PO
 plural output rather than guessing one.</p>
 <h2 id="xliff">XLIFF<a aria-label="Permanent link" class="headerlink" href="#xliff" title="Permanent link">¶</a></h2>

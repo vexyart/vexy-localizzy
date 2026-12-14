@@ -4533,8 +4533,7 @@ completed slots and stay untranslated. Generated complete messages stay
 <code>needs_review</code>, which writes as unfinished TS text.</p>
 <p>Pass <code>reviewed=</code> to reuse approved targets only when source/context and native
 shape match and current QA passes. Inconsistent target/variant aliases are
-rejected. For intentional unchanged labels, supply <code>invariants={key:
-InvariantApproval(source_hash=..., reason=...)}</code> using <code>compute_source_hash(unit)</code>.
+rejected. For intentional unchanged labels, supply <code>invariants={key: InvariantApproval(source_hash=..., reason=...)}</code> using <code>compute_source_hash(unit)</code>.
 Unchanged generated text otherwise receives a review finding.</p>
 <p><code>ready</code> requires all eligible messages to have acceptable candidates or explicit
 reviewed/invariant dispositions. It is not semantic approval or proof of native
