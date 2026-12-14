@@ -18,12 +18,12 @@ The FontLab quality specification classifies this as an accuracy error, under th
 
 The founder's instruction in the review of the German, Spanish and French catalogs was short: if the context makes clear that a pair is a kerning pair, translate *pair* as *Paar*, not *Kerningpaar*, and do not add specificity where the original had none, especially in compounds. The principles then stated the other half, which is easy to forget: do not drop a distinction the English keeps either.
 
-| English | Added or lost detail | Reviewed rendering |
-|---|---|---|
-| Remove pair | Kerningpaar entfernen | Paar entfernen |
-| Show in cloud | In Ankerwolke anzeigen | In Wolke anzeigen |
-| If mask is active | Wenn die Maskenebene aktiv ist | Wenn Maske aktiv |
-| Also references | Auch referenzierende Glyphen | Auch Referenzen |
+| English                                   | Added or lost detail                                  | Reviewed rendering                              |
+| ----------------------------------------- | ----------------------------------------------------- | ----------------------------------------------- |
+| Remove pair                               | Kerningpaar entfernen                                 | Paar entfernen                                  |
+| Show in cloud                             | In Ankerwolke anzeigen                                | In Wolke anzeigen                               |
+| If mask is active                         | Wenn die Maskenebene aktiv ist                        | Wenn Maske aktiv                                |
+| Also references                           | Auch referenzierende Glyphen                          | Auch Referenzen                                 |
 | Rename glyph in kerning pairs and classes | Glyphe in Kerningpaaren und Kerningklassen umbenennen | Glyphe in Kerning-Paaren und Klassen umbenennen |
 
 The first three rows add detail. The last row removes it: the English says *classes*, and the operation renames the glyph in all classes, not only in kerning classes. Repeating *Kerning* before *Klassen* reads naturally in German and narrows the scope of the command. A user who relies on the label would expect the glyph's other class memberships to keep the old name.

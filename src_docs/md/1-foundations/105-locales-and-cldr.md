@@ -33,20 +33,20 @@ Three details trip people up.
 
 The single most useful idea in Dr International's chapter on locales (2002) is that a user's environment contains several independent locale settings. Windows XP exposed them separately:
 
-| Setting | What it controls | Changed by |
-|---|---|---|
-| UI language | Language of menus, dialogs and help | The user, on systems with language packs |
-| User locale ("Standards and formats") | Dates, times, numbers, currency | The user |
-| Input locale | Keyboard layout or input method for typing | The user, per application |
-| Location | Country for location-based services | The user |
-| System locale | Code page for programs that are not Unicode | An administrator |
+| Setting                               | What it controls                            | Changed by                               |
+| ------------------------------------- | ------------------------------------------- | ---------------------------------------- |
+| UI language                           | Language of menus, dialogs and help         | The user, on systems with language packs |
+| User locale ("Standards and formats") | Dates, times, numbers, currency             | The user                                 |
+| Input locale                          | Keyboard layout or input method for typing  | The user, per application                |
+| Location                              | Country for location-based services         | The user                                 |
+| System locale                         | Code page for programs that are not Unicode | An administrator                         |
 
 The book's scenario is worth retelling because it is ordinary. A Chilean woman lives in the United States. Her location is the United States, because she wants local weather and a national internet provider. Her formats are Spanish (Chile). She also runs a Korean word processor, so she sets a Korean system locale and installs a Korean input method. Her husband, on the same computer, sets his interface language to Spanish. Dr International notes that the user locale is presented as a language but is not a language setting: choosing Hebrew as the user locale means Israeli conventions, not the Hebrew language, which is why .NET renamed it *culture*.
 
 The distinction survived every change of platform. The research corpus documents a bug that KDAB described in 2020 and that recurs in Qt applications: loading the translation file named after `QLocale::system().name()`, which is the *formatting* locale, instead of the user's list of interface languages from `QLocale::uiLanguages()`. A Polish engineer who formats numbers the Polish way but prefers an English interface gets Polish menus. On the web the same split appears between the browser's language list, which chooses the translation, and the region used by `Intl` formatters. Two questions, two settings:
 
 1. *Which language should the interface speak?* Answer from the user's ordered list of interface languages.
-2. *Which conventions should the data follow?* Answer from the user's formatting locale.
+1. *Which conventions should the data follow?* Answer from the user's formatting locale.
 
 ## CLDR: the data behind the formats
 
@@ -88,8 +88,8 @@ keyboard:             Swiss German
 The application has to answer three questions, and each answer comes from a different setting.
 
 1. **Interface.** The first interface language is `de-CH`. There is no Swiss German catalog, so the chain tries `de` and finds it. They see the German interface. If a later version adds Swiss spelling changes as `app_de_CH`, the same chain picks it up without code changes.
-2. **Formats.** Dates, numbers and currency follow `de-CH` from the platform's locale data, not from the German catalog. A translator in Germany never sees these values, and need not: they are produced at run time by the formatter, as chapter [106](106-numbers-dates-and-units.md) explains.
-3. **Keyboard.** Shortcuts and mnemonics must be typeable on their layout. The catalog chose them for German; the review in the running application, on a machine set to their keyboard, confirms they work. Part [5](../5-interface/504-mnemonics-shortcuts-and-keys.md) covers the rules.
+1. **Formats.** Dates, numbers and currency follow `de-CH` from the platform's locale data, not from the German catalog. A translator in Germany never sees these values, and need not: they are produced at run time by the formatter, as chapter [106](106-numbers-dates-and-units.md) explains.
+1. **Keyboard.** Shortcuts and mnemonics must be typeable on their layout. The catalog chose them for German; the review in the running application, on a machine set to their keyboard, confirms they work. Part [5](../5-interface/504-mnemonics-shortcuts-and-keys.md) covers the rules.
 
 Now change one setting. A colleague in the same office prefers English menus but Swiss formats. The colleague's interface list becomes `en-US, de-CH` and the formatting locale stays `de-CH`. An application that derives the catalog from the formatting locale shows German menus: the KDAB bug again. An application that keeps the two questions apart shows English menus with Swiss dates, which is exactly what the settings ask for.
 

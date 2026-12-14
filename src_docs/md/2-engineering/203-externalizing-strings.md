@@ -26,11 +26,11 @@ The context partitions messages into buckets, usually by class name. The source 
 
 The identifier is either the source text or a key that the developer invents. Each choice has a cost, and the sources disagree about which cost is worse.
 
-| Identifier | Examples | Strength | Cost |
-|---|---|---|---|
-| Source text | Qt `tr("Open")`, gettext `msgid`, natural-language keys on the web | Readable code; the English is its own fallback | Any edit to the English, even a typo fix, creates a new message and orphans the old translation |
-| Structured key | `checkout.button.submit`, Qt `qtTrId()` with `//=` IDs | Text changes are catalog edits only; the key survives rewrites and carries history in a translation management system | Developers work in two files; unused keys accumulate; the English must be looked up |
-| Hash of the source | Lingui and FormatJS content hashes | Short, stable IDs generated at build time | The hash still changes when the text changes |
+| Identifier         | Examples                                                           | Strength                                                                                                              | Cost                                                                                            |
+| ------------------ | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Source text        | Qt `tr("Open")`, gettext `msgid`, natural-language keys on the web | Readable code; the English is its own fallback                                                                        | Any edit to the English, even a typo fix, creates a new message and orphans the old translation |
+| Structured key     | `checkout.button.submit`, Qt `qtTrId()` with `//=` IDs             | Text changes are catalog edits only; the key survives rewrites and carries history in a translation management system | Developers work in two files; unused keys accumulate; the English must be looked up             |
+| Hash of the source | Lingui and FormatJS content hashes                                 | Short, stable IDs generated at build time                                                                             | The hash still changes when the text changes                                                    |
 
 The research corpus records the disagreement openly. One source concludes that structured keys are the better choice for any long-lived project; another credits natural-language keys with better ergonomics and treats their brittleness as a problem that translation memory can repair. The reconciled rule it proposes is a threshold: use structured keys when the project has more than two languages, more than one translator or a planned life of more than six months, and accept natural keys for small, content-led applications.
 
@@ -50,15 +50,15 @@ The rule that follows is simple. A message is a meaning in a place, not a sequen
 
 Context is the lever that improves every translation, and the research corpus makes it the first principle of the whole field: the fix for a bad translation is almost always more context. The mechanisms differ by platform.
 
-| Mechanism | Part of the lookup key? | What it is for |
-|---|---|---|
-| Qt context (class name) | Yes | Separates the same text in different parts of the program |
-| Qt disambiguation, the second `tr()` argument | Yes | Separates two identical texts in one context |
-| Qt `//:` translator comment | No | Explains meaning, trigger and placeholders to the translator |
-| Qt `//~ key value` | No | Metadata for tools, stored in the catalog and hidden in Linguist |
-| gettext `msgctxt` | Yes | The gettext equivalent of disambiguation |
-| gettext `#.` extracted comment | No | Translator note extracted from the source (`xgettext -c`) |
-| Angular `i18n` attribute: meaning, description and `@@` ID | Meaning and ID only | Meaning separates messages; description informs the translator |
+| Mechanism                                                  | Part of the lookup key? | What it is for                                                   |
+| ---------------------------------------------------------- | ----------------------- | ---------------------------------------------------------------- |
+| Qt context (class name)                                    | Yes                     | Separates the same text in different parts of the program        |
+| Qt disambiguation, the second `tr()` argument              | Yes                     | Separates two identical texts in one context                     |
+| Qt `//:` translator comment                                | No                      | Explains meaning, trigger and placeholders to the translator     |
+| Qt `//~ key value`                                         | No                      | Metadata for tools, stored in the catalog and hidden in Linguist |
+| gettext `msgctxt`                                          | Yes                     | The gettext equivalent of disambiguation                         |
+| gettext `#.` extracted comment                             | No                      | Translator note extracted from the source (`xgettext -c`)        |
+| Angular `i18n` attribute: meaning, description and `@@` ID | Meaning and ID only     | Meaning separates messages; description informs the translator   |
 
 Here is a worked example. A font editor has an *Open* button on a toolbar and a contour property that reports whether a path is open or closed. Both say "Open" in English, and in one class they would collide.
 

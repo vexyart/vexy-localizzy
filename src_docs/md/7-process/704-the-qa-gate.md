@@ -66,11 +66,11 @@ The protocol for placeholders in machine translation, which uses these checks to
 
 A gate needs a policy for each kind of finding. Research/05 states one that the other sources share:
 
-| Finding | Examples | Action |
-|---|---|---|
-| Hard failure | Broken placeholder, invalid XML, missing plural form, dropped tag | Block the job |
-| Semantic concern | Low estimation score, a major accuracy issue from a judge | Escalate to a person |
-| Minor warning | Fluency or style preference | Merge if the release is low-risk |
+| Finding          | Examples                                                          | Action                           |
+| ---------------- | ----------------------------------------------------------------- | -------------------------------- |
+| Hard failure     | Broken placeholder, invalid XML, missing plural form, dropped tag | Block the job                    |
+| Semantic concern | Low estimation score, a major accuracy issue from a judge         | Escalate to a person             |
+| Minor warning    | Fluency or style preference                                       | Merge if the release is low-risk |
 
 The spec's `qa` command expresses this as a threshold, `--fail-on critical` by default, tightened to `major` or `any` where the release warrants it. vexy-localizzy's translation cache uses its validator the same way: output with a major or critical finding is rejected before it is cached, and again when the cache is reopened, so a rule added later also applies to old results.
 
@@ -90,13 +90,13 @@ The residual is what the gate leaves for people. The research synthesis sizes it
 
 The verification recorded after the German consistency review and the founder's review shows what a deterministic audit covered and what it did not:
 
-| Check | Result recorded |
-|---|---|
-| Review IDs audited | 960 |
-| Recorded concerns checked | 27 |
-| Repeated-source groups checked | 108, of which 7 intentionally differ by meaning or context |
-| Literal syntax, plurals, composed labels, mnemonics | Pass |
-| Native validation and Qt 5.15.19 compilation | 10,587 finished messages per catalog (the September 2026 review; later pulls count 10,474 and then 10,484 messages) |
+| Check                                               | Result recorded                                                                                                     |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Review IDs audited                                  | 960                                                                                                                 |
+| Recorded concerns checked                           | 27                                                                                                                  |
+| Repeated-source groups checked                      | 108, of which 7 intentionally differ by meaning or context                                                          |
+| Literal syntax, plurals, composed labels, mnemonics | Pass                                                                                                                |
+| Native validation and Qt 5.15.19 compilation        | 10,587 finished messages per catalog (the September 2026 review; later pulls count 10,474 and then 10,484 messages) |
 
 The same record states the limit plainly: these checks "do not establish GUI pixel fit or physical keyboard behavior". Pixel fit belongs to the running application, which chapter [706](706-pseudo-localization-and-layout.md) and Part 5 cover.
 

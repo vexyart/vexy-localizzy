@@ -1,6 +1,7 @@
 ---
 this_file: src_docs/md/8-toolkit/formats.md
 ---
+
 # Catalog formats
 
 `vexy_localizzy.formats` reads and writes TS, PO, XLIFF, Android, i18next, TMX and
@@ -60,19 +61,18 @@ Qt numerus forms and gettext `msgstr[n]` are positional and unlabelled; their
 count comes from the format's own rule table, which is not CLDR's. A catalog
 written with CLDR's count for French or Russian is wrong for both formats:
 
-| Language | Qt numerus | gettext `nplurals` | CLDR cardinal categories |
-|---|---|---|---|
-| German | 2 | 2 | one, other |
-| French | 2 | 2 | one, many, other |
-| Russian, Polish | 3 | 3 | one, few, many, other |
-| Japanese | 1 | 1 | other |
-| Arabic | 6 | 6 | zero, one, two, few, many, other |
+| Language        | Qt numerus | gettext `nplurals` | CLDR cardinal categories         |
+| --------------- | ---------- | ------------------ | -------------------------------- |
+| German          | 2          | 2                  | one, other                       |
+| French          | 2          | 2                  | one, many, other                 |
+| Russian, Polish | 3          | 3                  | one, few, many, other            |
+| Japanese        | 1          | 1                  | other                            |
+| Arabic          | 6          | 6                  | zero, one, two, few, many, other |
 
 French gettext uses `plural=(n > 1)`, so zero takes the singular. CLDR's
 `many` for French covers large round numbers in compact notation, and its
 `other` for Russian and Polish covers fractions; neither has a slot of its own
-in Qt or gettext. Never reorder or drop forms in a round trip. `qa
---plural-forms auto` derives the expected count from these tables, and
+in Qt or gettext. Never reorder or drop forms in a round trip. `qa --plural-forms auto` derives the expected count from these tables, and
 `localizzy convert` requires an explicit `--plural_forms` rule for new PO
 plural output rather than guessing one.
 

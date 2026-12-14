@@ -44,21 +44,21 @@ translatable: true
 
 ### The fields and their reasons
 
-| Field | What it holds | Why it exists |
-|---|---|---|
-| `id` | A lowercase slug, unique, never changed | The term text changes; references to it must not |
-| `term` | The term as written in English prose, in house capitalization | So the glossary shows the form writers use |
-| `also` | Accepted synonyms and variant spellings | A terminology check has to catch the wrong spelling, so it has to know it |
-| `category` | One of a fixed set, such as `type-design` or `interface` | A flat list of several hundred terms is not a page anyone reads |
-| `products` | The products the term applies to | A translator working on one product should not read another's terms |
-| `status` | `approved`, `draft` or `deprecated` | The glossary can carry an unsettled name without pretending it is settled |
-| `definition` | At most 100 words, starting with what the thing is | The concept, in words a translator can check the target against |
-| `usage.do`, `usage.dont` | One copyable sentence and one counterexample | A rule someone can copy gets followed |
-| `collision` | Null, or both meanings when products share the word | Shared nouns mean different things in different applications |
-| `see_also` | Up to five related ids | Terms are learned in clusters |
-| `sources` | Where the term is attested in the product corpus | So a claim can be checked |
-| `fallback` | Optional plain English rendering, at most six words | So a translator has a second source text when the term will not travel ([chapter 404](404-the-fallback-original-term.md)) |
-| `translatable` | `false` for product names, services, domains, format identifiers | The fastest way to break a localized manual is to translate a product name |
+| Field                    | What it holds                                                    | Why it exists                                                                                                             |
+| ------------------------ | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `id`                     | A lowercase slug, unique, never changed                          | The term text changes; references to it must not                                                                          |
+| `term`                   | The term as written in English prose, in house capitalization    | So the glossary shows the form writers use                                                                                |
+| `also`                   | Accepted synonyms and variant spellings                          | A terminology check has to catch the wrong spelling, so it has to know it                                                 |
+| `category`               | One of a fixed set, such as `type-design` or `interface`         | A flat list of several hundred terms is not a page anyone reads                                                           |
+| `products`               | The products the term applies to                                 | A translator working on one product should not read another's terms                                                       |
+| `status`                 | `approved`, `draft` or `deprecated`                              | The glossary can carry an unsettled name without pretending it is settled                                                 |
+| `definition`             | At most 100 words, starting with what the thing is               | The concept, in words a translator can check the target against                                                           |
+| `usage.do`, `usage.dont` | One copyable sentence and one counterexample                     | A rule someone can copy gets followed                                                                                     |
+| `collision`              | Null, or both meanings when products share the word              | Shared nouns mean different things in different applications                                                              |
+| `see_also`               | Up to five related ids                                           | Terms are learned in clusters                                                                                             |
+| `sources`                | Where the term is attested in the product corpus                 | So a claim can be checked                                                                                                 |
+| `fallback`               | Optional plain English rendering, at most six words              | So a translator has a second source text when the term will not travel ([chapter 404](404-the-fallback-original-term.md)) |
+| `translatable`           | `false` for product names, services, domains, format identifiers | The fastest way to break a localized manual is to translate a product name                                                |
 
 The schema documents its own reasons in the repository, and the reasons are the part worth copying. The 100-word cap on definitions, for example, exists because "the risk this glossary runs is becoming a second style guide". Advice about how to use a term belongs in the language guides; the glossary says what the term is.
 
@@ -105,11 +105,11 @@ None of these checks judges the quality of a definition. They make the structure
 Take the *Tunni line*: a line that joins the two handles of a curve segment, with a control that moves both handles in proportion, named after the type designer Eduardo Tunni. FontLab and Vexy Vextra both have it. Write the entry in this order.
 
 1. **Choose the id and term.** `tunni-line`, `Tunni line`: the capital stays because it is a surname.
-2. **Write the definition.** Start with what it is, then what it does and where it appears. Stay under 100 words. Check it against the product.
-3. **Write the usage pair.** The `do` sentence uses the term correctly in the house register. The `dont` sentence shows a specific error, such as treating the line as a guide the user draws.
-4. **Decide collision and translatability.** No other product uses the word, so `collision: null`. It is a descriptive name, not a brand, so `translatable: true`.
-5. **Consider a fallback.** Would a translator without a native equivalent be helped by a plain rendering? The FontLab glossary gives *curve tension line*.
-6. **Add sources.** The manual article where the feature is described; the styleguide entry cites the Vextra article on Tunni lines.
+1. **Write the definition.** Start with what it is, then what it does and where it appears. Stay under 100 words. Check it against the product.
+1. **Write the usage pair.** The `do` sentence uses the term correctly in the house register. The `dont` sentence shows a specific error, such as treating the line as a guide the user draws.
+1. **Decide collision and translatability.** No other product uses the word, so `collision: null`. It is a descriptive name, not a brand, so `translatable: true`.
+1. **Consider a fallback.** Would a translator without a native equivalent be helped by a plain rendering? The FontLab glossary gives *curve tension line*.
+1. **Add sources.** The manual article where the feature is described; the styleguide entry cites the Vextra article on Tunni lines.
 
 Then the languages follow in their own memories. German wrote *Tunni-Linie*, Spanish *línea de Tunni*, French *ligne de Tunni* and Polish *linia Tunniego*, with the surname declined in the genitive ([chapter 408](408-word-formation-and-derivation.md)).
 

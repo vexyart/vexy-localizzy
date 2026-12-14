@@ -20,13 +20,13 @@ A wrong string has one. But the source may not change for months, and the transl
 
 Few projects measure how often their English is wrong. The FontLab review of 2026 did, as a side effect. While writing the German, Spanish and French guides, reviewers compared English strings and help articles with the C++ code, and recorded every place where they believed the application, not the translation, was wrong. The claims were then extracted and each was checked against the source by reading code; nothing was compiled or run.
 
-| Stage | Count |
-|---|---|
-| Raw claims from the three guides | 223 |
-| Candidates after merging and dropping pure terminology remarks | 126 |
-| Confirmed | 83 |
-| Partially confirmed | 33 |
-| Refuted | 10 |
+| Stage                                                          | Count |
+| -------------------------------------------------------------- | ----- |
+| Raw claims from the three guides                               | 223   |
+| Candidates after merging and dropping pure terminology remarks | 126   |
+| Confirmed                                                      | 83    |
+| Partially confirmed                                            | 33    |
+| Refuted                                                        | 10    |
 
 Of the 116 confirmed or partially confirmed candidates, 4 were rated major, 68 minor and 44 trivial. They fall into a few recurring shapes:
 

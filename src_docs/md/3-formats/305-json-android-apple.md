@@ -48,16 +48,16 @@ An Android `strings.xml` is XML with its own rules. This fixture from the vexy-l
 
 Each line is a trap for a naive tool:
 
-| Construct | What a tool must do |
-|---|---|
-| Quotes around a value | Keep them: they tell Android to preserve the whitespace inside |
-| `\'`, `\"`, `\n`, `Ł` | Keep the escapes; Android decodes them at build time |
-| `<b>` | Keep the styling markup as markup |
-| `<xliff:g>` | Protect the enclosed token; the translator moves it but does not change it |
-| `translatable="false"` | Leave the resource out of translation |
-| `@string/open` | Leave the reference alone; it points to another resource |
-| `<plurals>` with `quantity` | Keep one `<item>` per CLDR category the target language needs |
-| `<string-array>` | Keep the number and order of items; the application reads them as a list |
+| Construct                   | What a tool must do                                                        |
+| --------------------------- | -------------------------------------------------------------------------- |
+| Quotes around a value       | Keep them: they tell Android to preserve the whitespace inside             |
+| `\'`, `\"`, `\n`, `Ł`       | Keep the escapes; Android decodes them at build time                       |
+| `<b>`                       | Keep the styling markup as markup                                          |
+| `<xliff:g>`                 | Protect the enclosed token; the translator moves it but does not change it |
+| `translatable="false"`      | Leave the resource out of translation                                      |
+| `@string/open`              | Leave the reference alone; it points to another resource                   |
+| `<plurals>` with `quantity` | Keep one `<item>` per CLDR category the target language needs              |
+| `<string-array>`            | Keep the number and order of items; the application reads them as a list   |
 
 Positional placeholders such as `%1$s` let a translator reorder arguments. The research adds one runtime quirk that is easy to forget in review: `getQuantityString()` takes the count twice, once to choose the plural category and once to fill the `%d`.
 
@@ -82,11 +82,11 @@ The discipline matters because the alternative fails quietly. An earlier exporte
 Suppose you receive `values/strings.xml` in English and must produce `values-de/strings.xml`. The steps that keep the application working are these:
 
 1. Parse the resources as Android does, not as generic XML text, so that quoting and escapes are decoded into what the user will see.
-2. Offer the translator the decoded text with `<xliff:g>` tokens and styling markup shown as protected codes.
-3. Skip `translatable="false"` resources and references entirely.
-4. For each `<plurals>`, produce the categories German needs, `one` and `other`, not the English count by habit.
-5. Encode the translation back with Android's quoting and whitespace rules, and check that every protected token and placeholder identity survived.
-6. Compile with the Android tools before merging.
+1. Offer the translator the decoded text with `<xliff:g>` tokens and styling markup shown as protected codes.
+1. Skip `translatable="false"` resources and references entirely.
+1. For each `<plurals>`, produce the categories German needs, `one` and `other`, not the English count by habit.
+1. Encode the translation back with Android's quoting and whitespace rules, and check that every protected token and placeholder identity survived.
+1. Compile with the Android tools before merging.
 
 vexy-localizzy implements steps 1 to 5 in its Android adapter and records the limits of what it checked: 24 adapter tests and four comparison cases against native AAPT2 compilation, which its work log calls synthetic validation, not device or full-format coverage. Loading a resource file projects its values as source text, English by default; the locale belongs to the directory layout and the calling application. Step 6 remains yours.
 

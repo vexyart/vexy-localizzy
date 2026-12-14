@@ -12,11 +12,11 @@ O'Donnell (1994) points out that the question is harder than it looks. Most peop
 
 Software needs a firmer definition, so it separates three layers.
 
-| Layer | What it is | Example for *ń* |
-|---|---|---|
-| Code point | A number the Unicode Standard assigns to an abstract character, written U+ and hex digits | U+0144, or U+006E followed by U+0301 |
-| Code unit | The fixed-size piece an encoding uses to store code points | one 16-bit unit in UTF-16; two bytes in UTF-8 |
-| User-perceived character | What a reader counts as one letter | one *ń*, whichever way it is stored |
+| Layer                    | What it is                                                                                | Example for *ń*                               |
+| ------------------------ | ----------------------------------------------------------------------------------------- | --------------------------------------------- |
+| Code point               | A number the Unicode Standard assigns to an abstract character, written U+ and hex digits | U+0144, or U+006E followed by U+0301          |
+| Code unit                | The fixed-size piece an encoding uses to store code points                                | one 16-bit unit in UTF-16; two bytes in UTF-8 |
+| User-perceived character | What a reader counts as one letter                                                        | one *ń*, whichever way it is stored           |
 
 A fourth layer, the glyph a font draws, belongs to rendering and is covered in chapter [108](108-scripts-direction-and-fonts.md). Most text bugs in localized software come from code that confuses two of these layers.
 
@@ -26,11 +26,11 @@ The confusion has a history. O'Donnell (1994) recounts how ASCII fixed American 
 
 Unicode replaced these with one repertoire. Dr International (2002) describes a code space of more than 1.1 million code points divided into 17 planes of 65,536 each. Plane 0, the Basic Multilingual Plane, holds most characters of modern scripts. The standard defines three encoding forms:
 
-| Encoding | Code unit | Characters take | Where it is used |
-|---|---|---|---|
-| UTF-8 | 8 bits | 1 to 4 bytes; ASCII stays one byte | Files, the web, network protocols |
-| UTF-16 | 16 bits | one unit, or two for characters beyond Plane 0 (a *surrogate pair*) | Windows NT internals and .NET in 2002 |
-| UTF-32 | 32 bits | one unit | Doubles the data size; Dr International (2002) advises against choosing it only to avoid surrogates |
+| Encoding | Code unit | Characters take                                                     | Where it is used                                                                                    |
+| -------- | --------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| UTF-8    | 8 bits    | 1 to 4 bytes; ASCII stays one byte                                  | Files, the web, network protocols                                                                   |
+| UTF-16   | 16 bits   | one unit, or two for characters beyond Plane 0 (a *surrogate pair*) | Windows NT internals and .NET in 2002                                                               |
+| UTF-32   | 32 bits   | one unit                                                            | Doubles the data size; Dr International (2002) advises against choosing it only to avoid surrogates |
 
 The advice about which to use has shifted. In 2002 Microsoft recommended UTF-16 as "the fundamental representation of text" in an application and UTF-8 only for exchanging data with other systems, while already calling UTF-8 "the best and safest approach for multilingual Web pages". By 2015 Roturier describes UTF-8 as the preferred encoding for the web. The research corpus of 2026 treats UTF-8 as the default even for C++ sources: its Qt migration plan includes enforcing UTF-8 source files and removing calls to the Qt 5 function `trUtf8()`. The practical rule for localization files is now simple. Store catalogs, memories and glossaries in UTF-8, declare it where the format allows, and treat any other encoding as an import problem to solve once at the boundary.
 
@@ -91,8 +91,8 @@ True
 Three fixes apply, at three places:
 
 1. **At input.** Normalize every translation to NFC when it enters the catalog or memory. A pipeline that compares after normalizing, as vexy-localizzy's memory lookup does, then finds the match.
-2. **At storage.** Keep the stored form NFC, so that search, sorting and the running application see what the reviewer saw. The Polish guide in the styleguide requires this for *ą ę ł ż ś ć ń ó ź*.
-3. **At display.** Check that the font renders both forms identically. If the application ever receives decomposed text from a user, a font without the combining mark positioned correctly will show the accent beside the letter instead of above it.
+1. **At storage.** Keep the stored form NFC, so that search, sorting and the running application see what the reviewer saw. The Polish guide in the styleguide requires this for *ą ę ł ż ś ć ń ó ź*.
+1. **At display.** Check that the font renders both forms identically. If the application ever receives decomposed text from a user, a font without the combining mark positioned correctly will show the accent beside the letter instead of above it.
 
 The same word shows the older failure too. Written in UTF-8 and read as Windows-1252, the two bytes of *ń* appear as two unrelated Latin characters, the familiar garbage that translators call mojibake. Roturier's warning applies: when a file is saved in an encoding that differs from the one the localization guidelines specify, the damage appears later in the workflow. Declare the encoding, normalize once, and count what the reader counts.
 

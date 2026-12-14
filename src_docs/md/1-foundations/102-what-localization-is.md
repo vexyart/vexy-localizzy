@@ -12,12 +12,12 @@ This chapter sets out the vocabulary the rest of the book uses, shows where the 
 
 The industry groups the work under the acronym GILT: globalization, internationalization, localization and translation. The numeronyms come from counting letters: i18n has eighteen letters between the *i* and the *n*, l10n has ten, g11n has eleven. Jiménez-Crespo (2024) presents GILT as a cycle rather than a sequence, because what translators discover feeds back into how the product is built.
 
-| Layer | What it covers | Who usually does it | How often |
-|---|---|---|---|
-| Globalization | Business decisions: which markets, which languages, support and distribution in each | Management, product, marketing | Before and after each release |
-| Internationalization | Making the product able to handle any language and convention without redesign | Developers | Once per feature, done well |
-| Localization | Adapting the product for one locale: text, formats, layout, graphics, testing | Localization engineers, translators, testers | Once per locale per release |
-| Translation | Rendering the text itself in another language | Translators, increasingly with machine drafts | Every changed string |
+| Layer                | What it covers                                                                       | Who usually does it                           | How often                     |
+| -------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------- | ----------------------------- |
+| Globalization        | Business decisions: which markets, which languages, support and distribution in each | Management, product, marketing                | Before and after each release |
+| Internationalization | Making the product able to handle any language and convention without redesign       | Developers                                    | Once per feature, done well   |
+| Localization         | Adapting the product for one locale: text, formats, layout, graphics, testing        | Localization engineers, translators, testers  | Once per locale per release   |
+| Translation          | Rendering the text itself in another language                                        | Translators, increasingly with machine drafts | Every changed string          |
 
 The Localisation Industry Standards Association (LISA), now defunct but still the most quoted source of these definitions, described internationalization as generalizing a product "so that it can handle multiple languages and cultural conventions without the need for re-design", as quoted by Esselink (2000). Its definition of localization is the one most textbooks still cite: making a product "linguistically and culturally appropriate to the target locale (country/region and language) where it will be used and sold", as Jiménez-Crespo (2024) quotes it from LISA (2003).
 
@@ -57,11 +57,11 @@ The FontLab localization of 2026 shows how much of the translator's work falls i
 
 Translating and adapting also have a budget. Not every product is localized completely, and a project that pretends otherwise will overspend or underdeliver. Microsoft, as Jiménez-Crespo (2024) reports, called the amount of translation and customization the *localization level*, and several scales exist. The one described by Brooks (2000) for Microsoft software has three steps:
 
-| Level | What the user gets |
-|---|---|
-| Enabled | The user can type and use their own language and script; the interface and help stay in the source language |
-| Localized | The interface and help are translated; language tools such as spell-checkers may be missing |
-| Adapted | All linguistic tools, functions and content are adapted to the locale |
+| Level     | What the user gets                                                                                          |
+| --------- | ----------------------------------------------------------------------------------------------------------- |
+| Enabled   | The user can type and use their own language and script; the interface and help stay in the source language |
+| Localized | The interface and help are translated; language tools such as spell-checkers may be missing                 |
+| Adapted   | All linguistic tools, functions and content are adapted to the locale                                       |
 
 Video game and website scales add levels at both ends, from "sold as is" to "culturally adapted". The useful lesson is that the level is a business decision made before the work begins, tied to expected return. Esselink (2000) gives the example of a publisher that translates the installation and getting-started guides but ships the administrator manuals in English. Chapter [110](110-culture-and-cost.md) returns to the cost side.
 
@@ -69,14 +69,14 @@ Video game and website scales add levels at both ends, from "sold as is" to "cul
 
 Suppose a tester files one report against the German build of a desktop application:
 
-> The export status says "3 Datei(en) exportiert nach C:\Users\anna\Export am 03/05/2026". The date is wrong, "Datei(en)" looks unfinished, the path overflows the status bar, and the support link in the same panel points to an English page.
+> The export status says "3 Datei(en) exportiert nach C:\\Users\\anna\\Export am 03/05/2026". The date is wrong, "Datei(en)" looks unfinished, the path overflows the status bar, and the support link in the same panel points to an English page.
 
 The report contains four problems, and each belongs to a different layer.
 
 1. **"Datei(en)"** is an internationalization defect. The code built the message without a plural mechanism, so the translator had no way to write correct German for one file and for three. The fix is in the source: a plural-aware message (chapter [107](107-plurals-gender-and-message-formats.md)). No translation can repair it.
-2. **"03/05/2026"** is also internationalization. The program formatted the date with a fixed pattern instead of asking the locale. German readers expect `03.05.2026`, and a reader in the United States would read the same digits as the fifth of March rather than the third of May. The fix is to pass a date value to a locale-aware formatter.
-3. **The overflow** is shared. The layout gave the status text a fixed width, which is an internationalization defect; the German text is also longer than the English, which is a fact of localization. The fix is a layout that grows or wraps, checked in the running German build (chapter [109](109-space-and-growth.md)).
-4. **The English support page** is globalization. Nobody decided whether German users get German support. A translator who replaces the link with a guessed German URL has made a business decision without authority.
+1. **"03/05/2026"** is also internationalization. The program formatted the date with a fixed pattern instead of asking the locale. German readers expect `03.05.2026`, and a reader in the United States would read the same digits as the fifth of March rather than the third of May. The fix is to pass a date value to a locale-aware formatter.
+1. **The overflow** is shared. The layout gave the status text a fixed width, which is an internationalization defect; the German text is also longer than the English, which is a fact of localization. The fix is a layout that grows or wraps, checked in the running German build (chapter [109](109-space-and-growth.md)).
+1. **The English support page** is globalization. Nobody decided whether German users get German support. A translator who replaces the link with a guessed German URL has made a business decision without authority.
 
 Notice what is missing: none of the four is a translation error. The German words themselves may be fine. This is the normal distribution. When a localized product looks bad, the cause usually sits upstream of the translator, and the cheapest place to fix it is in the code before the next language is added.
 

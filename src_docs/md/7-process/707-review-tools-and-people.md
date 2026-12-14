@@ -12,14 +12,14 @@ Esselink (2000) insisted that linguistic review happen in the running applicatio
 
 The toolkit design lists what a reviewer needs for each message, and the vexy-localizzy browser reviewer implements most of it:
 
-| On screen | Why the reviewer needs it |
-|---|---|
-| Context, source and disambiguating comment | Identity: which message this is |
-| Developer notes and extracted comments | What the developer meant, including placeholder values |
-| Every target form | Plurals and length variants are reviewed together, not one at a time |
-| QA findings for this message | Structural problems before linguistic ones |
-| Suggestions with provenance | What the memory holds, and where it came from |
-| A rendered preview of the dialog | Width, wrapping and neighbors |
+| On screen                                  | Why the reviewer needs it                                            |
+| ------------------------------------------ | -------------------------------------------------------------------- |
+| Context, source and disambiguating comment | Identity: which message this is                                      |
+| Developer notes and extracted comments     | What the developer meant, including placeholder values               |
+| Every target form                          | Plurals and length variants are reviewed together, not one at a time |
+| QA findings for this message               | Structural problems before linguistic ones                           |
+| Suggestions with provenance                | What the memory holds, and where it came from                        |
+| A rendered preview of the dialog           | Width, wrapping and neighbors                                        |
 
 The vexy-localizzy design contract arranges these in three full-height panels: a searchable message list, a preview of the dialog rendered from the real Qt `.ui` file, and an editor with the target slots, quality checks, context and suggestions. Clicking rendered text selects the matching message. The preview updates as the reviewer types, and Original and Localized tabs switch between the two languages. A suggestion carries its provenance on screen, in the form "Memory · sample:1", so the reviewer knows whether a proposal comes from an approved memory or from an engine.
 
@@ -60,9 +60,9 @@ The FontLab writing guide turns this into assignment rules. Assign reviewers by 
 Rotation means that a translation is read by more than one kind of reader before it ships, and that no reader's blind spot becomes the catalog's. The FontLab localization of 2026 shows a rotation with four kinds of reader.
 
 1. **An engine drafts.** New or unmatched messages get machine translations, marked unfinished.
-2. **A model reviews.** A script sends messages with the language's style sheet and glossary to a model, which returns candidate corrections. For French in September 2026, the full catalog went through this reviewer.
-3. **A reviewer decides.** A saved candidate is not accepted work; each one needs a contextual decision. Accepted candidates are applied only through a second script that checks the live text still matches what the model saw, compares placeholders and punctuation against the English, and writes an exact ledger. In the French pass, 1,182 corrections were applied and 17 proposed expansions of the abbreviation PPM were rejected.
-4. **The founder reads the result.** The founder's review and the update of 29 September 2026 are review remarks written as rules and examples: one meaning gets one translation, keep the compression of headline-style labels, do not add specificity. The update gives each correction as a context and source, then, per language, the current target followed by the target it should have.
+1. **A model reviews.** A script sends messages with the language's style sheet and glossary to a model, which returns candidate corrections. For French in September 2026, the full catalog went through this reviewer.
+1. **A reviewer decides.** A saved candidate is not accepted work; each one needs a contextual decision. Accepted candidates are applied only through a second script that checks the live text still matches what the model saw, compares placeholders and punctuation against the English, and writes an exact ledger. In the French pass, 1,182 corrections were applied and 17 proposed expansions of the abbreviation PPM were rejected.
+1. **The founder reads the result.** The founder's review and the update of 29 September 2026 are review remarks written as rules and examples: one meaning gets one translation, keep the compression of headline-style labels, do not add specificity. The update gives each correction as a context and source, then, per language, the current target followed by the target it should have.
 
 A fifth reader appears when the corrections are applied by rule rather than one at a time. After the Polish terminology update of 29 September 2026, an independent review pass found a rule that doubled a word on a second run and a plural form the pattern had missed. Chapter [704](704-the-qa-gate.md) tells that story in full.
 

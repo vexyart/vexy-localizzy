@@ -42,9 +42,9 @@ The problem is old. Esselink (2000) warned that opening Windows resource files i
 The way out is to parse for understanding and write by splicing. vexy-localizzy's TS writer, added in September 2026, works in four steps:
 
 1. **Find the spans.** A tokenizer locates every `<message>` element in the original bytes as a start and end offset, skipping comments, CDATA sections, processing instructions and the DOCTYPE.
-2. **Check the tokenizer.** On every write, the spans are compared with a full `lxml` parse of the same bytes. If the two disagree about where the messages are, the write fails instead of guessing.
-3. **Render only what changed.** Each edited message is rendered in the document's own style, detected from the file: its XML declaration, indentation unit, line ending, whether it writes `&apos;` and `&quot;`, which empty elements it spells as tag pairs, and whether spaces before a line break are written as character references.
-4. **Splice.** The rendered messages replace their spans. Every other byte of the file is copied unchanged. The `<TS>` start tag is rewritten only if one of its attributes changed, such as the target language.
+1. **Check the tokenizer.** On every write, the spans are compared with a full `lxml` parse of the same bytes. If the two disagree about where the messages are, the write fails instead of guessing.
+1. **Render only what changed.** Each edited message is rendered in the document's own style, detected from the file: its XML declaration, indentation unit, line ending, whether it writes `&apos;` and `&quot;`, which empty elements it spells as tag pairs, and whether spaces before a line break are written as character references.
+1. **Splice.** The rendered messages replace their spans. Every other byte of the file is copied unchanged. The `<TS>` start tag is rewritten only if one of its attributes changed, such as the target language.
 
 The same edit made through the splice writer gives one hunk:
 
@@ -56,11 +56,11 @@ The same edit made through the splice writer gives one hunk:
 
 The work log records the check at scale, on the four FontLab catalogs:
 
-| Measurement | Result |
-|---|---|
-| Unedited messages re-rendered in their own style | 42,348 of 42,348 identical to the original bytes |
-| `diff -U0` for a one-character edit in the German catalog, before the splice writer | 38,139 lines |
-| The same diff with the splice writer | 5 lines |
+| Measurement                                                                         | Result                                           |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------ |
+| Unedited messages re-rendered in their own style                                    | 42,348 of 42,348 identical to the original bytes |
+| `diff -U0` for a one-character edit in the German catalog, before the splice writer | 38,139 lines                                     |
+| The same diff with the splice writer                                                | 5 lines                                          |
 
 A rendering that reproduces every unedited message exactly is the evidence that the renderer understands the file's style. The splice is the guarantee that even a renderer bug could only affect the messages that were meant to change.
 
@@ -72,13 +72,13 @@ Two tests tell you whether a writer has the property. The first is the identity 
 
 TS is the hardest case because it is large and hand-formatted by `lupdate`. The same principle runs through every vexy-localizzy adapter, implemented to suit each format:
 
-| Format | How edits stay local |
-|---|---|
-| PO | The original document is retained; unchanged round trips restore exact bytes |
-| XLIFF | Inline content is exposed as XML fragments, and edits must keep the inline code identities |
-| Android | Edits use Android quoting and whitespace rules; protected resources and placeholders stay untouched |
+| Format       | How edits stay local                                                                                     |
+| ------------ | -------------------------------------------------------------------------------------------------------- |
+| PO           | The original document is retained; unchanged round trips restore exact bytes                             |
+| XLIFF        | Inline content is exposed as XML fragments, and edits must keep the inline code identities               |
+| Android      | Edits use Android quoting and whitespace rules; protected resources and placeholders stay untouched      |
 | i18next JSON | Edits replace only the selected string tokens; other values, including non-string ones, keep their bytes |
-| TMX | Every original variant, property and provenance node is kept; exact-origin corpus entries refuse edits |
+| TMX          | Every original variant, property and provenance node is kept; exact-origin corpus entries refuse edits   |
 
 Two further rules protect the file on disk. Output is prepared and parsed before the destination is replaced, and the replacement is atomic, so a failed conversion leaves the previous file intact. And edits the adapter cannot make safely are refused before anything is written: removing a target without resetting its approval in XLIFF, or an unsupported structural change in any format.
 
@@ -101,10 +101,10 @@ It does not do so by default. The reason is stated in its documentation and foll
 The FontLab review of September 2026 corrected 35 western strings and 663 Polish strings after the founder's review remarks. The work log describes the discipline that made the pass reviewable, and it generalizes to any correction pass:
 
 1. Apply each correction against the exact prior target. The German, Spanish and French corrections were each checked against the text they replaced, so a correction written for an old draft could not overwrite a newer one.
-2. Write through a byte-preserving writer, so the catalog diff contains only the corrected messages. The pass's script loads and saves the catalogs through vexy-localizzy's TS adapter, whose save on a retained document is the splice writer.
-3. Record every change in a ledger with its reason, separately from the catalog ([chapter 410](../4-terminology/410-ledgers-and-decisions.md) describes ledgers).
-4. Verify the result independently: the validator reported 10,484 active messages and no unfinished ones per catalog, `lrelease` compiled all of them, and a scan for every retired term came back clean.
-5. Let a second pass review the diff. In that review, an independent pass caught a non-idempotent rule that doubled a word, a genitive plural that a pattern had missed in twenty strings and four help passages, and one stray reflexive pronoun.
+1. Write through a byte-preserving writer, so the catalog diff contains only the corrected messages. The pass's script loads and saves the catalogs through vexy-localizzy's TS adapter, whose save on a retained document is the splice writer.
+1. Record every change in a ledger with its reason, separately from the catalog ([chapter 410](../4-terminology/410-ledgers-and-decisions.md) describes ledgers).
+1. Verify the result independently: the validator reported 10,484 active messages and no unfinished ones per catalog, `lrelease` compiled all of them, and a scan for every retired term came back clean.
+1. Let a second pass review the diff. In that review, an independent pass caught a non-idempotent rule that doubled a word, a genitive plural that a pattern had missed in twenty strings and four help passages, and one stray reflexive pronoun.
 
 Step 5 is where the other steps pay off. A second reader has to see the edits to judge them, and nearly seven hundred edits are readable only when the diff holds nothing else.
 

@@ -41,14 +41,14 @@ The book's list of defects that pseudo-localization reveals is a useful checklis
 
 The padding ratio is a guess about translated length, and the sources guess differently. The disagreement is real, not a matter of rounding, because the figures describe different things: some describe average text, some short labels, some a specific language.
 
-| Source | Figure |
-|---|---|
-| Dr International 2002 | About 30 percent extra room in general; for strings under 10 characters, at least 400 percent |
-| O'Donnell 1994 | French and German text averages 10 to 30 percent longer than English |
-| Research corpus, 2026 | Most European languages expand 30 to 50 percent from English |
-| `pseudo` command documentation | German typically 20 to 30 percent longer, Finnish up to 60 percent |
-| Research corpus and toolkit design | Pseudo-localization padding of about 40 percent |
-| Baldurs 2025 | An expansion factor of 1.3 |
+| Source                             | Figure                                                                                        |
+| ---------------------------------- | --------------------------------------------------------------------------------------------- |
+| Dr International 2002              | About 30 percent extra room in general; for strings under 10 characters, at least 400 percent |
+| O'Donnell 1994                     | French and German text averages 10 to 30 percent longer than English                          |
+| Research corpus, 2026              | Most European languages expand 30 to 50 percent from English                                  |
+| `pseudo` command documentation     | German typically 20 to 30 percent longer, Finnish up to 60 percent                            |
+| Research corpus and toolkit design | Pseudo-localization padding of about 40 percent                                               |
+| Baldurs 2025                       | An expansion factor of 1.3                                                                    |
 
 The short-string row matters most for an interface. "OK" becoming Spanish *Aceptar* is Dr International's example of a label that grows far beyond 30 percent; a padding rule proportional to length under-tests exactly the buttons that clip first. [109](../1-foundations/109-space-and-growth.md) discusses expansion as a design constraint.
 
@@ -64,16 +64,16 @@ Globalization tests change the environment, not the strings. Dr International's 
 
 The FontLab runtime review turns this into a record. Before testing, write down the interface language, the formatting locale, the input method, the document language, the time zone, the currency and the expected fallback, because an English interface can run with Polish number formatting and a French reader can see a price in US dollars. Then follow values through tasks rather than looking at labels:
 
-| Case | What to keep as evidence |
-|---|---|
-| Interface language differs from formatting locale | The settings, the language of the labels and a formatted value |
-| Fractional or negative measurement entered as `1,25` | The entered string, the interpreted quantity and the value after reopening |
-| One currency shown in two locales | The unchanged amount and currency in both views |
-| An event near midnight or a clock change | The instant, the target zone and the displayed date and time |
-| Multilingual file name and document round trip | The original text, the formats used and the reopened result |
-| Missing message or missing locale | The key, the fallback sequence and the text actually shown |
-| Language changed during a task | An open dialog, a validation error, help and restart behavior |
-| Sort and search with *ä*, *ß*, *ł*, *ż*, *ñ* and Turkish *i* | The comparison rule and the actual order or matches |
+| Case                                                         | What to keep as evidence                                                   |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| Interface language differs from formatting locale            | The settings, the language of the labels and a formatted value             |
+| Fractional or negative measurement entered as `1,25`         | The entered string, the interpreted quantity and the value after reopening |
+| One currency shown in two locales                            | The unchanged amount and currency in both views                            |
+| An event near midnight or a clock change                     | The instant, the target zone and the displayed date and time               |
+| Multilingual file name and document round trip               | The original text, the formats used and the reopened result                |
+| Missing message or missing locale                            | The key, the fallback sequence and the text actually shown                 |
+| Language changed during a task                               | An open dialog, a validation error, help and restart behavior              |
+| Sort and search with *ä*, *ß*, *ł*, *ż*, *ñ* and Turkish *i* | The comparison rule and the actual order or matches                        |
 
 Two instructions from the review make these tests trustworthy. Record the expected result before running each case, so the observation cannot redefine success. And after a fix, repeat the original case: a new screenshot of a label does not prove that a numeric or fallback defect is gone. To isolate a catalog-dependent failure, change entries in a disposable test build while keeping placeholders and catalog syntax valid, and keep an unchanged control build, because an invalid test catalog introduces a new failure and cannot explain the old one.
 

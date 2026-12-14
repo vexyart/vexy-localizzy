@@ -34,14 +34,14 @@ The review ledgers of the German, French and Spanish FontLab catalogs record hun
 
 **Drop padding the English did not need.** Some English strings carry words only because they had room. *Select OCR languages to enable (currently: English and Russian)* was translated as *Verfügbare OCR-Sprachen auswählen*, choose the available OCR languages. The list contains only available languages, so *verfügbar* says nothing; the review made the German *OCR-Sprachen auswählen*, the French *Choisir les langues OCR*, the Spanish *Elegir idiomas OCR*. (The English has since been rewritten as a two-sentence description, and the German kept its compressed opening.) *Reset code editors font to default* became *Schrift der Code-Editoren zurücksetzen*, because resetting already means returning to the default.
 
-| Source | Before review | After review |
-|---|---|---|
-| If mask is active | Wenn die Maskenebene aktiv ist | Wenn Maske aktiv |
-| Select same flag | Glyphen mit gleicher Farbmarke auswählen | Gleiche Farbmarke wählen |
-| Select same flag (es) | Seleccionar glifos con la misma marca | Seleccionar misma marca |
-| Intersect contours | Schnittmenge der Konturen bilden | Schnittmenge aus Konturen |
-| Echo text | Aktivem Text folgen | Text wiederholen |
-| Echo text (fr) | Suivre le texte actif | Répéter le texte |
+| Source                | Before review                            | After review              |
+| --------------------- | ---------------------------------------- | ------------------------- |
+| If mask is active     | Wenn die Maskenebene aktiv ist           | Wenn Maske aktiv          |
+| Select same flag      | Glyphen mit gleicher Farbmarke auswählen | Gleiche Farbmarke wählen  |
+| Select same flag (es) | Seleccionar glifos con la misma marca    | Seleccionar misma marca   |
+| Intersect contours    | Schnittmenge der Konturen bilden         | Schnittmenge aus Konturen |
+| Echo text             | Aktivem Text folgen                      | Text wiederholen          |
+| Echo text (fr)        | Suivre le texte actif                    | Répéter le texte          |
 
 The last two rows show that compression and correction often arrive together. *Aktivem Text folgen* (follow the active text) was not only long, it described a different feature; the review replaced it with the shorter and more accurate *Text wiederholen* in all three languages.
 

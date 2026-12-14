@@ -37,10 +37,10 @@ The last entry shows how a decision is made from counts without being made by co
 The result of the Polish review is itself a set of numbers worth keeping:
 
 | Outcome of the September 2026 Polish evidence review | Units |
-|---|---|
-| Proposals approved on the evidence | 74 |
-| Proposals replaced | 18 |
-| Proposals kept as proposed, for want of attestation | 59 |
+| ---------------------------------------------------- | ----- |
+| Proposals approved on the evidence                   | 74    |
+| Proposals replaced                                   | 18    |
+| Proposals kept as proposed, for want of attestation  | 59    |
 
 The third row is the honest one. Fifty-nine terms had no attestation strong enough to approve them, and they stayed proposed rather than being approved to make the coverage look better.
 
@@ -84,11 +84,11 @@ A published sentence is evidence of what was published. It is not proof that it 
 A reviewer has to choose a Polish term for *stroke cap*, the shape at the open end of a stroked path.
 
 1. **State the concept** from the glossary definition, and note its neighbours: *stroke* as a path is *obrys*; the *terminal* of a letter is a different thing.
-2. **Search the authorities in order**: FontForge and Scribus, then InDesign and Illustrator, then Apple and Microsoft, then the type books.
-3. **Count and record** each candidate with its sources, as in the note above.
-4. **Check the system.** A candidate that breaks an existing term family, here *obrys*, loses even with more attestations.
-5. **Record the choice** with status approved, the counts in the note and the replaced proposal named.
-6. **Keep the distinction.** When the founder later moved the letter's terminal to *zwieńczenie*, the stroke cap kept its own word, so the two concepts stayed apart ([chapter 408](408-word-formation-and-derivation.md)).
+1. **Search the authorities in order**: FontForge and Scribus, then InDesign and Illustrator, then Apple and Microsoft, then the type books.
+1. **Count and record** each candidate with its sources, as in the note above.
+1. **Check the system.** A candidate that breaks an existing term family, here *obrys*, loses even with more attestations.
+1. **Record the choice** with status approved, the counts in the note and the replaced proposal named.
+1. **Keep the distinction.** When the founder later moved the letter's terminal to *zwieńczenie*, the stroke cap kept its own word, so the two concepts stayed apart ([chapter 408](408-word-formation-and-derivation.md)).
 
 ## Sources
 

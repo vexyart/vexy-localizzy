@@ -16,17 +16,17 @@ The part also calibrates the older sources. Nine books from 1993 to 2025 stand b
 
 The chapters follow a string from its meaning to its pixels and then to its price.
 
-| Chapter | Question it answers |
-|---|---|
-| [102](102-what-localization-is.md) | What are globalization, internationalization, localization and translation, and which layer owns a given defect? |
-| [103](103-a-short-history.md) | What changed between DOS code pages and continuous delivery, and which old advice is still valid? |
-| [104](104-characters-and-encodings.md) | What is a character, which encoding should catalogs use, and why do two identical-looking strings fail to match? |
-| [105](105-locales-and-cldr.md) | How are locales named, why does one user have several, and how does a program choose a translation? |
-| [106](106-numbers-dates-and-units.md) | How are numbers, dates, money and units displayed for a locale without changing the values behind them? |
-| [107](107-plurals-gender-and-message-formats.md) | How do message formats let translators write correct plurals and agreement for every count? |
-| [108](108-scripts-direction-and-fonts.md) | What must software do for right-to-left text, shaping scripts and font coverage? |
-| [109](109-space-and-growth.md) | How much do translations grow, and how do you build a layout that survives it? |
-| [110](110-culture-and-cost.md) | What should be adapted for a market, what does the law require, and what does it cost? |
+| Chapter                                          | Question it answers                                                                                              |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| [102](102-what-localization-is.md)               | What are globalization, internationalization, localization and translation, and which layer owns a given defect? |
+| [103](103-a-short-history.md)                    | What changed between DOS code pages and continuous delivery, and which old advice is still valid?                |
+| [104](104-characters-and-encodings.md)           | What is a character, which encoding should catalogs use, and why do two identical-looking strings fail to match? |
+| [105](105-locales-and-cldr.md)                   | How are locales named, why does one user have several, and how does a program choose a translation?              |
+| [106](106-numbers-dates-and-units.md)            | How are numbers, dates, money and units displayed for a locale without changing the values behind them?          |
+| [107](107-plurals-gender-and-message-formats.md) | How do message formats let translators write correct plurals and agreement for every count?                      |
+| [108](108-scripts-direction-and-fonts.md)        | What must software do for right-to-left text, shaping scripts and font coverage?                                 |
+| [109](109-space-and-growth.md)                   | How much do translations grow, and how do you build a layout that survives it?                                   |
+| [110](110-culture-and-cost.md)                   | What should be adapted for a market, what does the law require, and what does it cost?                           |
 
 Chapters 102 and 103 give the frame. Chapters 104 to 106 cover the data layer: characters, locales and formatted values, which the program handles and translators should never retype. Chapters 107 and 108 cover what happens when grammar and writing systems meet code: the message formats that carry plural and gender variants, and the rendering path for scripts unlike Latin. Chapters 109 and 110 bring the translated text back onto the screen and into the budget.
 

@@ -18,14 +18,14 @@ Those rules live in CLDR (chapter [105](105-locales-and-cldr.md)). CLDR names up
 
 The table below lists the categories each language uses and the category chosen for sample values, as reported by `Intl.PluralRules` in Node.js 26:
 
-| Language | Categories | 0 | 1 | 2 | 5 | 12 | 22 | 1.5 |
-|---|---|---|---|---|---|---|---|---|
-| English | one, other | other | one | other | other | other | other | other |
-| French | one, many, other | one | one | other | other | other | other | one |
-| Polish | one, few, many, other | many | one | few | many | many | few | other |
-| Russian | one, few, many, other | many | one | few | many | many | few | other |
-| Arabic | zero, one, two, few, many, other | zero | one | two | few | many | many | other |
-| Japanese | other | other | other | other | other | other | other | other |
+| Language | Categories                       | 0     | 1     | 2     | 5     | 12    | 22    | 1.5   |
+| -------- | -------------------------------- | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
+| English  | one, other                       | other | one   | other | other | other | other | other |
+| French   | one, many, other                 | one   | one   | other | other | other | other | one   |
+| Polish   | one, few, many, other            | many  | one   | few   | many  | many  | few   | other |
+| Russian  | one, few, many, other            | many  | one   | few   | many  | many  | few   | other |
+| Arabic   | zero, one, two, few, many, other | zero  | one   | two   | few   | many  | many  | other |
+| Japanese | other                            | other | other | other | other | other | other | other |
 
 The published sources count these differently, and the differences are instructive rather than contradictory:
 
@@ -75,8 +75,8 @@ Ordinals are a separate rule set. English needs four ordinal forms (*1st*, *2nd*
 Three rules from that page belong on every translator's desk:
 
 1. Write full sentences inside each branch, so that agreement and word order can be controlled per case. ICU recommends this.
-2. Choose test values from the real input domain. An exported-file count takes whole numbers; a measurement may take fractions.
-3. Check the whole rendered message, not just the branch. The right category with a wrong verb is still wrong.
+1. Choose test values from the real input domain. An exported-file count takes whole numbers; a measurement may take fractions.
+1. Check the whole rendered message, not just the branch. The right category with a wrong verb is still wrong.
 
 ## A worked example: exported glyphs in Polish
 
@@ -112,16 +112,16 @@ A web version of the same message in ICU syntax adds the fraction category, whic
 
 The FontLab Polish guide lists the values to test in every numerus string, and the Polish rows of the table above predict the result:
 
-| Count | Qt form | CLDR category | Rendered |
-|---|---|---|---|
-| 0 | third | many | Wyeksportowano 0 glifów |
-| 1 | first | one | Wyeksportowano 1 glif |
-| 2 | second | few | Wyeksportowano 2 glify |
-| 5 | third | many | Wyeksportowano 5 glifów |
-| 12 | third | many | Wyeksportowano 12 glifów |
-| 22 | second | few | Wyeksportowano 22 glify |
-| 25 | third | many | Wyeksportowano 25 glifów |
-| 102 | second | few | Wyeksportowano 102 glify |
+| Count | Qt form | CLDR category | Rendered                 |
+| ----- | ------- | ------------- | ------------------------ |
+| 0     | third   | many          | Wyeksportowano 0 glifów  |
+| 1     | first   | one           | Wyeksportowano 1 glif    |
+| 2     | second  | few           | Wyeksportowano 2 glify   |
+| 5     | third   | many          | Wyeksportowano 5 glifów  |
+| 12    | third   | many          | Wyeksportowano 12 glifów |
+| 22    | second  | few           | Wyeksportowano 22 glify  |
+| 25    | third   | many          | Wyeksportowano 25 glifów |
+| 102   | second  | few           | Wyeksportowano 102 glify |
 
 Twelve is the value that catches most mistakes: it ends in 2 but takes the *many* form. The guide adds one more check for other languages: reject a `one` branch that prints a literal *1* where `one` covers other values, as it does in French. vexy-localizzy enforces the shape of such messages when it reuses them from memory: its memory documentation says a numerus message needs exactly as many forms as Qt defines for the target language, and reports any other count as a finding. Part [5](../5-interface/505-plurals-in-practice.md) returns to plurals as a daily reviewing task.
 

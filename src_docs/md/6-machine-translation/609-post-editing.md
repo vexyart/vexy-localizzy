@@ -12,11 +12,11 @@ This chapter treats both. It uses the FontLab French review and the first Polish
 
 Roturier (2015) traces three levels of post-editing, each introduced to fix the ambiguity of the one before.
 
-| Level | Introduced | Goal | Problem |
-|---|---|---|---|
-| Rapid | European Commission, 1980s | minimal corrections so readers can get the gist | two readers disagree about what is comprehensible |
-| Minimal | industry, 1990s | publishable text with no accuracy errors and the fewest changes | editors disagree about which edits are necessary and which preferential |
-| Full | TAUS and CNGL guidelines | correct spelling, grammar, punctuation and syntax, and text that reads well | poorly translated segments can take longer to repair than to rewrite |
+| Level   | Introduced                 | Goal                                                                        | Problem                                                                 |
+| ------- | -------------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Rapid   | European Commission, 1980s | minimal corrections so readers can get the gist                             | two readers disagree about what is comprehensible                       |
+| Minimal | industry, 1990s            | publishable text with no accuracy errors and the fewest changes             | editors disagree about which edits are necessary and which preferential |
+| Full    | TAUS and CNGL guidelines   | correct spelling, grammar, punctuation and syntax, and text that reads well | poorly translated segments can take longer to repair than to rewrite    |
 
 Jiménez-Crespo adds the corresponding distinction by purpose: machine translation for *assimilation*, where a reader wants the gist of a page, and for *dissemination*, where the publisher shows the text permanently as its own. Interface strings are dissemination by definition. The FontLab writing guide draws the conclusion without hedging: declare the editing level before work starts; full post-editing for interface and help text, which ship and live for years; nothing lighter reaches a catalog.
 

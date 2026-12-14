@@ -16,10 +16,10 @@ Roturier (2015) shows how companies write these decisions into translation guide
 
 The FontLab language guides recorded their own decisions, shown here with the catalog's rendering of *Remove pair*:
 
-| Kind of text | German | Spanish (Latin American) | French |
-|---|---|---|---|
-| Menu commands, buttons | infinitive (*Paar entfernen*) | infinitive (*Eliminar par*) | infinitive (*Supprimer la paire*) |
-| Longer instructions, help | *Sie* form | *tú* form, *ustedes* for several people | imperative, *vous* |
+| Kind of text              | German                        | Spanish (Latin American)                | French                            |
+| ------------------------- | ----------------------------- | --------------------------------------- | --------------------------------- |
+| Menu commands, buttons    | infinitive (*Paar entfernen*) | infinitive (*Eliminar par*)             | infinitive (*Supprimer la paire*) |
+| Longer instructions, help | *Sie* form                    | *tú* form, *ustedes* for several people | imperative, *vous*                |
 
 Inside one catalog, two voices mix. The interface-strings page separates the product, which speaks to the user (*Cannot open %1*), from the company, which speaks as itself (*Thank you for trying FontLab*). Product messages drop the first person and do not copy exclamation marks by reflex. Esselink (2000) gave the same advice: no first person in messages, the imperative for commands, and no automatic exclamation marks, since many languages use them less. He added an example of register adaptation that still applies: an English *Congratulations, you have successfully installed this application* may need to lose the *Congratulations* in a more formal target language.
 
@@ -27,7 +27,7 @@ The FontLab catalogs contain a third voice that the older books did not anticipa
 
 ## Labels, tooltips and hidden strings
 
-A label and its tooltip are two registers of one control. The label is compressed ([502](502-headline-style.md)); the tooltip is a sentence and keeps its grammar. Esselink's Windows example shows them in a single resource string, *Changes page layout settings\nPage Setup*, where the text before `\n` went to the status bar and the text after it to the tooltip. Qt keeps them in separate properties, but the relationship is the same: the tooltip explains the label, so the two must name the same thing in the same words.
+A label and its tooltip are two registers of one control. The label is compressed ([502](502-headline-style.md)); the tooltip is a sentence and keeps its grammar. Esselink's Windows example shows them in a single resource string, *Changes page layout settings\\nPage Setup*, where the text before `\n` went to the status bar and the text after it to the tooltip. Qt keeps them in separate properties, but the relationship is the same: the tooltip explains the label, so the two must name the same thing in the same words.
 
 Tooltips, status tips, *What's This* text and accessible names share one weakness: a reviewer looking at the screen does not see them. They must still be translated, and they must agree with the visible label. The FontLab source review of September 2026 found how often such strings drift even in English. A stroke thickness field carried the tooltip *Y coordinate*; a Gallery button that replaces the current element was described as adding a reference; two buttons in a font-collection dialog had tooltips copied from an audit tool. Each was found by reading code against the catalog, not by looking at the application, and a user meets each one only when hovering over the control or listening to a screen reader. The quality specification makes accessibility its own review pass for this reason: screen-reader names and descriptions translated and matching the visible labels.
 

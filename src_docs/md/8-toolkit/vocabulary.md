@@ -1,6 +1,7 @@
 ---
 this_file: src_docs/md/8-toolkit/vocabulary.md
 ---
+
 # Vocabulary corpus
 
 A vocabulary corpus is a small, dense set of reviewed strings for one domain:

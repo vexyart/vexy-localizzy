@@ -1,6 +1,7 @@
 ---
 this_file: src_docs/md/8-toolkit/ci.md
 ---
+
 # Continuous localization
 
 The aim is to replace the string freeze with checks that run on every pull

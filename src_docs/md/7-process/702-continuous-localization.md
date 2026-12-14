@@ -18,16 +18,16 @@ The two models solve the same problem differently. The waterfall controls change
 
 The 2026 research corpus (research/05) reduces the continuous pipeline to eight stages, and the toolkit design maps each one to a command. The table combines both.
 
-| Stage | What happens | What it produces |
-|---|---|---|
-| 1. Extract | Native tooling reads the source: `lupdate` for Qt, `xgettext` for gettext, an i18next extractor for web code | A fresh source catalog |
-| 2. Diff | Compare the fresh catalog with the approved one | New, changed and removed messages |
-| 3. Pseudo-localize | Build a pseudo-locale and take screenshots | Layout failures before translation |
-| 4. Translate | Memories first, then an engine with glossary and context | Draft targets, marked unfinished |
-| 5. Deterministic gate | Placeholder, tag, plural and length checks | Pass, or a blocking finding |
-| 6. Selective judgment | Quality estimation or a model judge on a sample | Escalations to people |
-| 7. Commit and pull request | Catalogs plus a machine-readable QA summary | A reviewable change |
-| 8. Merge and build | `lrelease` or the equivalent compiler | Binary catalogs in the build |
+| Stage                      | What happens                                                                                                 | What it produces                   |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
+| 1. Extract                 | Native tooling reads the source: `lupdate` for Qt, `xgettext` for gettext, an i18next extractor for web code | A fresh source catalog             |
+| 2. Diff                    | Compare the fresh catalog with the approved one                                                              | New, changed and removed messages  |
+| 3. Pseudo-localize         | Build a pseudo-locale and take screenshots                                                                   | Layout failures before translation |
+| 4. Translate               | Memories first, then an engine with glossary and context                                                     | Draft targets, marked unfinished   |
+| 5. Deterministic gate      | Placeholder, tag, plural and length checks                                                                   | Pass, or a blocking finding        |
+| 6. Selective judgment      | Quality estimation or a model judge on a sample                                                              | Escalations to people              |
+| 7. Commit and pull request | Catalogs plus a machine-readable QA summary                                                                  | A reviewable change                |
+| 8. Merge and build         | `lrelease` or the equivalent compiler                                                                        | Binary catalogs in the build       |
 
 Two rules from research/05 govern the whole table. Extract with the native tool, not by scraping built artifacts, because only the native tool knows which strings the code actually marks. And run the cheap stages before the expensive ones: a missing placeholder should fail in milliseconds, before any model is called. Chapter [704](704-the-qa-gate.md) describes stages 5 and 6; chapter [706](706-pseudo-localization-and-layout.md) describes stage 3.
 
@@ -58,14 +58,14 @@ The command writes three files: the new catalog, which keeps the fresh file's by
 
 The September 2026 upgrade run on the German, Spanish and French catalogs gave these results per language:
 
-| Outcome | Messages |
-|---|---|
-| Exact ports from the approved catalog | 10,448 |
-| Fuzzy ports after source typo fixes | 11 |
-| Memory hits | 7 to 10 |
-| Engine translations | 5 to 8 |
-| Retired to a separate file | 128 |
-| Finished messages compiled by `lrelease` | 10,474 |
+| Outcome                                  | Messages |
+| ---------------------------------------- | -------- |
+| Exact ports from the approved catalog    | 10,448   |
+| Fuzzy ports after source typo fixes      | 11       |
+| Memory hits                              | 7 to 10  |
+| Engine translations                      | 5 to 8   |
+| Retired to a separate file               | 128      |
+| Finished messages compiled by `lrelease` | 10,474   |
 
 Every fuzzy port, memory hit and engine translation was then reviewed by hand before the messages were marked finished. That is the loop working as intended: more than ninety-nine percent of the catalog carried over untouched, and human attention went to the few dozen messages that were new or changed. The contrast with the first full review is the point of the previous section. The residual model only became safe after the catalog underneath it had been read.
 

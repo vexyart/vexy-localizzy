@@ -12,13 +12,13 @@ This chapter treats that question as a problem of identity. It describes how eac
 
 Each format answers the identity question differently, and the answer decides what survives an edit to the English text:
 
-| Format | Identity | A source typo fix creates |
-|---|---|---|
-| Qt TS | explicit `id`, else context, source and disambiguation | a new message |
-| Gettext PO | `msgctxt` and `msgid`, plus `msgid_plural` for plurals | a new message |
-| XLIFF | the unit `id` | nothing new, if the id is stable |
-| Android, i18next, Apple | the resource name or key path | nothing new |
-| TMX | `tuid`, or the source text for matching | a miss in exact lookup |
+| Format                  | Identity                                               | A source typo fix creates        |
+| ----------------------- | ------------------------------------------------------ | -------------------------------- |
+| Qt TS                   | explicit `id`, else context, source and disambiguation | a new message                    |
+| Gettext PO              | `msgctxt` and `msgid`, plus `msgid_plural` for plurals | a new message                    |
+| XLIFF                   | the unit `id`                                          | nothing new, if the id is stable |
+| Android, i18next, Apple | the resource name or key path                          | nothing new                      |
+| TMX                     | `tuid`, or the source text for matching                | a miss in exact lookup           |
 
 Formats keyed by source text, TS and PO, make every English edit a new message. Formats keyed by a stable name keep the translation attached but hide the change: the German text still describes the old English. The research on web localization states the trade-off from the key-based side. Structured keys survive content rewrites and let a translation management system keep history, while natural-language keys are readable but brittle, since any source edit decouples them from their translations and translation memory has to recover the link. Neither choice removes the work. One makes the upgrade find the old translation; the other makes the review notice that the English moved.
 
@@ -38,18 +38,18 @@ The FontLab design keeps `lupdate` as the extractor and moves the merge into a s
 
 Every active FRESH message gets exactly one category. The categories are tried as global passes in a fixed order, so an early message's fuzzy pairing cannot take a later message's exact partner:
 
-| Order | Category | Rule | Written as |
-|---|---|---|---|
-| 1 | `exact` | same identity, same plural shape, APPROVED has text | APPROVED's state |
-| 2 | `shape_changed` | same identity, plural flag changed | engine, with the old text as an example |
-| 3 | `plural_count_changed` | APPROVED has a different number of forms than the target needs | the forms that fit, unfinished |
-| 4 | `memory_id`, `memory_context` | a direct-memory hit by id or context | finished if allowed |
-| 5 | `relocated` | same source and comment in exactly one other context | unfinished |
-| 6 | `fuzzy_exact_loose` | same context, equal after normalization | unfinished, with the old source |
-| 7 | `fuzzy_similar` | same context, similarity at or above the threshold and clearly ahead of the runner-up | unfinished, with the old source |
-| 8 | `memory_term`, `memory_source` | a whole-string glossary term, then a direct-memory source hit | finished if allowed |
-| 9 | `machine` | engine translation | unfinished |
-| 10 | `pending`, `untranslated` | engine failed, or no engine | unfinished, empty |
+| Order | Category                       | Rule                                                                                  | Written as                              |
+| ----- | ------------------------------ | ------------------------------------------------------------------------------------- | --------------------------------------- |
+| 1     | `exact`                        | same identity, same plural shape, APPROVED has text                                   | APPROVED's state                        |
+| 2     | `shape_changed`                | same identity, plural flag changed                                                    | engine, with the old text as an example |
+| 3     | `plural_count_changed`         | APPROVED has a different number of forms than the target needs                        | the forms that fit, unfinished          |
+| 4     | `memory_id`, `memory_context`  | a direct-memory hit by id or context                                                  | finished if allowed                     |
+| 5     | `relocated`                    | same source and comment in exactly one other context                                  | unfinished                              |
+| 6     | `fuzzy_exact_loose`            | same context, equal after normalization                                               | unfinished, with the old source         |
+| 7     | `fuzzy_similar`                | same context, similarity at or above the threshold and clearly ahead of the runner-up | unfinished, with the old source         |
+| 8     | `memory_term`, `memory_source` | a whole-string glossary term, then a direct-memory source hit                         | finished if allowed                     |
+| 9     | `machine`                      | engine translation                                                                    | unfinished                              |
+| 10    | `pending`, `untranslated`      | engine failed, or no engine                                                           | unfinished, empty                       |
 
 The normalization in tier 6 is spelled out, because it decides what counts as the same string. It applies Unicode NFC, collapses whitespace, turns three dots into an ellipsis, drops trailing colons, ellipses, periods and spaces, drops single `&` accelerators, maps Qt placeholders `%1`, `%L1`, `%n` and `%Ln` to one token and `{name}` to another, and folds case. Tier 7 compares these normalized forms with a similarity ratio; the default threshold is 0.92, and the best candidate must lead the runner-up by at least 0.02, so that a choice between two near-equal candidates goes to a person instead of a coin toss.
 
@@ -69,15 +69,15 @@ The first real run of the upgrade used German, with no memories and no engine, a
 localizzy upgrade fresh_de.ts approved_de.ts --out de.ts --retired de-retired.ts --no-engine
 ```
 
-| Measurement | Result |
-|---|---|
-| FRESH messages | 10,474 |
-| APPROVED messages | 10,587 |
-| `exact` | 10,448 |
-| `fuzzy_similar` | 11 |
-| `untranslated` | 15 |
-| Retired | 128 |
-| Running time | about 0.9 seconds |
+| Measurement       | Result            |
+| ----------------- | ----------------- |
+| FRESH messages    | 10,474            |
+| APPROVED messages | 10,587            |
+| `exact`           | 10,448            |
+| `fuzzy_similar`   | 11                |
+| `untranslated`    | 15                |
+| Retired           | 128               |
+| Running time      | about 0.9 seconds |
 
 The eleven fuzzy matches were typo fixes in the English, such as *Horizonal* corrected to *Horizontal*. They were ported as unfinished with the old source attached, so a reviewer confirms each in seconds instead of retranslating it. Two of the fifteen untranslated messages had text in the fresh file, and the command emptied it by design. Upgrading a catalog against itself returned identical bytes, which is the check that the command changes nothing it has no reason to change.
 

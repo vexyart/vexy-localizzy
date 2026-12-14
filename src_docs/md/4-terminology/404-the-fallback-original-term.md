@@ -20,12 +20,12 @@ That remark names the principle. What the founder translated was not *overshoot*
 
 A fallback is a second source text for one concept. It is not a synonym to vary prose with, and it is not a definition.
 
-| | Fallback original term | Definition | Synonym (`also`) |
-|---|---|---|---|
-| Length | At most six words | Up to 100 words | One term |
-| Form | A noun phrase or verb phrase, like the term | Full sentences | A variant spelling or alternative name |
-| Purpose | To be translated literally when the term will not travel | To explain the concept for checking | To be recognized and mapped back to the term |
-| Appears in the English product | No | In glossary pages and help | Sometimes, as a variant |
+|                                | Fallback original term                                   | Definition                          | Synonym (`also`)                             |
+| ------------------------------ | -------------------------------------------------------- | ----------------------------------- | -------------------------------------------- |
+| Length                         | At most six words                                        | Up to 100 words                     | One term                                     |
+| Form                           | A noun phrase or verb phrase, like the term              | Full sentences                      | A variant spelling or alternative name       |
+| Purpose                        | To be translated literally when the term will not travel | To explain the concept for checking | To be recognized and mapped back to the term |
+| Appears in the English product | No                                                       | In glossary pages and help          | Sometimes, as a variant                      |
 
 The test for a good fallback is the literal translation. Translate it word for word into a few languages. If the result is a plausible term in each, one a professional would accept in a label, the fallback works. If the result is an explanation, the fallback is a definition in disguise and should be shortened. *Optical surplus* passes: *naddatek optyczny*, *optischer Überschuss*, *excedente óptico*. *The extra height a round letter needs to look aligned* fails: it is a definition.
 
@@ -36,8 +36,8 @@ A fallback also avoids the source of the difficulty. *Main stroke* removes the b
 Write a fallback when all three conditions hold:
 
 1. **The term is translatable.** It names a concept, not a brand.
-2. **The English word depends on a metaphor, an etymology or a jargon habit** that a target language may not share. A term the professions share, such as *kerning*, may still carry one for the many languages that lack the loan; the FontLab glossary errs on that side, which is why most of its entries have a fallback.
-3. **A plain rendering exists** that is short enough to be a term and precise enough to name only this concept.
+1. **The English word depends on a metaphor, an etymology or a jargon habit** that a target language may not share. A term the professions share, such as *kerning*, may still carry one for the many languages that lack the loan; the FontLab glossary errs on that side, which is why most of its entries have a fallback.
+1. **A plain rendering exists** that is short enough to be a term and precise enough to name only this concept.
 
 Do not write one for brands, trademarks, product names or file format identifiers. They are not translated, so a second source text makes no sense; the FontLab checker refuses a fallback on any term that is marked non-translatable or belongs to the brand category. *FontLab*, *FontAudit* and *Vexy* have none.
 
@@ -50,20 +50,20 @@ Do write one for coined feature names when they are translatable. The FontLab gl
 The fallback does not replace research. It is what a translator reaches for when research comes up empty or produces something unusable.
 
 1. **Look for an attested equivalent first** ([chapter 406](406-evidence-and-attestation.md)). German type designers say *Dickte* for advance width and *Überstand* for overshoot; French says *fût* for stem. Where the profession has a word, use it, and the fallback plays no part.
-2. **If there is none, or only a calque or an explanatory phrase, translate the fallback literally** and treat the result as a candidate term.
-3. **Test the candidate.** Does it name the concept and nothing else? Does it fit the tightest label that uses it? Can the language derive the forms it needs: the plural, the adjective, the compound ([chapter 408](408-word-formation-and-derivation.md))?
-4. **Shorten where context allows.** *Naddatek optyczny* became *naddatek*, because in a font editor the optics go without saying.
-5. **Record the result** in the core memory with a note saying that it came from the fallback, so a reviewer can see the route.
+1. **If there is none, or only a calque or an explanatory phrase, translate the fallback literally** and treat the result as a candidate term.
+1. **Test the candidate.** Does it name the concept and nothing else? Does it fit the tightest label that uses it? Can the language derive the forms it needs: the plural, the adjective, the compound ([chapter 408](408-word-formation-and-derivation.md))?
+1. **Shorten where context allows.** *Naddatek optyczny* became *naddatek*, because in a font editor the optics go without saying.
+1. **Record the result** in the core memory with a note saying that it came from the fallback, so a reviewer can see the route.
 
 The Polish FontLab terms of the 29 September update show how often the literal route works. Several read as direct translations of the fallback:
 
-| English term | Fallback | Polish | Literal sense of the Polish |
-|---|---|---|---|
-| overshoot | optical surplus | *naddatek* | surplus, allowance |
-| advance width | glyph box width | *szerokość pola* | width of the field |
-| vertical advance | glyph box height | *wysokość pola* | height of the field |
-| lookup | layout subroutine | *podprogram zecerski* | typesetter's subroutine |
-| stem (interim) | main stroke | *kreska główna* | main stroke |
+| English term     | Fallback          | Polish                | Literal sense of the Polish |
+| ---------------- | ----------------- | --------------------- | --------------------------- |
+| overshoot        | optical surplus   | *naddatek*            | surplus, allowance          |
+| advance width    | glyph box width   | *szerokość pola*      | width of the field          |
+| vertical advance | glyph box height  | *wysokość pola*       | height of the field         |
+| lookup           | layout subroutine | *podprogram zecerski* | typesetter's subroutine     |
+| stem (interim)   | main stroke       | *kreska główna*       | main stroke                 |
 
 Not every Polish decision follows the fallback, and it does not have to. *Nudge* has the fallback *push move*, and an earlier Polish rendering, *pchnięcie*, was close to it. The founder chose *holowanie*, towing, which is funnier and gives *superholowanie* for Power Nudge. The fallback is a floor, not a ceiling: it guarantees a correct term, and a better idea may still win.
 

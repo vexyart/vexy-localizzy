@@ -1,6 +1,7 @@
 ---
 this_file: src_docs/md/8-toolkit/pseudo.md
 ---
+
 # Pseudo-localization
 
 A pseudo-locale is the cheapest test a localization project has. It needs no
@@ -26,11 +27,11 @@ that is the input catalog.
 
 ## Modes
 
-| Mode | `Open Font` becomes |
-|---|---|
-| `accent` (default) | `⟦Óρēņ Fōņţēēē⟧` |
-| `bracket` | `[Óρēņ Fōņţ ēēē]` |
-| `rtl` | `Open Font` between U+202B and U+202C |
+| Mode               | `Open Font` becomes                   |
+| ------------------ | ------------------------------------- |
+| `accent` (default) | `⟦Óρēņ Fōņţēēē⟧`                      |
+| `bracket`          | `[Óρēņ Fōņţ ēēē]`                     |
+| `rtl`              | `Open Font` between U+202B and U+202C |
 
 `accent` replaces ASCII letters with accented and look-alike letters, pads the
 text with `ē` by `--expansion` of its plain length (default 0.4, at least one

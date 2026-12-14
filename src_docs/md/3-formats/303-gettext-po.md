@@ -45,17 +45,17 @@ msgstr[1] "%d fichiers"
 
 The first entry, with an empty `msgid`, is the header. Its `msgstr` holds metadata lines: the language, the character encoding and, for any catalog with plurals, the `Plural-Forms` rule. Every following entry is one message. The parts an entry can have:
 
-| Line | Meaning |
-|---|---|
-| `# text` | A translator comment |
-| `#. text` | A comment extracted from the source code for the translator |
-| `#: file:line` | A reference to where the string occurs |
-| `#, flags` | Flags such as `fuzzy`, `c-format`, `python-brace-format` or `qt-format` |
-| `#\| msgid "..."` | The previous source text, kept after a source change |
-| `msgctxt` | The context that separates two messages with the same source |
-| `msgid`, `msgid_plural` | The source text, singular and plural |
-| `msgstr`, `msgstr[n]` | The translation, or one translation per plural index |
-| `#~` | An obsolete entry, kept in the file but no longer used |
+| Line                    | Meaning                                                                 |
+| ----------------------- | ----------------------------------------------------------------------- |
+| `# text`                | A translator comment                                                    |
+| `#. text`               | A comment extracted from the source code for the translator             |
+| `#: file:line`          | A reference to where the string occurs                                  |
+| `#, flags`              | Flags such as `fuzzy`, `c-format`, `python-brace-format` or `qt-format` |
+| `#\| msgid "..."`       | The previous source text, kept after a source change                    |
+| `msgctxt`               | The context that separates two messages with the same source            |
+| `msgid`, `msgid_plural` | The source text, singular and plural                                    |
+| `msgstr`, `msgstr[n]`   | The translation, or one translation per plural index                    |
+| `#~`                    | An obsolete entry, kept in the file but no longer used                  |
 
 `msgctxt` is the PO equivalent of Qt's context and disambiguation. Without it, two English strings that are spelled the same are one message with one translation. With it, *Open* in a menu and *Open* as a state can carry different French. When a Qt catalog is converted to PO, the Qt class name goes into `msgctxt`, and the FontLab project's format notes warn that removing it breaks the round trip back to `.ts`.
 
@@ -75,16 +75,16 @@ The format flags tell a checker which placeholder syntax to expect. vexy-localiz
 
 ## The tools around PO
 
-| Tool | What it does |
-|---|---|
-| `xgettext` | Extracts marked strings from source code into a POT template |
-| `msginit` | Creates a new catalog and fills its header from the user's environment |
-| `msgmerge` | Merges an existing catalog with a new template, using fuzzy matching where no exact match exists |
-| `msgfmt` | Compiles a catalog to a binary message catalog; `--check-format` checks format strings |
-| `msgcat`, `msgattrib` | Concatenate and merge catalogs; filter entries by attribute such as fuzzy or obsolete |
-| Translate Toolkit `pofilter` | Runs more than 40 quality checks over PO files |
-| Translate Toolkit `pot2po` | Initializes a catalog from a template with fuzzy matching, replacing `msgmerge` |
-| `polib` | A Python library for reading and writing PO files |
+| Tool                         | What it does                                                                                     |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| `xgettext`                   | Extracts marked strings from source code into a POT template                                     |
+| `msginit`                    | Creates a new catalog and fills its header from the user's environment                           |
+| `msgmerge`                   | Merges an existing catalog with a new template, using fuzzy matching where no exact match exists |
+| `msgfmt`                     | Compiles a catalog to a binary message catalog; `--check-format` checks format strings           |
+| `msgcat`, `msgattrib`        | Concatenate and merge catalogs; filter entries by attribute such as fuzzy or obsolete            |
+| Translate Toolkit `pofilter` | Runs more than 40 quality checks over PO files                                                   |
+| Translate Toolkit `pot2po`   | Initializes a catalog from a template with fuzzy matching, replacing `msgmerge`                  |
+| `polib`                      | A Python library for reading and writing PO files                                                |
 
 The Translate Toolkit converts many other formats into PO so that `pofilter` can check them; [chapter 308](308-conversion-tools.md) discusses when that detour helps and when it loses data.
 
@@ -95,9 +95,9 @@ The FontLab project stores its catalogs as `.ts` files and uses PO only as a pro
 A projection is safe when it is checked on the way out and on the way back. For a Qt catalog, that means four checks:
 
 1. Every Qt context and disambiguation lands in `msgctxt`, and two messages with the same source and different contexts stay two entries.
-2. The header carries the right `Plural-Forms` rule for the target, checked by your tool, not assumed from `lconvert`.
-3. Every entry that contains Qt placeholders carries the `qt-format` flag, or the checker is told to expect Qt syntax.
-4. On the way back, fuzzy entries return as unfinished, never as finished.
+1. The header carries the right `Plural-Forms` rule for the target, checked by your tool, not assumed from `lconvert`.
+1. Every entry that contains Qt placeholders carries the `qt-format` flag, or the checker is told to expect Qt syntax.
+1. On the way back, fuzzy entries return as unfinished, never as finished.
 
 vexy-localizzy adds a stronger guarantee for PO files that are edited rather than projected. Its adapter preserves context, comments, previous text, flags, obsolete entries, encoding and positional plurals, and an unchanged round trip from PO to canonical JSON and back restores the original bytes. The FontLab project's work log records that all eleven consuming PO catalogs, 53,075 messages, round-tripped byte for byte. That property is what makes a PO file safe to edit by program: nothing the program did not intend to change can change.
 

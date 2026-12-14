@@ -40,11 +40,11 @@ The same chapter names the weakness that shapes this whole part: neural output i
 
 Large language models are built on the same transformer architecture but trained for general text generation. Jiménez-Crespo contrasts them with neural translation engines on three points:
 
-| Property | Neural MT engine | Large language model |
-|---|---|---|
-| Purpose | translation only | general generation: translate, review, rewrite, explain code |
-| Repeatability | tends to give the same output for the same segment | may give a different answer to the same prompt |
-| Output | more accurate, less fluent | highly fluent, less accurate |
+| Property      | Neural MT engine                                   | Large language model                                         |
+| ------------- | -------------------------------------------------- | ------------------------------------------------------------ |
+| Purpose       | translation only                                   | general generation: translate, review, rewrite, explain code |
+| Repeatability | tends to give the same output for the same segment | may give a different answer to the same prompt               |
+| Output        | more accurate, less fluent                         | highly fluent, less accurate                                 |
 
 The research corpus the FontLab localization project assembled in 2026 adds the property that made language models attractive for software: they accept instructions and metadata. A model can be told that "Open" is a verb in a menu, that `%1` is a file name that must survive, that the German glossary renders "mask" as *Maske*, and that the label has room for fifteen characters. The corpus calls the discipline of assembling that information context engineering, the subject of [603](603-context-engineering.md), and states its central thesis almost identically across documents: the difficulty lies in the prompting method, not in raw model power.
 
@@ -54,12 +54,12 @@ It also records a limit on that thesis, from a 2025 study it attributes to resea
 
 Each generation moved the point of customization and the typical failure.
 
-| Generation | What the engine sees | What a team customizes | Typical failure on UI strings |
-|---|---|---|---|
-| Rule-based | one sentence, through its rules | dictionaries, pre- and post-processing rules | garbled output outside the rules' coverage |
-| Statistical | phrases within a sentence | training and tuning data | wrong term from the wrong domain; broken long-range agreement |
-| Neural | the whole segment | domain adaptation data, glossaries | fluent output with the wrong sense of a short label |
-| Language model | whatever the prompt contains | the prompt: context, glossary, style, examples, output contract | fluent, confident output that follows the most plausible reading, and variation between runs |
+| Generation     | What the engine sees            | What a team customizes                                          | Typical failure on UI strings                                                                |
+| -------------- | ------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Rule-based     | one sentence, through its rules | dictionaries, pre- and post-processing rules                    | garbled output outside the rules' coverage                                                   |
+| Statistical    | phrases within a sentence       | training and tuning data                                        | wrong term from the wrong domain; broken long-range agreement                                |
+| Neural         | the whole segment               | domain adaptation data, glossaries                              | fluent output with the wrong sense of a short label                                          |
+| Language model | whatever the prompt contains    | the prompt: context, glossary, style, examples, output contract | fluent, confident output that follows the most plausible reading, and variation between runs |
 
 Two things did not change. The engine still knows nothing about a string that nobody tells it, and its output is still a draft that someone must check against the source.
 

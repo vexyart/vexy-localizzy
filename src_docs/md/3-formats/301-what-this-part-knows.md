@@ -18,17 +18,17 @@ The older literature saw the same risk from another side. Esselink (2000) warned
 
 The part moves from single formats to the operations that cross them.
 
-| Chapter | Question it answers |
-|---|---|
-| [302](302-qt-ts.md) | What a Qt `.ts` file stores, and what `lupdate` rewrites |
-| [303](303-gettext-po.md) | How gettext PO carries context, plurals and fuzzy state |
-| [304](304-xliff.md) | Why XLIFF 1.2 and 2.x are two formats that share a name |
-| [305](305-json-android-apple.md) | How application formats differ from bilingual catalogs |
-| [306](306-tmx-and-tbx.md) | How memories and terminology are exchanged |
-| [307](307-the-canonical-model.md) | What one typed representation must hold, and what it must refuse |
-| [308](308-conversion-tools.md) | Which converter to use, and when to write your own |
-| [309](309-byte-preserving-edits.md) | How to edit a catalog so that the diff shows only the edit |
-| [310](310-identity-and-upgrade.md) | How a message is recognized across versions, and what happens to retired strings |
+| Chapter                             | Question it answers                                                              |
+| ----------------------------------- | -------------------------------------------------------------------------------- |
+| [302](302-qt-ts.md)                 | What a Qt `.ts` file stores, and what `lupdate` rewrites                         |
+| [303](303-gettext-po.md)            | How gettext PO carries context, plurals and fuzzy state                          |
+| [304](304-xliff.md)                 | Why XLIFF 1.2 and 2.x are two formats that share a name                          |
+| [305](305-json-android-apple.md)    | How application formats differ from bilingual catalogs                           |
+| [306](306-tmx-and-tbx.md)           | How memories and terminology are exchanged                                       |
+| [307](307-the-canonical-model.md)   | What one typed representation must hold, and what it must refuse                 |
+| [308](308-conversion-tools.md)      | Which converter to use, and when to write your own                               |
+| [309](309-byte-preserving-edits.md) | How to edit a catalog so that the diff shows only the edit                       |
+| [310](310-identity-and-upgrade.md)  | How a message is recognized across versions, and what happens to retired strings |
 
 Chapters 302 to 306 are reference chapters with a decision in each: which fields to preserve, which tool to trust, which trap to test for. Chapter 307 turns the comparison into a design, a canonical model with explicit fields for context, plurals, placeholders and state, plus a record of every loss a conversion accepts. Chapters 308 to 310 are about operations: converting, editing and upgrading catalogs without losing reviewed work.
 

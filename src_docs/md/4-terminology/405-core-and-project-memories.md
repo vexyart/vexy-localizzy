@@ -14,14 +14,14 @@ The distinction Esselink draws is the one that still matters. A memory reuses *t
 
 The FontLab localization keeps the two as separate files per language, both in TMX 1.4:
 
-| | Core memory, `<code>-core.tmx` | Project memory, `<code>-fontlab-ui.tmx` |
-|---|---|---|
-| One unit per | glossary term | reviewed interface message |
-| Unit id | `term:<id>` | `Context\|Source[:form]` |
-| Maintained | by hand, by decision | generated from the reviewed catalog |
-| Changes | slowly, with a recorded reason | with every review |
-| Used as | a glossary: a hint for any sentence | a cache: a verbatim answer for one string |
-| A language without a reviewed catalog has | a core memory | nothing yet |
+|                                           | Core memory, `<code>-core.tmx`      | Project memory, `<code>-fontlab-ui.tmx`   |
+| ----------------------------------------- | ----------------------------------- | ----------------------------------------- |
+| One unit per                              | glossary term                       | reviewed interface message                |
+| Unit id                                   | `term:<id>`                         | `Context\|Source[:form]`                  |
+| Maintained                                | by hand, by decision                | generated from the reviewed catalog       |
+| Changes                                   | slowly, with a recorded reason      | with every review                         |
+| Used as                                   | a glossary: a hint for any sentence | a cache: a verbatim answer for one string |
+| A language without a reviewed catalog has | a core memory                       | nothing yet                               |
 
 ### The core memory fixes concepts
 
@@ -38,11 +38,11 @@ By default only approved and do-not-translate units are used. A proposed transla
 
 The project memory holds one unit per reviewed message: `Menu|Save`, `DlgKerning|Pair`, or, for a plural message, one unit per numerus form. Its sources match verbatim; `vexy-localizzy` normalizes only Unicode NFC and line endings, so case, spacing, punctuation, accelerators and placeholders all count. Among units with the same source, a match is classified:
 
-| Class | Condition | Written as by default |
-|---|---|---|
-| `id` | same message id | finished |
-| `context` | same context and comment | finished |
-| `source` | same source in other contexts, all with one target | unfinished, for review |
+| Class     | Condition                                          | Written as by default  |
+| --------- | -------------------------------------------------- | ---------------------- |
+| `id`      | same message id                                    | finished               |
+| `context` | same context and comment                           | finished               |
+| `source`  | same source in other contexts, all with one target | unfinished, for review |
 
 If units with the same source disagree, there is no hit and the toolkit reports a memory conflict. Between the two memories, precedence runs from `id` to `context` to `term` to `source`. A term hit ignores context and case, so a glossary *open* meant as an adjective could fill a menu verb *Open*; that is why term hits are written unfinished unless you ask otherwise.
 
@@ -88,9 +88,9 @@ The core memory is edited only through the decision process ([chapter 410](410-l
 A new FontLab build adds the message `MainWindow|Power Brush`. The German catalog is upgraded with both memories.
 
 1. The project memory has no unit with this source in `MainWindow`, but it has `DlgBrushes|Power Brush` with *Power-Pinsel*. That is a `source` match: written unfinished, for review.
-2. The core memory has the term `power-brush`, approved, *Power-Pinsel*. The whole label is the term, so it is also a term hit.
-3. Precedence puts `term` above `source`. The string gets *Power-Pinsel* from the core memory, unfinished unless term hits are configured as finished.
-4. The reviewer confirms it in the running application, and the next project memory build leaves this bare label out, because the term tier fills it.
+1. The core memory has the term `power-brush`, approved, *Power-Pinsel*. The whole label is the term, so it is also a term hit.
+1. Precedence puts `term` above `source`. The string gets *Power-Pinsel* from the core memory, unfinished unless term hits are configured as finished.
+1. The reviewer confirms it in the running application, and the next project memory build leaves this bare label out, because the term tier fills it.
 
 The same message in Polish gets *Pędzel mocy* from the Polish core memory. Nothing in the project memory had to know that the Polish term changed in September 2026.
 

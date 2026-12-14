@@ -11,9 +11,9 @@ This is the one class of error a pipeline can catch completely and mechanically.
 ## Four steps
 
 1. **Parse.** Extract every placeholder, tag and accelerator from the source before anything is sent. The toolkit design stores this inventory on each unit of the canonical model ([307](../3-formats/307-the-canonical-model.md)), so nothing is parsed with ad hoc patterns at translation time.
-2. **Instruct.** Tell the model what each token is and that it must survive: `%1` is a file name, `%n` is the count, `<b>` and `</b>` are markup. State which tokens may move. The instruction is a guide, not a guarantee.
-3. **Validate.** Parse the returned text with the same parser and compare it with the source inventory. This is the step that matters; the other three exist to make it pass more often.
-4. **Repair.** On a mismatch, ask again with the exact discrepancy stated, or refuse the result. Never write a string that failed validation into a catalog as a translation.
+1. **Instruct.** Tell the model what each token is and that it must survive: `%1` is a file name, `%n` is the count, `<b>` and `</b>` are markup. State which tokens may move. The instruction is a guide, not a guarantee.
+1. **Validate.** Parse the returned text with the same parser and compare it with the source inventory. This is the step that matters; the other three exist to make it pass more often.
+1. **Repair.** On a mismatch, ask again with the exact discrepancy stated, or refuse the result. Never write a string that failed validation into a catalog as a translation.
 
 The research corpus adds that letting a capable model place tags itself works better than the older approach of stripping tags, translating plain text and projecting the tags back. That claim concerns the instruct step. It changes nothing about validation, which must run whichever way the model got there.
 
@@ -51,14 +51,14 @@ There is a nuance the strict count hides. The FontLab message-contract guidance 
 
 Placeholders are not one syntax, and a validator that treats them as one will either miss errors or report false ones. The toolkit chooses a policy per catalog format, and per entry where the format says more:
 
-| Format | What is checked | Notes |
-|---|---|---|
-| Qt TS | `%1`, `%L1`, `%n`, `%Ln` by count; `&` mnemonics; common HTML tags | numbered arguments and mnemonic letters may move |
-| gettext PO | from each entry's flags: `c-format` through `msgfmt --check-format`, `python-brace-format` by comparing `{name}` fields, `qt-format` as Qt | an unflagged entry gets no placeholder check, as with `msgfmt` itself |
-| i18next JSON | `{{name}}` | |
-| Android XML | Java and C printf conversions through `msgfmt`, for strings that contain one | the research corpus notes Android's `<xliff:g>` wrapper for protected spans |
-| XLIFF, TMX | the style detected in each unit's own source | XLIFF 2.1 marks inline codes as `<ph>` and `<pc>` |
-| HTML fragments | ordered tags, protected attributes, valid nesting | `alt` and `title` text may be translated; attribute order and quote style may differ |
+| Format         | What is checked                                                                                                                            | Notes                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| Qt TS          | `%1`, `%L1`, `%n`, `%Ln` by count; `&` mnemonics; common HTML tags                                                                         | numbered arguments and mnemonic letters may move                                     |
+| gettext PO     | from each entry's flags: `c-format` through `msgfmt --check-format`, `python-brace-format` by comparing `{name}` fields, `qt-format` as Qt | an unflagged entry gets no placeholder check, as with `msgfmt` itself                |
+| i18next JSON   | `{{name}}`                                                                                                                                 |                                                                                      |
+| Android XML    | Java and C printf conversions through `msgfmt`, for strings that contain one                                                               | the research corpus notes Android's `<xliff:g>` wrapper for protected spans          |
+| XLIFF, TMX     | the style detected in each unit's own source                                                                                               | XLIFF 2.1 marks inline codes as `<ph>` and `<pc>`                                    |
+| HTML fragments | ordered tags, protected attributes, valid nesting                                                                                          | `alt` and `title` text may be translated; attribute order and quote style may differ |
 
 Two choices in that table are worth copying. The toolkit does not vendor its own printf parser; it delegates C printf checking to GNU `msgfmt`, the tool that defines the behavior, and treats a missing tool or a timeout as an error rather than a pass. And it runs a negative control, so that a malformed source format cannot silently switch the check off. A validator that passes because it could not run is worse than no validator, because it produces evidence of a check that did not happen.
 

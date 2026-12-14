@@ -37,14 +37,14 @@ The rules have been stable since Esselink's guide, and the FontLab interface-str
 
 The rules conflict, and uniqueness wins. The top-level menu bar of FontLab 9 shows how each language resolved the conflicts. The English bar reads *File, Edit, Text, Font, Glyph, Element, Contour, Tools, Script, View, Window, Help*; the table lists the translated titles with their marked letters as they stood in the catalogs on 29 September 2026.
 
-| English | German | Spanish | French | Polish |
-|---|---|---|---|---|
-| &File | &Datei | &Archivo | &Fichier | &Plik |
-| &Edit | &Bearbeiten | &Editar | É&dition | &Edycja |
-| Te&xt | &Text | Te&xto | Te&xte | Te&kst |
-| &View | &Ansicht | &Vista | Affic&hage | &Widok |
-| &Window | &Fenster | Ve&ntana | Fe&nêtre | &Okno |
-| &Help | &Hilfe | A&yuda | &Aide | &Pomoc |
+| English | German      | Spanish  | French     | Polish  |
+| ------- | ----------- | -------- | ---------- | ------- |
+| &File   | &Datei      | &Archivo | &Fichier   | &Plik   |
+| &Edit   | &Bearbeiten | &Editar  | É&dition   | &Edycja |
+| Te&xt   | &Text       | Te&xto   | Te&xte     | Te&kst  |
+| &View   | &Ansicht    | &Vista   | Affic&hage | &Widok  |
+| &Window | &Fenster    | Ve&ntana | Fe&nêtre   | &Okno   |
+| &Help   | &Hilfe      | A&yuda   | &Aide      | &Pomoc  |
 
 French *Affichage* cannot take *A* because *Aide* already has it, and *Édition* cannot take its accented capital, so they take *h* and *d*. Spanish *Ayuda* cannot take *A* because *Archivo* has it; the catalog uses *y*, a letter with a descender, following the Spanish guide's note that *Ayuda* takes *Y* on Windows. Platform convention outranks the descender rule. The language guides disagree with the catalogs in two places: the French guide lists *A* for *Affichage* and *E* for *Édition*, and the Spanish guide names the menus *Edición* and *Ver* where the catalog says *Editar* and *Vista*. When a guide and a catalog disagree about a platform convention, one of them is wrong. The reviewer settles which against the localized operating system and corrects the other.
 

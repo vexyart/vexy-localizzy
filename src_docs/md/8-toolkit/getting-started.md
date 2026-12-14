@@ -1,6 +1,7 @@
 ---
 this_file: src_docs/md/8-toolkit/getting-started.md
 ---
+
 # Getting started
 
 This page takes a small Qt project from English-only source to a compiled
@@ -13,14 +14,14 @@ The package needs Python 3.12 or later. The core install reads and writes
 catalogs, scans source, pseudo-localizes and runs the deterministic QA checks.
 Heavier capabilities sit behind extras, so a scan never pulls in a model SDK:
 
-| Extra | Adds | Needed for |
-|---|---|---|
-| `translation` | abersetz and the OpenAI SDK | the engine in `translate`, `upgrade` and `project` |
-| `llm` | the OpenAI SDK | `qa --layers judge` |
-| `review` | FastAPI, uvicorn | `review` |
-| `sources` | Fluent, properties, plist and CLDR data readers | `tm extract` on those formats, `tm oss2tmx`, `tm norm` |
-| `clang` | libclang | `qt scan --engine clang` |
-| `pofilter` | Translate Toolkit | `qa --layers pofilter` |
+| Extra         | Adds                                            | Needed for                                             |
+| ------------- | ----------------------------------------------- | ------------------------------------------------------ |
+| `translation` | abersetz and the OpenAI SDK                     | the engine in `translate`, `upgrade` and `project`     |
+| `llm`         | the OpenAI SDK                                  | `qa --layers judge`                                    |
+| `review`      | FastAPI, uvicorn                                | `review`                                               |
+| `sources`     | Fluent, properties, plist and CLDR data readers | `tm extract` on those formats, `tm oss2tmx`, `tm norm` |
+| `clang`       | libclang                                        | `qt scan --engine clang`                               |
+| `pofilter`    | Translate Toolkit                               | `qa --layers pofilter`                                 |
 
 ```sh
 uv tool install 'vexy-localizzy[translation,review]'

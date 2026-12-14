@@ -1,6 +1,7 @@
 ---
 this_file: src_docs/md/8-toolkit/upgrade.md
 ---
+
 # Upgrading a Qt catalog
 
 When the code changes, `lupdate` produces a FRESH `.ts` file with the messages
@@ -47,20 +48,20 @@ Each one gets exactly one category. The tiers run as global passes in the order
 below. Within a pass, messages are handled in document order. An early
 message's fuzzy pairing therefore cannot take a later message's exact partner.
 
-| # | Category | Rule | NEW state |
-|---|---|---|---|
-| 1 | `exact` / `exact_unfinished` | identity match, same numerus, APPROVED has text | APPROVED's state |
-| 2 | `shape_changed` | identity match, numerus differs | engine, with APPROVED's text as an example |
-| 3 | `plural_count_changed` | identity match, APPROVED's form count differs from the target's | APPROVED's forms in the available slots, unfinished |
-| 4 | `memory_id` / `memory_context` | direct-memory hit of class `id` or `context` | finished if the class is in `--finish-on` |
-| 5 | `relocated` | same source and comment, other context, exactly one candidate | unfinished (`--relocated-finished`: APPROVED's own state) |
-| 6 | `fuzzy_exact_loose` | same context, `loose()` equal, exactly one candidate | unfinished, with `<oldsource>` |
-| 7 | `fuzzy_similar` | same context, best similarity ≥ threshold and at least 0.02 ahead of the runner-up | unfinished, with `<oldsource>` |
-| 8 | `memory_term` / `memory_source` | whole-string glossary term, then direct-memory `source` hit | finished if the class is in `--finish-on` |
-| 9 | `machine` | engine translation; each batch prompt carries only its own glossary terms | unfinished |
-| 10 | `pending` / `untranslated` | engine failed / no engine | unfinished, empty |
-| none | `excluded_empty` | empty source | FRESH bytes untouched |
-| none | `excluded_vanished` | FRESH message is vanished or obsolete | FRESH bytes untouched |
+| #    | Category                        | Rule                                                                               | NEW state                                                 |
+| ---- | ------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| 1    | `exact` / `exact_unfinished`    | identity match, same numerus, APPROVED has text                                    | APPROVED's state                                          |
+| 2    | `shape_changed`                 | identity match, numerus differs                                                    | engine, with APPROVED's text as an example                |
+| 3    | `plural_count_changed`          | identity match, APPROVED's form count differs from the target's                    | APPROVED's forms in the available slots, unfinished       |
+| 4    | `memory_id` / `memory_context`  | direct-memory hit of class `id` or `context`                                       | finished if the class is in `--finish-on`                 |
+| 5    | `relocated`                     | same source and comment, other context, exactly one candidate                      | unfinished (`--relocated-finished`: APPROVED's own state) |
+| 6    | `fuzzy_exact_loose`             | same context, `loose()` equal, exactly one candidate                               | unfinished, with `<oldsource>`                            |
+| 7    | `fuzzy_similar`                 | same context, best similarity ≥ threshold and at least 0.02 ahead of the runner-up | unfinished, with `<oldsource>`                            |
+| 8    | `memory_term` / `memory_source` | whole-string glossary term, then direct-memory `source` hit                        | finished if the class is in `--finish-on`                 |
+| 9    | `machine`                       | engine translation; each batch prompt carries only its own glossary terms          | unfinished                                                |
+| 10   | `pending` / `untranslated`      | engine failed / no engine                                                          | unfinished, empty                                         |
+| none | `excluded_empty`                | empty source                                                                       | FRESH bytes untouched                                     |
+| none | `excluded_vanished`             | FRESH message is vanished or obsolete                                              | FRESH bytes untouched                                     |
 
 - Tiers 1, 3, 5, 6 and 7 consume their APPROVED candidate, so no APPROVED
   message is ported twice. When a port would drop reviewed plural forms,
@@ -95,13 +96,13 @@ message's fuzzy pairing therefore cannot take a later message's exact partner.
 
 NEW starts from a copy of the FRESH `<message>`.
 
-| Element | Owner |
-|---|---|
-| `@id`, `@numerus`, `<location>`, `<source>`, `<comment>`, `<extracomment>` | FRESH |
-| `<translation>` with `@type`, `<numerusform>`, `<lengthvariant>`, byte refs | APPROVED, copied whole |
-| `<translatorcomment>` | APPROVED, if FRESH has none |
-| `<userdata>`, `<extra-*>` | APPROVED, if FRESH lacks the same tag |
-| `<oldsource>`, `<oldcomment>` | APPROVED's source or comment, for tiers 5 to 7, when it differs |
+| Element                                                                     | Owner                                                           |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `@id`, `@numerus`, `<location>`, `<source>`, `<comment>`, `<extracomment>`  | FRESH                                                           |
+| `<translation>` with `@type`, `<numerusform>`, `<lengthvariant>`, byte refs | APPROVED, copied whole                                          |
+| `<translatorcomment>`                                                       | APPROVED, if FRESH has none                                     |
+| `<userdata>`, `<extra-*>`                                                   | APPROVED, if FRESH lacks the same tag                           |
+| `<oldsource>`, `<oldcomment>`                                               | APPROVED's source or comment, for tiers 5 to 7, when it differs |
 
 - Inserted children follow Qt's order: `location`, `source`, `oldsource`,
   `comment`, `oldcomment`, `extracomment`, `translatorcomment`, `translation`,
@@ -131,16 +132,16 @@ and messages that were already vanished or obsolete.
 
 ## Report (`localizzy-upgrade/1`)
 
-| Field | Content |
-|---|---|
-| `fresh`, `approved`, `out`, `retired` | `path`, `sha256`, `messages` |
-| `target_lang` | the language written to NEW |
-| `memories` | `summary()` of each memory, tagged `role`: `direct` or `glossary` |
-| `options` | `UpgradeOptions`, plus whether an engine ran |
-| `counts` | one key per category, plus `retired_active`, `retired_obsolete` and `unfilled` |
-| `messages` | `fresh_ordinal`, `context`, `source`, `category`, `state` (`finished`, `unfinished` or `untouched`), `filled`, `approved_ordinal`, `approved_source` (tiers 5 to 7), `similarity`, `memory`, `tuids`, `glossary_terms`, `model` |
-| `retired_ordinals` | the APPROVED ordinals written to RETIRED |
-| `invariants` | `every_fresh_classified`, `approved_consumed_or_retired` |
+| Field                                 | Content                                                                                                                                                                                                                         |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fresh`, `approved`, `out`, `retired` | `path`, `sha256`, `messages`                                                                                                                                                                                                    |
+| `target_lang`                         | the language written to NEW                                                                                                                                                                                                     |
+| `memories`                            | `summary()` of each memory, tagged `role`: `direct` or `glossary`                                                                                                                                                               |
+| `options`                             | `UpgradeOptions`, plus whether an engine ran                                                                                                                                                                                    |
+| `counts`                              | one key per category, plus `retired_active`, `retired_obsolete` and `unfilled`                                                                                                                                                  |
+| `messages`                            | `fresh_ordinal`, `context`, `source`, `category`, `state` (`finished`, `unfinished` or `untouched`), `filled`, `approved_ordinal`, `approved_source` (tiers 5 to 7), `similarity`, `memory`, `tuids`, `glossary_terms`, `model` |
+| `retired_ordinals`                    | the APPROVED ordinals written to RETIRED                                                                                                                                                                                        |
+| `invariants`                          | `every_fresh_classified`, `approved_consumed_or_retired`                                                                                                                                                                        |
 
 `upgrade()` writes nothing unless both invariants hold. The CLI writes the
 report to `OUT.upgrade.json` unless `--report` is given.
@@ -175,12 +176,12 @@ file.
 
 ## Exit codes
 
-| Code | Meaning |
-|---|---|
-| 0 | every active message has text in NEW |
-| 1 | at least one active message is empty or partly empty in NEW (`pending`, `untranslated`, an unfilled `shape_changed`, or a plural with an empty form) |
-| 2 | usage error: a missing file, an output that is also an input, different source languages, a bad option, or no engine and no `--no-engine` |
-| 3 | an engine was requested but the `translation` extra is not installed |
+| Code | Meaning                                                                                                                                              |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0    | every active message has text in NEW                                                                                                                 |
+| 1    | at least one active message is empty or partly empty in NEW (`pending`, `untranslated`, an unfilled `shape_changed`, or a plural with an empty form) |
+| 2    | usage error: a missing file, an output that is also an input, different source languages, a bad option, or no engine and no `--no-engine`            |
+| 3    | an engine was requested but the `translation` extra is not installed                                                                                 |
 
 Fire spells the flag `--no-engine` or `--no_engine`. It reads `--noengine` as
 `engine=False`, which this command does not accept.

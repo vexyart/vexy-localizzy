@@ -32,11 +32,11 @@ Finally, follow the reader's route. Start where the reader starts, at a control,
 
 Esselink divides the images in help and manuals into three kinds, each with its own cost:
 
-| Kind | What it is | How it is localized |
-|---|---|---|
-| Generic graphics | Bitmaps with text on a background | Edited by hand in an image editor |
-| Screen captures | Pictures of the interface | Recaptured from the localized product |
-| Illustrations | Line art with text as objects | Text edited on its own layer |
+| Kind             | What it is                        | How it is localized                   |
+| ---------------- | --------------------------------- | ------------------------------------- |
+| Generic graphics | Bitmaps with text on a background | Edited by hand in an image editor     |
+| Screen captures  | Pictures of the interface         | Recaptured from the localized product |
+| Illustrations    | Line art with text as objects     | Text edited on its own layer          |
 
 Screen captures are the cheapest to redo and the easiest to get wrong. His checklist asks whether captures must be made on a localized operating system, which settings the original shows, whether the source contains sample content that the localized product will not display by itself, whether the source image was manually edited or even faked, and whether a cursor appears in it. He recommends capture scripts that record how to reach each dialog and in what state, written after the first language so that later languages go faster. Compare image settings and file sizes with the originals; a large difference suggests the wrong compression or resolution. For illustrations, keep text as text. Text converted to outlines cannot be edited and has to be redrawn.
 

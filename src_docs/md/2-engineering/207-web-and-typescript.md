@@ -10,16 +10,16 @@ A web application meets the same problems as a desktop one, with three differenc
 
 The ECMAScript `Intl` namespace formats numbers, dates, relative times, lists and names, selects plural categories, compares strings and segments text, all from locale data that ships with the browser or the JavaScript runtime. Every serious library delegates to it. The research corpus puts the rule plainly: rely on native `Intl`, never ship a custom formatter, and add a polyfill only for the newest constructors on old browsers.
 
-| Constructor | Purpose |
-|---|---|
-| `Intl.NumberFormat` | Numbers, currency, percentages, compact notation |
-| `Intl.DateTimeFormat` | Dates and times, with time zones |
-| `Intl.RelativeTimeFormat` | "3 minutes ago", "tomorrow" |
-| `Intl.PluralRules` | The plural or ordinal category for a number |
-| `Intl.Collator` | Locale-aware comparison and sorting |
-| `Intl.ListFormat` | "A, B and C" |
-| `Intl.DisplayNames` | Names of languages, regions and currencies |
-| `Intl.Segmenter` | Grapheme, word and sentence boundaries |
+| Constructor               | Purpose                                          |
+| ------------------------- | ------------------------------------------------ |
+| `Intl.NumberFormat`       | Numbers, currency, percentages, compact notation |
+| `Intl.DateTimeFormat`     | Dates and times, with time zones                 |
+| `Intl.RelativeTimeFormat` | "3 minutes ago", "tomorrow"                      |
+| `Intl.PluralRules`        | The plural or ordinal category for a number      |
+| `Intl.Collator`           | Locale-aware comparison and sorting              |
+| `Intl.ListFormat`         | "A, B and C"                                     |
+| `Intl.DisplayNames`       | Names of languages, regions and currencies       |
+| `Intl.Segmenter`          | Grapheme, word and sentence boundaries           |
 
 ```ts
 const amount = 1250000.75;
@@ -35,15 +35,15 @@ Two habits keep `Intl` honest. Store amounts with their currency code and format
 
 Web i18n libraries divide along two lines. Runtime libraries resolve messages in the browser and ship a parser; compile-time libraries extract and compile catalogs at build time, so the parser and unused messages disappear from the bundle. Independently, some libraries use their own JSON conventions and others embed ICU MessageFormat in the string. The research corpus concludes that architecture matters more than the brand: message precompilation, lazy loading of locales and correct server rendering move performance more than the choice between libraries.
 
-| Library | Model | Message syntax | Notes from the research corpus |
-|---|---|---|---|
-| i18next, react-i18next | Runtime | Own JSON; ICU through a plugin | Largest plugin set; `{{name}}` interpolation, escaped by default |
-| FormatJS, react-intl | Runtime, optional precompilation | ICU MessageFormat | Descriptor model: `id`, `defaultMessage`, `description` |
-| Lingui | Compile time | ICU, compiled to functions | PO catalogs by default; macros extract natural text |
-| next-intl | Runtime, server-first | ICU | Translations rendered on the server add no client JavaScript |
-| vue-i18n | Both | Own syntax; ICU experimental | Version 11 completed the move to the Composition API |
-| Paraglide JS | Compile time | ICU through a plugin | Each message is a typed, tree-shaken function |
-| Fluent | Runtime | Fluent (FTL), not ICU | Translators control grammatical branching |
+| Library                | Model                            | Message syntax                 | Notes from the research corpus                                   |
+| ---------------------- | -------------------------------- | ------------------------------ | ---------------------------------------------------------------- |
+| i18next, react-i18next | Runtime                          | Own JSON; ICU through a plugin | Largest plugin set; `{{name}}` interpolation, escaped by default |
+| FormatJS, react-intl   | Runtime, optional precompilation | ICU MessageFormat              | Descriptor model: `id`, `defaultMessage`, `description`          |
+| Lingui                 | Compile time                     | ICU, compiled to functions     | PO catalogs by default; macros extract natural text              |
+| next-intl              | Runtime, server-first            | ICU                            | Translations rendered on the server add no client JavaScript     |
+| vue-i18n               | Both                             | Own syntax; ICU experimental   | Version 11 completed the move to the Composition API             |
+| Paraglide JS           | Compile time                     | ICU through a plugin           | Each message is a typed, tree-shaken function                    |
+| Fluent                 | Runtime                          | Fluent (FTL), not ICU          | Translators control grammatical branching                        |
 
 The bundle sizes the sources report disagree, sometimes by a factor of two for the same library, because they were measured at different dates, with different tools, and with or without the framework bindings. For react-i18next the corpus cites about 18.5 kB compressed in one source, about 22 kB as the sum of core and binding in another, and 23.1 kB minified or 9.2 kB compressed in a third. The consistent finding is the ranking: i18next and react-intl are heavy, at roughly 15 to 25 kB; Lingui, Paraglide and micro-libraries are light, at roughly 1 to 8 kB. Measure your own build before choosing on size.
 

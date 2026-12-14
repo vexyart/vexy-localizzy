@@ -14,12 +14,12 @@ A software interface is written by developers who reuse short English words for 
 
 FontLab's word *width* is the standard example. The same five letters name four concepts, and German has a different professional term for each:
 
-| Concept | Where it appears | German |
-|---|---|---|
-| The advance width of a glyph, the space it occupies in a line | Metrics panel, Font Info | *Dickte* |
-| The geometric width of a box or selection | Transform dialogs | *Breite* |
-| The width axis of a variable font | Axes, instances | *Weite* |
-| Tracking, uniform spacing of a text | Preview, text tools | *Laufweite* |
+| Concept                                                       | Where it appears         | German      |
+| ------------------------------------------------------------- | ------------------------ | ----------- |
+| The advance width of a glyph, the space it occupies in a line | Metrics panel, Font Info | *Dickte*    |
+| The geometric width of a box or selection                     | Transform dialogs        | *Breite*    |
+| The width axis of a variable font                             | Axes, instances          | *Weite*     |
+| Tracking, uniform spacing of a text                           | Preview, text tools      | *Laufweite* |
 
 A translator who renders *width* as *Breite* everywhere writes fluent German that confuses a type designer in three places out of four. The fix is not a better dictionary. It is a concept list that says which *width* each string means, so that the translator translates the concept.
 
@@ -71,10 +71,10 @@ Early does not mean final. A term can be proposed, used and then changed by a la
 Suppose a reviewer notices that the German catalog renders *nonspacing* two ways. The procedure that FontLab followed generalizes to any split term.
 
 1. **Identify the concept.** A nonspacing component or mark takes no space of its own: it does not change the advance width of the glyph it sits on. Check that every candidate string really means that. A Unicode category name that contains *nonspacing* may refer to a different classification and needs its own decision.
-2. **Collect the renderings.** Search the catalog, the help and the manual for every rendering of the concept, including inflected forms and compounds: *Metrikausschluss*, *ohne Metrikeinfluss*, *Komponenten ohne Metrikeinfluss*.
-3. **Choose one.** Prefer the shorter, more elegant form that a professional would recognize. Decide the related forms at the same time: the adjective *metrikausgeschlossen*, the phrase *Metrikausgeschlossene Komponenten*.
-4. **Record the decision.** Put the term into the core memory with a note that names the rejected form, so the next translator and the next engine do not bring it back.
-5. **Apply and log.** Change every string, and write each change into the review ledger with the text before and after.
+1. **Collect the renderings.** Search the catalog, the help and the manual for every rendering of the concept, including inflected forms and compounds: *Metrikausschluss*, *ohne Metrikeinfluss*, *Komponenten ohne Metrikeinfluss*.
+1. **Choose one.** Prefer the shorter, more elegant form that a professional would recognize. Decide the related forms at the same time: the adjective *metrikausgeschlossen*, the phrase *Metrikausgeschlossene Komponenten*.
+1. **Record the decision.** Put the term into the core memory with a note that names the rejected form, so the next translator and the next engine do not bring it back.
+1. **Apply and log.** Change every string, and write each change into the review ledger with the text before and after.
 
 The procedure is deliberately boring. The judgment happens in step 3; the rest exists so that step 3 happens once.
 

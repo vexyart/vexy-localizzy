@@ -10,15 +10,15 @@ This chapter surveys the tools the research corpus recommends, gives a decision 
 
 ## The standard tools
 
-| Tool | Language and license | What it converts |
-|---|---|---|
-| Qt `lconvert` | part of Qt Linguist | TS, PO, POT, XLIFF, QM and Qt phrase books |
-| Translate Toolkit | Python, GPL | PO to and from TS, XLIFF, Android, JSON, YAML, Java properties, .NET resx, Mozilla DTD, HTML, Markdown and more |
-| Okapi Framework | Java, Apache 2.0 | XLIFF 1.2 and 2.0, TMX, many document formats through filters |
-| Gettext utilities | C | PO and POT, compiled catalogs |
-| `i18next-conv` | Node | i18next JSON to and from PO |
-| `xliff` by locize | Node | i18next objects to and from XLIFF 1.2 and 2.0 |
-| `polib`, `lxml` | Python libraries | PO, and any XML format by hand |
+| Tool              | Language and license | What it converts                                                                                                |
+| ----------------- | -------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Qt `lconvert`     | part of Qt Linguist  | TS, PO, POT, XLIFF, QM and Qt phrase books                                                                      |
+| Translate Toolkit | Python, GPL          | PO to and from TS, XLIFF, Android, JSON, YAML, Java properties, .NET resx, Mozilla DTD, HTML, Markdown and more |
+| Okapi Framework   | Java, Apache 2.0     | XLIFF 1.2 and 2.0, TMX, many document formats through filters                                                   |
+| Gettext utilities | C                    | PO and POT, compiled catalogs                                                                                   |
+| `i18next-conv`    | Node                 | i18next JSON to and from PO                                                                                     |
+| `xliff` by locize | Node                 | i18next objects to and from XLIFF 1.2 and 2.0                                                                   |
+| `polib`, `lxml`   | Python libraries     | PO, and any XML format by hand                                                                                  |
 
 Each has a reason to exist beyond conversion. The Translate Toolkit's converters mostly end in PO, because its quality checker, `pofilter`, runs more than forty checks on PO files; converting to PO is how other formats get checked. `pot2po` initializes a catalog from a template with fuzzy matching and can replace `msgmerge`. Okapi's tools include Rainbow for batch work, Tikal on the command line, CheckMate for quality checks and Olifant for editing memories, and according to the research the Okapi XLIFF Toolkit, merged into Okapi in late 2024, is the reference implementation of XLIFF 2.0. `lconvert` merges as well as converts: given several input files, it combines them, with translations from later files taking precedence.
 
@@ -28,12 +28,12 @@ Hosted services add another layer. The research lists Localazy, SimpleLocalize, 
 
 The research reduces the choice to a table, and its rules hold up:
 
-| Conversion | Tool |
-|---|---|
-| TS to or from PO or XLIFF | Qt `lconvert` |
-| PO, XLIFF and Android XML in a Python pipeline | Translate Toolkit |
+| Conversion                                        | Tool              |
+| ------------------------------------------------- | ----------------- |
+| TS to or from PO or XLIFF                         | Qt `lconvert`     |
+| PO, XLIFF and Android XML in a Python pipeline    | Translate Toolkit |
 | i18next JSON to or from XLIFF with plurals intact | the locize export |
-| XLIFF 2.0 as the canonical handling | Okapi |
+| XLIFF 2.0 as the canonical handling               | Okapi             |
 
 The first row carries an exception to the general advice. The research and the original toolkit specification both recommend the Translate Toolkit for most conversions, and both carve out Qt: the toolkit's own documentation warns that `po2ts` uses its older TS support and that many newer TS features are not supported. For a Qt catalog, the Qt tool wins.
 
@@ -46,9 +46,9 @@ Here the sources disagree, and the disagreement is instructive. The research end
 vexy-localizzy did the opposite. It reads and writes TS, PO, XLIFF, Android, i18next and TMX with its own adapters, keeps the original bytes of every document, and refuses any conversion that loses a field unless the caller acknowledges the loss. Its documentation does not state a motive for the departure, and this book will not invent one. What the record shows is the set of requirements the adapters meet and the existing tools, as the sources describe them, do not:
 
 1. An unchanged round trip must restore the input byte for byte, so that a program can edit a reviewed catalog without rewriting it.
-2. Every field a conversion changes or drops must be named in a report, and the output must not be written until the caller accepts the report.
-3. Plural forms must never be assigned a category the file does not state.
-4. Edits must be confined to the messages that changed.
+1. Every field a conversion changes or drops must be named in a report, and the output must not be written until the caller accepts the report.
+1. Plural forms must never be assigned a category the file does not state.
+1. Edits must be confined to the messages that changed.
 
 The same work log shows what the requirements cost. Each adapter went through an independent review that tried to break it, and each review found real defects before the adapter was accepted: two bugs in Android round trips of resources that legally share a name and in whitespace around protected placeholders, a mismatch with empty plural keys in i18next, and eight failing cases in XLIFF, among them segmented target order, inline codes in empty targets and target removal without resetting approval. Every defect became a regression test that failed before its fix and passed after it. None of these would have been found by testing the happy path, and a team writing its own adapters should budget for the same adversarial review.
 
@@ -78,15 +78,15 @@ diff app_de.ts app_de.back.ts
 
 Run with `lconvert` from Qt tools 6.11 for this chapter, the audit gave these results:
 
-| Behavior | Result |
-|---|---|
-| Qt context in PO | written as `msgctxt`, the context name followed by a bar and the disambiguation |
-| Unfinished translation | written as `#, fuzzy` |
-| Obsolete and vanished messages | written as `#~` entries and restored |
-| Plural messages | flagged `qt-format`; `Plural-Forms` written from the `language` attribute |
-| Duplicate message | dropped with a warning |
-| Empty finished translation | returned as `type="unfinished"` |
-| One-form plural | returned with a second, empty `<numerusform>` |
+| Behavior                       | Result                                                                          |
+| ------------------------------ | ------------------------------------------------------------------------------- |
+| Qt context in PO               | written as `msgctxt`, the context name followed by a bar and the disambiguation |
+| Unfinished translation         | written as `#, fuzzy`                                                           |
+| Obsolete and vanished messages | written as `#~` entries and restored                                            |
+| Plural messages                | flagged `qt-format`; `Plural-Forms` written from the `language` attribute       |
+| Duplicate message              | dropped with a warning                                                          |
+| Empty finished translation     | returned as `type="unfinished"`                                                 |
+| One-form plural                | returned with a second, empty `<numerusform>`                                   |
 
 Three of the seven are changes, and all three are defensible: a duplicate message cannot be looked up twice, an empty translation was never finished, and German needs two plural forms. They are also exactly the kind of change that makes a review diff larger than the edit, and the kind that a pipeline should know about before it runs the conversion on ten thousand messages. The audit took two commands and a `diff`. Run it for every tool and version you adopt, and keep the fixture in your repository so that the next upgrade of the tool gets the same test.
 

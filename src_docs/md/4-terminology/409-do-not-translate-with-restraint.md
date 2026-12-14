@@ -12,12 +12,12 @@ This chapter separates what must stay English from what only looks as if it shou
 
 Four kinds of text are protected, each for a different reason.
 
-| Kind | Examples | Why it stays |
-|---|---|---|
-| Brands and trademarks | FontLab, FontAudit, TransType, Vexy, Fontlab Ltd. | Legal protection and recognition; a translated brand is a different brand |
-| Identifiers a program reads | the `kern` table tag, `%1`, file extensions, API names, command names | Changing them breaks the program or the reader's ability to type them |
-| Service and domain names | the names of online services, web addresses | The user must find them as written |
-| File format identifiers | TrueType, OpenType, UFO, TTX | They name a specification, not a concept of the language |
+| Kind                        | Examples                                                              | Why it stays                                                              |
+| --------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Brands and trademarks       | FontLab, FontAudit, TransType, Vexy, Fontlab Ltd.                     | Legal protection and recognition; a translated brand is a different brand |
+| Identifiers a program reads | the `kern` table tag, `%1`, file extensions, API names, command names | Changing them breaks the program or the reader's ability to type them     |
+| Service and domain names    | the names of online services, web addresses                           | The user must find them as written                                        |
+| File format identifiers     | TrueType, OpenType, UFO, TTX                                          | They name a specification, not a concept of the language                  |
 
 The FontLab glossary marks such terms `translatable: false`, and the core memories give them the status `do-not-translate`, with the English form repeated as the target so a vendor sees what to ship. The schema adds a caution: the status protects a spelling. It does not approve a draft English name or say anything about whether a feature ships.
 
@@ -27,13 +27,13 @@ Roturier (2015) explains the second row with an example that has not aged. Comma
 
 The Polish decisions of the founder's update of 29 September 2026 moved a group of English phrases out of the protected list, because on inspection they were ordinary technical nouns:
 
-| English | First Polish catalog | After the 29 September update |
-|---|---|---|
-| Unicode codepoint | *Unicode codepoint* | *jednostka unikodu* |
-| glyph index | *glyph index* | *indeks glifu* |
-| CVT table, OS/2 table | *CVT table*, *OS/2 table* | *tablica CVT*, *tablica OS/2* |
-| feature code | *feature code* | *kod funkcji zecerskiej* |
-| Cousins, Skin, Sketchboard | English names | *kuzynostwo*, *skórka*, *szkicownik* |
+| English                    | First Polish catalog      | After the 29 September update        |
+| -------------------------- | ------------------------- | ------------------------------------ |
+| Unicode codepoint          | *Unicode codepoint*       | *jednostka unikodu*                  |
+| glyph index                | *glyph index*             | *indeks glifu*                       |
+| CVT table, OS/2 table      | *CVT table*, *OS/2 table* | *tablica CVT*, *tablica OS/2*        |
+| feature code               | *feature code*            | *kod funkcji zecerskiej*             |
+| Cousins, Skin, Sketchboard | English names             | *kuzynostwo*, *skórka*, *szkicownik* |
 
 In each case the protected part was smaller than the phrase. *CVT* and *OS/2* are table tags and stay exactly as they are; *table* is a common noun and becomes *tablica*. *Unicode* is the name of a standard, but it has long been naturalized in Polish as *unikod*, written in lower case and declined like any noun: *jednostka unikodu*, *jednostki unikodu glifu*, *Dowolna jednostka unikodu*. A Polish reader meets *unikod* in the same way a German reader meets *Unicode-Codepunkt*: as the language's own word for the thing.
 
@@ -72,7 +72,7 @@ Roturier (2015) notes the opposite risk too. Some professional audiences prefer 
 The FontLab core memories record *FontLab account* differently in German and Polish, and the difference shows how to decide.
 
 1. **German.** Status `do-not-translate`, target *FontLab account*. The note: a brand term, so it stays English; *FontLab-Konto* is the natural German form and reads well, but service names carry the English name.
-2. **Polish.** Status `do-not-translate`, target *konto FontLab*. The note: the brand name stays; the Polish segment translates only *account*.
+1. **Polish.** Status `do-not-translate`, target *konto FontLab*. The note: the brand name stays; the Polish segment translates only *account*.
 
 Both protect the brand. They differ on whether *account* is part of a service name or a common noun. The German note itself calls *FontLab-Konto* natural, which is the argument for translating it; the Polish decision of the 29 September update follows the founder's later instruction to go easy on do-not-translate. A German reviewer revisiting the entry would apply the test of this chapter: is *account* protected by law or read by a program? If the answer is no, *FontLab-Konto* is the candidate, and the change goes into the ledger with its reason ([chapter 410](410-ledgers-and-decisions.md)).
 

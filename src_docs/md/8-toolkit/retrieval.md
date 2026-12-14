@@ -1,6 +1,7 @@
 ---
 this_file: src_docs/md/8-toolkit/retrieval.md
 ---
+
 # Retrieval for translation
 
 `retrieval_memory` binds a selected set of source IDs to a frozen corpus and an
@@ -60,8 +61,7 @@ glossary and reference digests. Use the current `abersetz_transport.TRANSPORT_ID
 version 2 includes the ordered example provenance in the actual model prompt.
 Changing a context or its source evidence cannot silently reuse an old request.
 
-`EmbeddingCache.search_many(texts, source_ids=..., query_batch_size=32,
-batch_size=256, limit=5)` exposes the generic exact search independently. It
+`EmbeddingCache.search_many(texts, source_ids=..., query_batch_size=32, batch_size=256, limit=5)` exposes the generic exact search independently. It
 validates the whole source selection before inference, shares vector decoding
 across bounded query blocks, and restores existing caller transactions on failure.
 `None` searches every cached source; an empty selection returns empty results
@@ -115,8 +115,7 @@ and [SQLite savepoint semantics](https://www.sqlite.org/lang_savepoint.html).
 
 ## Embedding cache and clustering
 
-The `embeddings` extra provides `experimental.embeddings.EmbeddingCache(path,
-engine)` for a published `uubed.embeddings.Embedder`.
+The `embeddings` extra provides `experimental.embeddings.EmbeddingCache(path, engine)` for a published `uubed.embeddings.Embedder`.
 `embed([(source_id, text), ...])` consumes bounded batches and commits completed
 vectors for reuse after an interruption. `vectors()` streams explicit IDs and
 checksummed float32 vectors, and `search(text)` performs bounded-memory cosine
@@ -127,8 +126,7 @@ install `sentence-transformers>=5.2,<6` and `transformers>=4.57.6,<5`, then use
 `Embedder("minilm", device="cpu", precision="float32")`. The caller owns and
 closes the engine.
 
-The `clustering` extra provides `experimental.clustering.cluster_embeddings(cache,
-output, expected_count=...)`. It streams bounded batches into MiniBatchKMeans and
+The `clustering` extra provides `experimental.clustering.cluster_embeddings(cache, output, expected_count=...)`. It streams bounded batches into MiniBatchKMeans and
 publishes an immutable SQLite partition with source IDs, centres, distances and
 the input identity. Cluster membership proposes candidates; it does not
 authorize deleting entries.

@@ -35,16 +35,16 @@ By default a mirrored window mirrors everything in it, bitmaps included. That is
 
 Here is the worked example: the main window of a font editor, localized into Arabic.
 
-| Element | Mirror it? | Reason |
-|---|---|---|
-| Toolbar order, panel docking, menu order, dialog button order | Yes | Layout follows reading order |
-| Text alignment in labels, lists and property fields | Yes | Reading order |
-| Back and forward arrows in a history or page navigator | Yes, by using a mirrored icon | The meaning is "earlier" and "later" in reading order |
-| The product logo on the splash screen | No | A trademark has one form |
-| Screenshots or icons that contain Latin text | No; replace or relocalize them | Mirrored text is unreadable |
-| The glyph editing canvas | No | Outline coordinates are font data, measured in the font's own axes |
-| A command or icon that moves the selected points toward negative x | No | It describes geometry, not reading order |
-| The ruler and coordinate readouts on the canvas | Decide explicitly and document it | They describe the same geometry as the canvas |
+| Element                                                            | Mirror it?                        | Reason                                                             |
+| ------------------------------------------------------------------ | --------------------------------- | ------------------------------------------------------------------ |
+| Toolbar order, panel docking, menu order, dialog button order      | Yes                               | Layout follows reading order                                       |
+| Text alignment in labels, lists and property fields                | Yes                               | Reading order                                                      |
+| Back and forward arrows in a history or page navigator             | Yes, by using a mirrored icon     | The meaning is "earlier" and "later" in reading order              |
+| The product logo on the splash screen                              | No                                | A trademark has one form                                           |
+| Screenshots or icons that contain Latin text                       | No; replace or relocalize them    | Mirrored text is unreadable                                        |
+| The glyph editing canvas                                           | No                                | Outline coordinates are font data, measured in the font's own axes |
+| A command or icon that moves the selected points toward negative x | No                                | It describes geometry, not reading order                           |
+| The ruler and coordinate readouts on the canvas                    | Decide explicitly and document it | They describe the same geometry as the canvas                      |
 
 The last rows are where generic mirroring advice fails a specialized tool. A glyph is drawn in the font's coordinate system whatever language the interface speaks, and a command's label and icon must continue to describe what it does to that geometry. The FontLab guide asks reviewers to record which arrangements follow reading order and which represent unchanged geometry, and to name controls in instructions rather than calling them "the button on the right", which becomes false after mirroring.
 

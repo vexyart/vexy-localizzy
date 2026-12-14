@@ -39,11 +39,11 @@ TMX fixes very little metadata. Anything beyond the text goes into properties, a
 
 The FontLab memories show how much meaning a project can put into properties. Its project memory, built by vexy-localizzy from reviewed Qt catalogs, uses the tuid `Context|Source[:form]` and the properties `x-context`, `x-comment`, `x-numerus-form` and, when a message has one, `x-message-id`. Every plural form gets its own unit, even in a one-form language. With those properties, a lookup can tell a match in the same Qt context from a match elsewhere, and it can refuse a plural whose forms do not cover the target language:
 
-| Match class | Condition | Written as |
-|---|---|---|
-| `id` | `x-message-id` equals the message id | finished |
-| `context` | same context and comment | finished |
-| `source` | every context gives the same target | unfinished |
+| Match class | Condition                            | Written as |
+| ----------- | ------------------------------------ | ---------- |
+| `id`        | `x-message-id` equals the message id | finished   |
+| `context`   | same context and comment             | finished   |
+| `source`    | every context gives the same target  | unfinished |
 
 A memory tool that ignores the properties sees only English and German text, and it cannot draw any of these distinctions. The same limit applies in the other direction. When vexy-localizzy writes a whole catalog into TMX, it stores the catalog fields in a documented property, `x-localizzy-catalog-v1`, and puts one representative value in the native segment: the `other` plural form or the first positional form. Its documentation says plainly that other TMX tools can ignore the property and will see only that representative value. Canonical JSON remains its portable full catalog.
 
@@ -60,11 +60,11 @@ Memories outlive catalogs, and their language tags rarely match. A FontLab catal
 TBX is organized around concepts, not strings. Esselink describes it as an XML format built on a LISA subset of ISO 12620, a list of terminological data categories, with a declared structure meant for "blind" interchange, in which the receiving tool needs no side agreement to understand the file. Roturier and Jiménez-Crespo both use the Microsoft terminology exports as the example of TBX in practice. Each entry carries six fields:
 
 1. a concept identifier;
-2. a definition;
-3. the source term;
-4. the source language identifier;
-5. the target term;
-6. the target language identifier.
+1. a definition;
+1. the source term;
+1. the source language identifier;
+1. the target term;
+1. the target language identifier.
 
 Jiménez-Crespo adds that XLIFF includes a glossary module interoperable with TBX, so a termbase can travel with the strings it governs.
 
@@ -95,12 +95,12 @@ The choice has a cost and a benefit. The benefit is one file format for both mem
 
 The numbers from the first real load of these memories give a sense of scale:
 
-| Measurement | Value |
-|---|---|
-| German and Spanish UI memory units loaded | 10,373 of 10,373 each |
-| Context hits for the German catalog | 10,309 of 10,587 messages |
-| Glossary terms used | 206: 147 approved, 59 do-not-translate |
-| Proposed terms left out by default | 2 |
+| Measurement                               | Value                                  |
+| ----------------------------------------- | -------------------------------------- |
+| German and Spanish UI memory units loaded | 10,373 of 10,373 each                  |
+| Context hits for the German catalog       | 10,309 of 10,587 messages              |
+| Glossary terms used                       | 206: 147 approved, 59 do-not-translate |
+| Proposed terms left out by default        | 2                                      |
 
 The 278 misses were mostly core terms, which by design live only in the glossary, plus eight messages whose leading or trailing spaces the memory builder had trimmed away. Verbatim lookup is strict on purpose, and a miss of that kind is the lookup working.
 

@@ -6,16 +6,16 @@ this_file: src_docs/md/5-interface/509-language-portraits.md
 
 The rules in this part are meant to hold for any language. Each language still has a place where the rules bite hardest, a habit that native translators bring and reviewers must check, and a set of facts that no general rule supplies. This chapter describes four of them as they appeared in the FontLab localization of 2026: German, Latin American Spanish, French and Polish. The portraits are not grammars. Each names what a reviewer of that language needs to know first, and how far the review had progressed when this book was written, because a rule applied to a reviewed catalog and a rule written for a draft carry different weight.
 
-| | German | Spanish (es_MX) | French | Polish |
-|---|---|---|---|---|
-| Review state, 29 September 2026 | all 10,587 entries reviewed, 1,943 changed | first 7,200 messages reviewed, 1,940 corrected | targeted corrections and a terminology pass; full review outstanding | machine draft awaiting native review |
-| Qt plural forms | 2 | 2 | 2 | 3 |
-| Decimal and grouping | `1.234.567,89` | `1,234,567.89` | `1 234 567,89` (U+202F) | `1 234 567,89` |
-| Shift in text | Umschalt | Mayús | Maj | Shift |
-| Quotation marks | „…“ | «…» | « … » | „…” |
-| *smart* | schlau | astuto | futé | sprytny |
-| em, for units per em | Geviert | eme | cadratin | firet |
-| Planning expansion | a tenth to a third; up to double for single words | a fifth to a quarter | a sixth to a fifth | comparable to German |
+|                                 | German                                            | Spanish (es_MX)                                | French                                                               | Polish                               |
+| ------------------------------- | ------------------------------------------------- | ---------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------ |
+| Review state, 29 September 2026 | all 10,587 entries reviewed, 1,943 changed        | first 7,200 messages reviewed, 1,940 corrected | targeted corrections and a terminology pass; full review outstanding | machine draft awaiting native review |
+| Qt plural forms                 | 2                                                 | 2                                              | 2                                                                    | 3                                    |
+| Decimal and grouping            | `1.234.567,89`                                    | `1,234,567.89`                                 | `1 234 567,89` (U+202F)                                              | `1 234 567,89`                       |
+| Shift in text                   | Umschalt                                          | Mayús                                          | Maj                                                                  | Shift                                |
+| Quotation marks                 | „…“                                               | «…»                                            | « … »                                                                | „…”                                  |
+| *smart*                         | schlau                                            | astuto                                         | futé                                                                 | sprytny                              |
+| em, for units per em            | Geviert                                           | eme                                            | cadratin                                                             | firet                                |
+| Planning expansion              | a tenth to a third; up to double for single words | a fifth to a quarter                           | a sixth to a fifth                                                   | comparable to German                 |
 
 ## German: compounds and compression
 
@@ -56,11 +56,11 @@ The mechanical facts come from the platform and from CLDR: *Mayús* for Shift, *
 
 French typography puts space where English has none. A narrow no-break space precedes `;`, `!` and `?`, a no-break space precedes `:`, and guillemets take no-break spaces inside: « … ». In a catalog those spaces are characters, and they must be the right characters. A regular space before a colon lets the colon wrap to the next line on its own; a missing space looks like an English string. The rule is easy to state and easy to miss. On 29 September 2026 the French catalog had the space in the right places but mostly the wrong character:
 
-| Before a colon | Occurrences |
-|---|---|
-| ordinary space | about 1,360 |
-| no-break space (U+00A0) | 25 |
-| narrow no-break space (U+202F) | 0 |
+| Before a colon                 | Occurrences |
+| ------------------------------ | ----------- |
+| ordinary space                 | about 1,360 |
+| no-break space (U+00A0)        | 25          |
+| narrow no-break space (U+202F) | 0           |
 
 The color-flag tooltip, *Diminuer la marque de couleur*, has ordinary spaces before both of its colons. A script that counts the characters before `:`, `;`, `!` and `?` finds all of them in seconds; a reviewer reading the screen finds only the ones that happen to wrap. Numbers use the narrow no-break space U+202F as the group separator, with a regular no-break space as the fallback, and because the comma is the decimal separator, lists use a semicolon.
 

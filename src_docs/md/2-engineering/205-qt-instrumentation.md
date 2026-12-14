@@ -20,16 +20,16 @@ Two practical rules follow. Pass literal, UTF-8 string constants to every marker
 
 Qt offers several markers because strings live in several kinds of place: inside `QObject` classes, inside ordinary C++ classes, in free functions and in static tables. The research corpus condenses them into one table.
 
-| Form | Use it for | Extracted? | Translates at run time? |
-|---|---|---|---|
-| `tr("...")` in a `Q_OBJECT` class | The default; context is the class name | Yes | Yes |
-| `QCoreApplication::translate("Ctx", "...")` | Free functions, or an explicit context | Yes | Yes |
-| `Q_DECLARE_TR_FUNCTIONS(Ctx)` then `tr("...")` | Classes that are not `QObject`s | Yes | Yes |
-| `QT_TR_NOOP("...")` | Static data inside a class | Yes, class context | No, returns the C string |
-| `QT_TRANSLATE_NOOP("Ctx", "...")` | Static data outside any class | Yes | No |
-| `QT_TRANSLATE_NOOP3("Ctx", "...", "disamb")` | Static data with disambiguation | Yes | No |
-| `QT_TR_N_NOOP`, `QT_TRANSLATE_N_NOOP` | Static data with a plural count | Yes | No |
-| `QT_TRID_NOOP("id")` with `qtTrId("id")` | ID-based translation | Yes | `qtTrId` does |
+| Form                                           | Use it for                             | Extracted?         | Translates at run time?  |
+| ---------------------------------------------- | -------------------------------------- | ------------------ | ------------------------ |
+| `tr("...")` in a `Q_OBJECT` class              | The default; context is the class name | Yes                | Yes                      |
+| `QCoreApplication::translate("Ctx", "...")`    | Free functions, or an explicit context | Yes                | Yes                      |
+| `Q_DECLARE_TR_FUNCTIONS(Ctx)` then `tr("...")` | Classes that are not `QObject`s        | Yes                | Yes                      |
+| `QT_TR_NOOP("...")`                            | Static data inside a class             | Yes, class context | No, returns the C string |
+| `QT_TRANSLATE_NOOP("Ctx", "...")`              | Static data outside any class          | Yes                | No                       |
+| `QT_TRANSLATE_NOOP3("Ctx", "...", "disamb")`   | Static data with disambiguation        | Yes                | No                       |
+| `QT_TR_N_NOOP`, `QT_TRANSLATE_N_NOOP`          | Static data with a plural count        | Yes                | No                       |
+| `QT_TRID_NOOP("id")` with `qtTrId("id")`       | ID-based translation                   | Yes                | `qtTrId` does            |
 
 For classes that should not carry the weight of `QObject`, such as data models, utility classes and plain structs, `Q_DECLARE_TR_FUNCTIONS(Context)` adds an inline static `tr()` that forwards to `QCoreApplication::translate` with a fixed context. The research corpus notes a disagreement among its source documents: one routes all non-`QObject` strings through `QT_TRANSLATE_NOOP` and does not mention `Q_DECLARE_TR_FUNCTIONS` at all, while the others present it as the documented solution. The documented macro is the simpler choice.
 
@@ -87,19 +87,19 @@ The toolkit design treats forms as a separate audit pass for this reason: it par
 
 An instrumentation campaign on an existing code base starts with an audit, not with edits. The `localizzy qt scan` command reports localizability findings without changing the source, and each detector corresponds to a documented pitfall. It has eleven detectors for source and forms.
 
-| Detector | Finding | Severity |
-|---|---|---|
-| `QT-CTX-001` | `QObject` subclass with `tr()` but no `Q_OBJECT` | critical |
-| `QT-TR-002` | `tr()` or `translate()` called with a non-literal | critical |
-| `QT-HARD-003` | Hard-coded literal passed to a UI setter such as `setText` or `setToolTip` | major |
-| `QT-NS-004` | Qualified class that `lupdate` would misfile without `-I` | major |
-| `QT-STATIC-005` | `tr()` at static-initialization scope | major |
-| `QT-ARG-006` | Chained `.arg(a).arg(b)` | minor |
-| `QT-CONCAT-007` | Concatenated translatable fragments | minor |
-| `QT-NOOP-008` | `QT_TR_NOOP` outside a class | minor |
-| `QT-UI-009` | Visible `.ui` string not translatable | major |
-| `QT-UTF8-010` | Source file not UTF-8 | info |
-| `QT-TRUTF8-011` | Use of the removed `trUtf8()` | minor |
+| Detector        | Finding                                                                    | Severity |
+| --------------- | -------------------------------------------------------------------------- | -------- |
+| `QT-CTX-001`    | `QObject` subclass with `tr()` but no `Q_OBJECT`                           | critical |
+| `QT-TR-002`     | `tr()` or `translate()` called with a non-literal                          | critical |
+| `QT-HARD-003`   | Hard-coded literal passed to a UI setter such as `setText` or `setToolTip` | major    |
+| `QT-NS-004`     | Qualified class that `lupdate` would misfile without `-I`                  | major    |
+| `QT-STATIC-005` | `tr()` at static-initialization scope                                      | major    |
+| `QT-ARG-006`    | Chained `.arg(a).arg(b)`                                                   | minor    |
+| `QT-CONCAT-007` | Concatenated translatable fragments                                        | minor    |
+| `QT-NOOP-008`   | `QT_TR_NOOP` outside a class                                               | minor    |
+| `QT-UI-009`     | Visible `.ui` string not translatable                                      | major    |
+| `QT-UTF8-010`   | Source file not UTF-8                                                      | info     |
+| `QT-TRUTF8-011` | Use of the removed `trUtf8()`                                              | minor    |
 
 Here is the critical case as a worked example. A panel subclass omits the macro:
 

@@ -1,6 +1,7 @@
 ---
 this_file: AGENTS.md
 ---
+
 # Documentation
 
 Run `./build.sh docs` after changing `src_docs/`. It checks the Markdown and

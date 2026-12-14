@@ -18,12 +18,12 @@ What changed is the engine at the end of the chain and the amount of context it 
 
 vexy-localizzy's `translate` command makes the order explicit. Each eligible message ends in exactly one of four outcomes, decided in this order:
 
-| Outcome | Condition | Written as |
-|---|---|---|
-| kept | the catalog is already in the target language and the message has a complete translation that passes QA | unchanged |
-| memory | a direct-memory or glossary hit that passes the QA gate | finished for `id` and `context` matches by default, otherwise unfinished |
-| engine | a validated, cached model batch | unfinished, for review |
-| pending | no engine was configured, or no model returned a valid result | empty |
+| Outcome | Condition                                                                                               | Written as                                                               |
+| ------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| kept    | the catalog is already in the target language and the message has a complete translation that passes QA | unchanged                                                                |
+| memory  | a direct-memory or glossary hit that passes the QA gate                                                 | finished for `id` and `context` matches by default, otherwise unfinished |
+| engine  | a validated, cached model batch                                                                         | unfinished, for review                                                   |
+| pending | no engine was configured, or no model returned a valid result                                           | empty                                                                    |
 
 The counts in the run report sum to the number of messages, so nothing disappears between the categories. Engine output is never written as finished: the toolkit's guarantee is that generated text reaches a catalog only as a candidate for review. A separate flag names the memory match classes that may be written finished, and by default only exact matches by message ID or by context qualify.
 
@@ -63,13 +63,13 @@ The FontLab project in September 2026 ran two very different jobs on the same me
 
 The German, Spanish and French catalogs already existed and had been reviewed. When a new build regenerated the English catalog, the upgrade path ported the approved translations onto it ([310](../3-formats/310-identity-and-upgrade.md)). The CHANGELOG entry for that pass gives the proportions per language:
 
-| Step | Messages per language |
-|---|---|
-| exact ports of approved translations | 10,448 |
-| fuzzy ports, after source typo fixes | 11 |
-| memory hits | 7 to 10 |
-| engine translations | 5 to 8 |
-| retired messages moved to a separate file | 128 |
+| Step                                      | Messages per language |
+| ----------------------------------------- | --------------------- |
+| exact ports of approved translations      | 10,448                |
+| fuzzy ports, after source typo fixes      | 11                    |
+| memory hits                               | 7 to 10               |
+| engine translations                       | 5 to 8                |
+| retired messages moved to a separate file | 128                   |
 
 The upgrade writes fuzzy ports as needing review rather than as finished, in line with the rule above, and all the fuzzy ports, memory hits and engine translations were then reviewed by hand. A model contributed fewer than ten strings per language out of more than ten thousand.
 

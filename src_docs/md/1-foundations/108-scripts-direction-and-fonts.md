@@ -12,11 +12,11 @@ O'Donnell (1994) surveys the world's scripts and the properties that matter to s
 
 The same survey shows how direction varies:
 
-| Direction | Scripts and languages | Note from the sources |
-|---|---|---|
-| Horizontal, left to right | Latin, Cyrillic, Greek, most Indic scripts | The default most software assumes |
-| Horizontal, right to left | Arabic, Hebrew | Digits inside still run left to right |
-| Vertical, right to left columns | Chinese, Japanese | Horizontal is the norm in the PRC and for technical text in Japan (O'Donnell, 1994) |
+| Direction                       | Scripts and languages                      | Note from the sources                                                               |
+| ------------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------- |
+| Horizontal, left to right       | Latin, Cyrillic, Greek, most Indic scripts | The default most software assumes                                                   |
+| Horizontal, right to left       | Arabic, Hebrew                             | Digits inside still run left to right                                               |
+| Vertical, right to left columns | Chinese, Japanese                          | Horizontal is the norm in the PRC and for technical text in Japan (O'Donnell, 1994) |
 
 That last row corrects a common simplification. Baldurs (2025) sketches a direction manager that sets Chinese, Japanese and Korean to vertical layout by default. O'Donnell's account points the other way: horizontal writing had become the norm in mainland China, and Japanese technical text is almost always horizontal, with vertical text kept for newspapers, novels and similar material. An application interface is technical text. Vertical layout is a feature to offer where users need it, not a default to derive from a language code.
 
@@ -31,7 +31,7 @@ Dr International (2002) explains the consequence for software. The *logical orde
 Two practical rules follow for localized interfaces.
 
 1. **Set the base direction from the interface language.** The research corpus names the switches: `dir="rtl"` on the HTML root element with CSS logical properties such as `margin-inline-start`, and `QGuiApplication::setLayoutDirection(Qt::RightToLeft)` in Qt, which also flips layouts, scroll bars and header order. Qt's text engine applies the bidirectional algorithm automatically.
-2. **Isolate inserted values.** When a program inserts a left-to-right file name into a right-to-left sentence, the neutral characters at its edges, such as a closing parenthesis or a trailing period, can attach to the wrong run and appear on the wrong side. The research corpus notes that bidirectional isolation, which prevents an inserted value from reordering the sentence around it, is built into MessageFormat 2.0 and into well-designed formatters. Unicode provides control characters for the purpose, such as U+2068 FIRST STRONG ISOLATE and U+2069 POP DIRECTIONAL ISOLATE, which wrap a value and keep its direction to itself.
+1. **Isolate inserted values.** When a program inserts a left-to-right file name into a right-to-left sentence, the neutral characters at its edges, such as a closing parenthesis or a trailing period, can attach to the wrong run and appear on the wrong side. The research corpus notes that bidirectional isolation, which prevents an inserted value from reordering the sentence around it, is built into MessageFormat 2.0 and into well-designed formatters. Unicode provides control characters for the purpose, such as U+2068 FIRST STRONG ISOLATE and U+2069 POP DIRECTIONAL ISOLATE, which wrap a value and keep its direction to itself.
 
 ## Shaping, clusters and line breaks
 
@@ -64,11 +64,11 @@ The research corpus's rule for all three is short: do not hard-code font familie
 A desktop tool ships in English and German. Its interface uses a custom Latin font chosen by the brand designer, set at a fixed line height. The product team adds Polish and Arabic. Before any translator starts, walk the rendering path for each language.
 
 1. **Coverage.** Polish needs *ą ć ę ł ń ó ś ź ż* and their capitals. Check that the brand font contains them; if not, every Polish label will mix two fonts. Arabic needs a font with Arabic glyphs and joining tables; the brand font almost certainly has none, so name an Arabic companion font rather than relying on whatever the system falls back to.
-2. **Metrics.** Arabic letters and Polish accented capitals both extend beyond the Latin font's usual vertical space. Replace the fixed line height with one derived from the fonts in use, or test the tallest glyphs at the smallest interface size.
-3. **Direction.** Arabic switches the application's base direction to right to left. The layout mirrors, which is engineering work described in chapter [208](../2-engineering/208-mirroring-and-rtl.md). Check that direction is chosen from the interface language's script, not from a list of language codes.
-4. **Inserted values.** Every message that inserts a file name, a glyph name or a number into an Arabic sentence needs isolation. Search the catalog for placeholders and list the messages; the list is the Arabic reviewer's first test plan.
-5. **Shaping.** Confirm that no code draws labels character by character, truncates strings by glyph count, or applies letter spacing to Arabic text. Each of these breaks joining that the shaping engine would otherwise get right.
-6. **Review.** Look at every Arabic and Polish screen in the running application. The research corpus adds one easily missed surface: accessible names read by screen readers must be localized too, or the user hears mixed languages.
+1. **Metrics.** Arabic letters and Polish accented capitals both extend beyond the Latin font's usual vertical space. Replace the fixed line height with one derived from the fonts in use, or test the tallest glyphs at the smallest interface size.
+1. **Direction.** Arabic switches the application's base direction to right to left. The layout mirrors, which is engineering work described in chapter [208](../2-engineering/208-mirroring-and-rtl.md). Check that direction is chosen from the interface language's script, not from a list of language codes.
+1. **Inserted values.** Every message that inserts a file name, a glyph name or a number into an Arabic sentence needs isolation. Search the catalog for placeholders and list the messages; the list is the Arabic reviewer's first test plan.
+1. **Shaping.** Confirm that no code draws labels character by character, truncates strings by glyph count, or applies letter spacing to Arabic text. Each of these breaks joining that the shaping engine would otherwise get right.
+1. **Review.** Look at every Arabic and Polish screen in the running application. The research corpus adds one easily missed surface: accessible names read by screen readers must be localized too, or the user hears mixed languages.
 
 None of these steps involves a translation choice. Together they decide whether a translation can be read at all, which is why they belong at the start of the project rather than at its end.
 

@@ -1,6 +1,7 @@
 ---
 this_file: src_docs/md/8-toolkit/quality.md
 ---
+
 # Translation content QA
 
 The checks below run from Python or as `localizzy qa`; the command and its
@@ -100,11 +101,11 @@ The deterministic checks always run. `--layers` adds the ones that cost
 something, in any combination; each raises an error when its dependency is
 missing and never skips silently.
 
-| Layer | Needs | Reports |
-|---|---|---|
-| `pofilter` | the `pofilter` extra and the `pofilter` command | `POFILTER-<TEST>` (major) from Translate Toolkit's `variables`, `xmltags`, `escapes`, `printf`, `nplurals`, `newlines` and `accelerators` tests, run with `--gnome` on a PO projection with the correct `Plural-Forms` header, mapped back to messages by context and source |
-| `qe` | `unbabel-comet`, installed by hand; downloads a model on first use | `QE-LOW-SCORE` (major) where the reference-free COMET score is below `--qe-threshold` (0.7) |
-| `judge` | the `llm` extra, `--endpoint`, `--model` and the key in `--api-key-env` | `MQM-LOW-SCORE` where a model's MQM score is below `--mqm-threshold` (80); below 50 it is critical |
+| Layer      | Needs                                                                   | Reports                                                                                                                                                                                                                                                                      |
+| ---------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pofilter` | the `pofilter` extra and the `pofilter` command                         | `POFILTER-<TEST>` (major) from Translate Toolkit's `variables`, `xmltags`, `escapes`, `printf`, `nplurals`, `newlines` and `accelerators` tests, run with `--gnome` on a PO projection with the correct `Plural-Forms` header, mapped back to messages by context and source |
+| `qe`       | `unbabel-comet`, installed by hand; downloads a model on first use      | `QE-LOW-SCORE` (major) where the reference-free COMET score is below `--qe-threshold` (0.7)                                                                                                                                                                                  |
+| `judge`    | the `llm` extra, `--endpoint`, `--model` and the key in `--api-key-env` | `MQM-LOW-SCORE` where a model's MQM score is below `--mqm-threshold` (80); below 50 it is critical                                                                                                                                                                           |
 
 The PO projection takes its `Plural-Forms` rule from the gettext table. For a
 language the table lacks, a one-form or two-form catalog gets the common rule;
@@ -117,12 +118,12 @@ findings carry `confidence: "heuristic"` and the model's error list. Use it
 nightly on a sample, not as a merge gate: a judge also makes mistakes, and its
 findings send a message to a person, not to the bin.
 
-| Exit | Meaning |
-|---|---|
-| 0 | No finding at or above `--fail-on` |
-| 1 | Blocking findings |
-| 2 | Unknown layer, the judge without endpoint, model or key, no plural rule for `auto`, a catalog a layer cannot convert |
-| 3 | A layer's dependency is missing |
+| Exit | Meaning                                                                                                              |
+| ---- | -------------------------------------------------------------------------------------------------------------------- |
+| 0    | No finding at or above `--fail-on`                                                                                   |
+| 1    | Blocking findings                                                                                                    |
+| 2    | Unknown layer, the judge without endpoint, model or key, no plural rule for `auto`, a catalog a layer cannot convert |
+| 3    | A layer's dependency is missing                                                                                      |
 
 Implementation references: [Python Formatter](https://docs.python.org/3/library/string.html#string.Formatter),
 [HTMLParser](https://docs.python.org/3/library/html.parser.html),

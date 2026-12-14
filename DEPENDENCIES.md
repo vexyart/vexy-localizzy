@@ -1,33 +1,34 @@
 ---
 this_file: DEPENDENCIES.md
 ---
+
 # Dependencies
 
-| Package | Role |
-|---|---|
-| fly-january 0.4.0 or later (remote theme assets) | Theme and plugin for the ProperDocs documentation build |
-| lxml 6.1.x | Streaming XML parsing, preservation of inline XML, no external entity expansion |
-| langcodes 3.5.x | BCP 47 canonicalization without inventing locale mappings |
-| fluent.syntax 0.19.0 (`sources` extra) | Published Fluent AST/parser/serializer for bounded legacy message, term, attribute and selector projections |
-| moz.l10n 0.14.2 (`sources` extra) | Published Mozilla properties/DTD parsing with explicit entity-reference and include handling |
-| javaproperties 0.8.2 (`sources` extra) | Java properties escapes, surrogate pairs, continued lines and ordered duplicate keys |
-| openstep-plist 0.5.2 (`sources` extra) | Published OpenStep parser for ordered Apple .strings extraction; binary/XML resources use stdlib plistlib |
-| language-data 1.x (`sources` extra) | Published CLDR population data for the optional legacy filename policy; resolved at 1.4.0 with marisa-trie 1.4.1 |
-| uubed 1.0.6 + NumPy 2.x (`embeddings` extra) | Published model inference/space identity and bounded float32 vector operations |
-| scikit-learn 1.9.x + threadpoolctl 3.x (`clustering` extra) | MiniBatchKMeans, bounded initialization sampling and reproducible single-thread numerical work |
-| pydantic 2.x | Versioned catalog boundaries, strict fields and original-document checksums |
-| polib 1.2.x | Published gettext parser and serializer, including legacy encodings and obsolete records |
-| Existing ElementTree/polib parsers | Explicit legacy Qt/gettext pair projections; no additional runtime dependency |
-| tree-sitter 0.26.x + tree-sitter-json 0.24.x | Published JSON syntax tree with byte spans for scoped, formatting-preserving resource edits |
-| tree-sitter-cpp 0.23.x | Published C++ grammar for exact literal spans in English source corrections; shares the existing tree-sitter runtime |
-| filelock 3.x (`llm`/`review` extras) | Cross-platform exclusion of simultaneous classification and catalog-review writers |
-| openai 2.54+ (`llm` extra) | Optional bounded transport; preserves provider retry timing for fallbacks |
-| libclang 16+ (`clang` extra) | AST for `qt scan --engine clang`; context drift and non-literal `tr()` arguments with exact locations |
-| translate-toolkit 3.12+ (`pofilter` extra) | `pofilter` test battery for `qa --layers pofilter`; run as a subprocess over a PO projection |
-| fire 0.7.x | CLI argument parsing and help |
-| loguru 0.7.x | Optional verbose diagnostics |
-| hatchling + hatch-vcs | Build wheel/sdist and derive versions from Git |
-| pytest + pytest-cov + ruff | Behavior tests, coverage and static checks |
+| Package                                                     | Role                                                                                                                 |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| fly-january 0.4.0 or later (remote theme assets)            | Theme and plugin for the ProperDocs documentation build                                                              |
+| lxml 6.1.x                                                  | Streaming XML parsing, preservation of inline XML, no external entity expansion                                      |
+| langcodes 3.5.x                                             | BCP 47 canonicalization without inventing locale mappings                                                            |
+| fluent.syntax 0.19.0 (`sources` extra)                      | Published Fluent AST/parser/serializer for bounded legacy message, term, attribute and selector projections          |
+| moz.l10n 0.14.2 (`sources` extra)                           | Published Mozilla properties/DTD parsing with explicit entity-reference and include handling                         |
+| javaproperties 0.8.2 (`sources` extra)                      | Java properties escapes, surrogate pairs, continued lines and ordered duplicate keys                                 |
+| openstep-plist 0.5.2 (`sources` extra)                      | Published OpenStep parser for ordered Apple .strings extraction; binary/XML resources use stdlib plistlib            |
+| language-data 1.x (`sources` extra)                         | Published CLDR population data for the optional legacy filename policy; resolved at 1.4.0 with marisa-trie 1.4.1     |
+| uubed 1.0.6 + NumPy 2.x (`embeddings` extra)                | Published model inference/space identity and bounded float32 vector operations                                       |
+| scikit-learn 1.9.x + threadpoolctl 3.x (`clustering` extra) | MiniBatchKMeans, bounded initialization sampling and reproducible single-thread numerical work                       |
+| pydantic 2.x                                                | Versioned catalog boundaries, strict fields and original-document checksums                                          |
+| polib 1.2.x                                                 | Published gettext parser and serializer, including legacy encodings and obsolete records                             |
+| Existing ElementTree/polib parsers                          | Explicit legacy Qt/gettext pair projections; no additional runtime dependency                                        |
+| tree-sitter 0.26.x + tree-sitter-json 0.24.x                | Published JSON syntax tree with byte spans for scoped, formatting-preserving resource edits                          |
+| tree-sitter-cpp 0.23.x                                      | Published C++ grammar for exact literal spans in English source corrections; shares the existing tree-sitter runtime |
+| filelock 3.x (`llm`/`review` extras)                        | Cross-platform exclusion of simultaneous classification and catalog-review writers                                   |
+| openai 2.54+ (`llm` extra)                                  | Optional bounded transport; preserves provider retry timing for fallbacks                                            |
+| libclang 16+ (`clang` extra)                                | AST for `qt scan --engine clang`; context drift and non-literal `tr()` arguments with exact locations                |
+| translate-toolkit 3.12+ (`pofilter` extra)                  | `pofilter` test battery for `qa --layers pofilter`; run as a subprocess over a PO projection                         |
+| fire 0.7.x                                                  | CLI argument parsing and help                                                                                        |
+| loguru 0.7.x                                                | Optional verbose diagnostics                                                                                         |
+| hatchling + hatch-vcs                                       | Build wheel/sdist and derive versions from Git                                                                       |
+| pytest + pytest-cov + ruff                                  | Behavior tests, coverage and static checks                                                                           |
 
 SQLite, gzip and atomic file operations use Python's standard library.
 English source correction application also needs Qt's `lupdate` executable
@@ -178,7 +179,7 @@ explicit extraction projection, not a Fluent runtime or native editor.
 Properties extraction uses [javaproperties 0.8.2](https://javaproperties.readthedocs.io/en/stable/plain.html)
 (MIT). The published `loads(object_pairs_hook=list)` and unescape implementation
 were inspected and exercised before adoption. Decoded values are independently
-compared with Java [Properties.load(Reader)](https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Properties.html#load(java.io.Reader)).
+compared with Java [Properties.load(Reader)](<https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Properties.html#load(java.io.Reader)>).
 Java is a verification tool, not a runtime requirement.
 
 Mozilla resource extraction uses [moz.l10n 0.14.2](https://github.com/mozilla/moz-l10n)

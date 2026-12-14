@@ -24,10 +24,10 @@ A glossary attached whole to every request is the common mistake. The FontLab gu
 vexy-localizzy selects terms per batch. The rules are worth copying even into a pipeline built on other tools.
 
 1. **Match on the text the reader sees.** Before matching, tags, single `&` accelerators and placeholders are removed from each message, so `&Kerning` and `<b>Kerning</b>` both match the term *Kerning*. Matching is on word boundaries, so *class* does not match inside *classic*.
-2. **Send only terms that occur.** Each batch gets the terms found in its own messages, and no others.
-3. **Cap the list, longest first.** At most sixty terms are sent. When more match, longer terms win. The guide explains why that order matters: the translations of *kerning* and *class* do not compose into the translation of *kerning class*, so the multiword term must not be crowded out by its parts.
-4. **Sort for stability.** The selected terms are sorted by source text, so the same batch always produces the same request and the same cache key ([607](607-routing-batching-and-cost.md)).
-5. **Send only decided terms.** By default only terms with the status *approved* or *do-not-translate* are used. Proposed terms can be included with an explicit flag. A do-not-translate term is sent as mapping to itself, which tells the model to keep it and leaves it free to inflect around it ([409](../4-terminology/409-do-not-translate-with-restraint.md)).
+1. **Send only terms that occur.** Each batch gets the terms found in its own messages, and no others.
+1. **Cap the list, longest first.** At most sixty terms are sent. When more match, longer terms win. The guide explains why that order matters: the translations of *kerning* and *class* do not compose into the translation of *kerning class*, so the multiword term must not be crowded out by its parts.
+1. **Sort for stability.** The selected terms are sorted by source text, so the same batch always produces the same request and the same cache key ([607](607-routing-batching-and-cost.md)).
+1. **Send only decided terms.** By default only terms with the status *approved* or *do-not-translate* are used. Proposed terms can be included with an explicit flag. A do-not-translate term is sent as mapping to itself, which tells the model to keep it and leaves it free to inflect around it ([409](../4-terminology/409-do-not-translate-with-restraint.md)).
 
 The status rule deserves a moment. At the end of the first Polish pass, the core memory still held 59 Polish units as proposed, for want of attestation in published Polish sources. Sending them as if approved would have given the engine an unreviewed decision with the authority of a reviewed one. Leaving them out means the engine falls back on its own choice for those concepts, which a reviewer must then check. Neither is free, and the choice should be made deliberately, per run, rather than by default.
 

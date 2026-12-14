@@ -10,12 +10,12 @@ A translated string is not finished when it is correct in the catalog. It still 
 
 O'Donnell (1994) separated two ideas that software of her time often confused: a code set is how a program represents characters internally, and a font is how it shows them. A glyph is a character's shape in a particular font. The FontLab writing guide sharpens the distinction into four units, and most rendering bugs come from treating one as another:
 
-| Unit | What it is | What depends on it |
-|---|---|---|
-| Code point | A numbered position in Unicode | Storage, encoding, comparison after normalization |
-| Grapheme cluster | What a reader perceives as one character; may be several code points | Cursor movement, selection, deletion, truncation |
-| Glyph | A shape in a font, chosen and positioned by the shaper | Display, width, line height |
-| Shaping cluster | The group of source characters that maps to a group of glyphs | Hit testing, caret placement inside ligatures |
+| Unit             | What it is                                                           | What depends on it                                |
+| ---------------- | -------------------------------------------------------------------- | ------------------------------------------------- |
+| Code point       | A numbered position in Unicode                                       | Storage, encoding, comparison after normalization |
+| Grapheme cluster | What a reader perceives as one character; may be several code points | Cursor movement, selection, deletion, truncation  |
+| Glyph            | A shape in a font, chosen and positioned by the shaper               | Display, width, line height                       |
+| Shaping cluster  | The group of source characters that maps to a group of glyphs        | Hit testing, caret placement inside ligatures     |
 
 The guide adds that a shaping cluster need not coincide with a grapheme cluster, so cursor movement, selection and deletion have to be checked separately. Dr International (2002) gives the ratios that make this concrete: simple Latin text maps one character to one glyph, a ligature maps several characters to one glyph, and Indic scripts map several characters to several glyphs in a different order, with no alignment inside the cluster. It mentions Hindi, where four characters can become one glyph, and Tamil, where two characters can become three.
 
@@ -26,8 +26,8 @@ Dr International calls a script complex when its characters are not laid out in 
 The book describes the Windows engine of its time, Uniscribe, as a pipeline that is still the shape of every modern text engine: divide the text into items of one script and direction, shape each item into clusters and glyphs, place the glyphs, then draw them. The application keeps the text in logical order and never changes its stored characters as a result of layout. In Qt the research corpus names HarfBuzz as the shaping engine, and Thai line breaking in Qt 6 as handled by an ICU dictionary engine. The application's duty is the same as in 2002, and Dr International states it as three requirements for complex-script output:
 
 1. **Draw whole runs.** Drawing character by character loses the context that shaping and reordering need.
-2. **Measure shaped text.** A shaped string can be shorter or longer than the sum of its characters' widths; ask the text engine for the width of the run.
-3. **Set the direction.** Right-to-left runs need right-to-left reading order and alignment ([208](208-mirroring-and-rtl.md)).
+1. **Measure shaped text.** A shaped string can be shorter or longer than the sum of its characters' widths; ask the text engine for the width of the run.
+1. **Set the direction.** Right-to-left runs need right-to-left reading order and alignment ([208](208-mirroring-and-rtl.md)).
 
 Here is the worked example, from the book's chapter on OpenType. In Devanagari, the consonant Ra (U+0930) followed by the virama (U+094D), which cancels the consonant's inherent vowel, at the start of a syllable is written as a reduced form, the reph, placed above a later letter of the cluster. The font carries a substitution lookup that replaces the two glyphs with one reph glyph; the shaping engine first reorders the characters, then applies the lookup. Suppose a label contains a Hindi word with a reph. A program that measures the label by adding the advance widths of its characters counts a full Ra and a visible virama; the shaped run contains neither, only the reph mark on another letter. The measured box is wrong, the text is misaligned, and a truncation routine that cuts by character count can cut between the Ra and the virama and produce a broken cluster. Measuring the shaped run and truncating at grapheme boundaries avoids both errors.
 
@@ -35,13 +35,13 @@ Here is the worked example, from the book's chapter on OpenType. In Devanagari, 
 
 OpenType, which Microsoft and Adobe first released in 1997 as an extension of TrueType, carries the rules that shaping applies. Dr International lists five layout tables:
 
-| Table | Purpose |
-|---|---|
-| `GSUB` | Glyph substitution: single, alternate, ligature, one-to-many and contextual |
+| Table  | Purpose                                                                                                    |
+| ------ | ---------------------------------------------------------------------------------------------------------- |
+| `GSUB` | Glyph substitution: single, alternate, ligature, one-to-many and contextual                                |
 | `GPOS` | Glyph positioning: single and pair adjustment, cursive attachment, mark attachment, contextual positioning |
-| `GDEF` | Glyph classes: base, ligature, mark |
-| `BASE` | Baseline offsets for lines that mix scripts |
-| `JSTF` | Justification, including white space and kashidas |
+| `GDEF` | Glyph classes: base, ligature, mark                                                                        |
+| `BASE` | Baseline offsets for lines that mix scripts                                                                |
+| `JSTF` | Justification, including white space and kashidas                                                          |
 
 Inside `GSUB` and `GPOS`, data is organized from script to language system to feature to lookup, and scripts, language systems and features are identified by four-character tags. A feature is a named set of rules; some are required for a script to be readable at all, like the reph above, and others are typographic choices a user may switch on. The engine applies them in a fixed order:
 
@@ -65,14 +65,14 @@ Line height is a font decision with a localization symptom. Latin capitals with 
 
 A symptom on screen points to a place to investigate, not to a cause. Combining the symptom lists of the FontLab runtime review and Dr International's world-readiness chapter with the shaping requirements above gives a short diagnostic table:
 
-| On screen | Check first |
-|---|---|
-| `????` in place of letters | The original data and each encoding conversion; a character was lost |
-| Accented junk such as `Ã¤` | The bytes and the encoding used to decode them |
-| Empty boxes | Glyph coverage of the selected font, and fallback |
-| Letters present but unjoined, or marks misplaced | Shaping: whole-run drawing, the font's layout tables, the engine |
-| A clipped accent on a capital | Line height, font metrics and the clipping rectangle |
-| Words broken in the wrong place in Thai or Japanese | Segmentation and line-breaking rules, not the translation |
+| On screen                                           | Check first                                                          |
+| --------------------------------------------------- | -------------------------------------------------------------------- |
+| `????` in place of letters                          | The original data and each encoding conversion; a character was lost |
+| Accented junk such as `Ã¤`                          | The bytes and the encoding used to decode them                       |
+| Empty boxes                                         | Glyph coverage of the selected font, and fallback                    |
+| Letters present but unjoined, or marks misplaced    | Shaping: whole-run drawing, the font's layout tables, the engine     |
+| A clipped accent on a capital                       | Line height, font metrics and the clipping rectangle                 |
+| Words broken in the wrong place in Thai or Japanese | Segmentation and line-breaking rules, not the translation            |
 
 Check the unit, not only the picture. The FontLab guide asks reviewers to test caret movement, selection, Backspace and Delete separately, with a combining mark, a supplementary character and a ligature, because a glyph count is not a character count. A defect in any of these is an engineering defect, and correcting the translation will not fix it.
 

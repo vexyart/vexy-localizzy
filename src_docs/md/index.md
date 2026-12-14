@@ -21,27 +21,33 @@ text.
 
 1. **[Foundations](1-foundations/index.md).** Locales, encodings, formats,
    plurals, scripts, space and cost: the facts every other part assumes.
-2. **[Engineering](2-engineering/index.md).** Preparing code for translation:
+
+1. **[Engineering](2-engineering/index.md).** Preparing code for translation:
    externalized strings, placeholders, the Qt and web toolchains, mirroring,
    rendering and world-readiness tests.
-3. **[Formats](3-formats/index.md).** Qt TS, gettext PO, XLIFF, JSON, Android,
+
+1. **[Formats](3-formats/index.md).** Qt TS, gettext PO, XLIFF, JSON, Android,
    Apple, TMX and TBX; the canonical model, conversion, byte-preserving edits
    and message identity across versions.
-4. **[Terminology](4-terminology/index.md).** Glossaries, the fallback original
+
+1. **[Terminology](4-terminology/index.md).** Glossaries, the fallback original
    term, core and project memories, evidence-based term choice, the house voice
    across languages, word formation and the ledger.
-5. **[Interface](5-interface/index.md).** Translating compact strings: headline
+
+1. **[Interface](5-interface/index.md).** Translating compact strings: headline
    style, no added detail, mnemonics and keys, plurals, placeholders, registers,
    source defects and review in the running application.
-6. **[Machine translation](6-machine-translation/index.md).** From rule-based
+
+1. **[Machine translation](6-machine-translation/index.md).** From rule-based
    systems to language models; context, memory-first pipelines, glossary
    enforcement, the placeholder protocol, routing and cost, quality estimation,
    post-editing and trust.
-7. **[Process](7-process/index.md).** Continuous localization, branches, the
+
+1. **[Process](7-process/index.md).** Continuous localization, branches, the
    quality gate, linguistic quality assurance, pseudo-localization, review tools,
    vendors, content beyond the catalog, release and provenance.
 
-8. **[The toolkit](8-toolkit/index.md).** The reference documentation of the
+1. **[The toolkit](8-toolkit/index.md).** The reference documentation of the
    vexy-localizzy package: commands, memories, upgrades, formats, QA, extraction,
    review and the corpus.
 

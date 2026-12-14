@@ -20,16 +20,16 @@ Microsoft's *Developing International Software* (2002) makes the same argument i
 
 Before you can separate anything, you have to see it. The assumptions hide in plain sight because they are true for the people who wrote the code. Both books give lists; merged and brought up to date, they look like this:
 
-| Assumption in the code | What breaks | Where this book treats it |
-|---|---|---|
-| Messages are string literals in source files | Nothing can be translated without editing code | [203](203-externalizing-strings.md) |
-| Sentences can be built from fragments | Word order, gender and case in the target language | [204](204-placeholders-and-grammar.md) |
-| A character is a byte | Truncation mid-character, corrupted text | [104](../1-foundations/104-characters-and-encodings.md) |
-| Dates, numbers and money have one format | Wrong values read, not just wrong punctuation | [106](../1-foundations/106-numbers-dates-and-units.md) |
-| Text runs left to right | Mirrored layouts, mixed-direction values | [208](208-mirroring-and-rtl.md) |
-| One font covers every script | Empty boxes, wrong shaping | [209](209-rendering-and-opentype.md) |
-| A label fits the space the English label needed | Clipping, overlap, lost information | [109](../1-foundations/109-space-and-growth.md) |
-| Words are separated by spaces | Wrapping, search and word counts in Thai or Japanese | [108](../1-foundations/108-scripts-direction-and-fonts.md) |
+| Assumption in the code                          | What breaks                                          | Where this book treats it                                  |
+| ----------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------------- |
+| Messages are string literals in source files    | Nothing can be translated without editing code       | [203](203-externalizing-strings.md)                        |
+| Sentences can be built from fragments           | Word order, gender and case in the target language   | [204](204-placeholders-and-grammar.md)                     |
+| A character is a byte                           | Truncation mid-character, corrupted text             | [104](../1-foundations/104-characters-and-encodings.md)    |
+| Dates, numbers and money have one format        | Wrong values read, not just wrong punctuation        | [106](../1-foundations/106-numbers-dates-and-units.md)     |
+| Text runs left to right                         | Mirrored layouts, mixed-direction values             | [208](208-mirroring-and-rtl.md)                            |
+| One font covers every script                    | Empty boxes, wrong shaping                           | [209](209-rendering-and-opentype.md)                       |
+| A label fits the space the English label needed | Clipping, overlap, lost information                  | [109](../1-foundations/109-space-and-growth.md)            |
+| Words are separated by spaces                   | Wrapping, search and word counts in Thai or Japanese | [108](../1-foundations/108-scripts-direction-and-fonts.md) |
 
 O'Donnell's shortest formulation of the third row, "Character does not equal byte", was written when the problem was 8-bit code pages and multibyte Asian encodings. Unicode changed the details, not the lesson: a code point is still not a grapheme, and a grapheme is still not a glyph.
 
@@ -37,12 +37,12 @@ O'Donnell's shortest formulation of the third row, "Character does not equal byt
 
 Moving text out of the code is necessary but not sufficient. Dr International's chapter on localizability makes a distinction that most teams learn the hard way: not everything that looks like text is text for translation. The book sorts a program's strings and data into four categories.
 
-| Category | Examples | May a translator change it? |
-|---|---|---|
-| User interface | Menus, dialogs, messages, tooltips, status text | Yes, freely |
-| Adaptation | Default fonts, locale data, folder and account names | Only with engineering knowledge; a wrong value changes behavior |
-| Debug | Trace messages, assertions, developer diagnostics | No; they stay in the developer's language |
-| Functional | Registry and preference keys, command tokens, names of shared objects, strings passed between components | Never; translation breaks the product |
+| Category       | Examples                                                                                                 | May a translator change it?                                     |
+| -------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| User interface | Menus, dialogs, messages, tooltips, status text                                                          | Yes, freely                                                     |
+| Adaptation     | Default fonts, locale data, folder and account names                                                     | Only with engineering knowledge; a wrong value changes behavior |
+| Debug          | Trace messages, assertions, developer diagnostics                                                        | No; they stay in the developer's language                       |
+| Functional     | Registry and preference keys, command tokens, names of shared objects, strings passed between components | Never; translation breaks the product                           |
 
 The failure mode is mixing the categories in one resource file. A translator who cannot see the code cannot tell a menu label from a command token, and the book's examples are memorable: a command string "Open" that became "Ouvrir" and stopped working, the name of a mutex or event shared between two binaries, code that compares an account name against the English "SYSTEM" and fails on a localized operating system. The remedy is structural. Keep the user-interface and adaptation categories in the translatable resources, keep the debug and functional categories somewhere translators never see, and keep the adaptation category as small as possible by asking the platform for values such as folder names instead of storing them.
 

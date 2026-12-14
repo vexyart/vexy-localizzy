@@ -62,12 +62,12 @@ Segments carry one of four states, `initial`, `translated`, `reviewed` and `fina
 
 The sources give XLIFF three different jobs, and the difference is a real disagreement:
 
-| Source | Position |
-|---|---|
-| Research corpus, chapter 5 | XLIFF 2.1 is the best interchange hub; keep a 1.2 path when Qt is involved |
-| Research corpus, chapter 3 | XLIFF is transport to a TMS, never a runtime artifact |
-| FontLab project format notes | The `.ts` file is authoritative; XLIFF is for exchange only |
-| vexy-localizzy | Writes fresh documents as 1.2; preserves and edits existing 1.2, 2.0, 2.1 and 2.2 |
+| Source                       | Position                                                                          |
+| ---------------------------- | --------------------------------------------------------------------------------- |
+| Research corpus, chapter 5   | XLIFF 2.1 is the best interchange hub; keep a 1.2 path when Qt is involved        |
+| Research corpus, chapter 3   | XLIFF is transport to a TMS, never a runtime artifact                             |
+| FontLab project format notes | The `.ts` file is authoritative; XLIFF is for exchange only                       |
+| vexy-localizzy               | Writes fresh documents as 1.2; preserves and edits existing 1.2, 2.0, 2.1 and 2.2 |
 
 The positions agree more than they seem to. All four treat XLIFF as something that crosses a boundary, not as the store of record. They differ on which version to emit, and the deciding factor is the tool on the other side. Qt's own converter is the clearest constraint. The FontLab project's notes and the research both say that `lconvert` writes XLIFF 1.1, and the research adds that Qt Linguist supports only 1.1 and 1.2. A test for this chapter disagrees on the first point: `lconvert` from Qt 5.15.19 and from Qt tools 6.11 both wrote documents declaring `version="1.2"` in the 1.2 namespace. The sources and the test agree on what matters: Qt's tools write no 2.x. The FontLab catalogs therefore reach a CAT tool through the older dialect. A team whose vendor accepts 2.x and whose own tools read it gains the richer model; a team with a Qt tool anywhere in the loop keeps a 1.2 path.
 
@@ -75,12 +75,12 @@ The positions agree more than they seem to. All four treat XLIFF as something th
 
 Each XLIFF version has its own state vocabulary, and neither matches Qt's or gettext's exactly. vexy-localizzy maps the 2.x states onto its catalog states like this:
 
-| XLIFF 2.x | Catalog state | Written back as |
-|---|---|---|
-| `initial` | untranslated | `initial` |
-| `translated` | translated | `translated` |
-| `reviewed` | approved | `final` |
-| `final` | approved | `final` |
+| XLIFF 2.x    | Catalog state | Written back as |
+| ------------ | ------------- | --------------- |
+| `initial`    | untranslated  | `initial`       |
+| `translated` | translated    | `translated`    |
+| `reviewed`   | approved      | `final`         |
+| `final`      | approved      | `final`         |
 
 Two catalog states have no XLIFF 2 counterpart: `needs_review` and `vanished`. The toolkit refuses to write them rather than quietly downgrading them, and it refuses to remove a target without also resetting its approval state. That strictness is deliberate. A round trip that turns "needs review" into "translated" has approved a string that nobody approved.
 
@@ -101,9 +101,9 @@ Before you trust a file returned from a CAT tool, also check what XLIFF 1.1 and 
 The check after import is therefore concrete:
 
 1. The number of messages, contexts and plural forms matches the file you sent.
-2. Every inline code id in each target matches its source.
-3. No state is higher than the state the CAT tool actually assigned.
-4. Length limits and comments are restored from your own copy, not from the returned XLIFF.
+1. Every inline code id in each target matches its source.
+1. No state is higher than the state the CAT tool actually assigned.
+1. Length limits and comments are restored from your own copy, not from the returned XLIFF.
 
 vexy-localizzy's XLIFF adapter was checked against the two XLIFF catalogs the FontLab localization project consumes, 981 messages in 92 file sections: both round-trip byte for byte through canonical JSON, and fresh and edited output validates against the official OASIS 1.2, 2.0 and 2.2 core schemas. Validation against the schema is cheap and catches the structural half of these failures. The semantic half, a state that claims more review than happened, needs the explicit refusals described above.
 

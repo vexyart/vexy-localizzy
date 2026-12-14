@@ -19,11 +19,11 @@ Git as the source of truth has one consequence that teams sometimes resist: ever
 Research/05 describes the arrangement most continuous projects converge on:
 
 1. Developers work on feature branches and merge to `main`.
-2. A merge to `main` uploads new source strings to the translation side.
-3. Translations come back on one long-lived branch, named for the tool (`l10n_crowdin`, `lokalise-sync`, `weblate-translations` in the examples it cites).
-4. A bot opens or updates a single pull request from that branch into `main`, which is squash-merged.
-5. Bot commits carry a skip marker such as `[ci skip]` so that they do not trigger the pipeline that produced them.
-6. The sync runs every 6 to 24 hours, with an immediate sync when a webhook reports a file as fully translated.
+1. A merge to `main` uploads new source strings to the translation side.
+1. Translations come back on one long-lived branch, named for the tool (`l10n_crowdin`, `lokalise-sync`, `weblate-translations` in the examples it cites).
+1. A bot opens or updates a single pull request from that branch into `main`, which is squash-merged.
+1. Bot commits carry a skip marker such as `[ci skip]` so that they do not trigger the pipeline that produced them.
+1. The sync runs every 6 to 24 hours, with an immediate sync when a webhook reports a file as fully translated.
 
 The same source suggests a threshold for outgrowing this pattern: if more than about ten percent of pull requests need conflict resolution, move to a per-feature-branch model, where each feature's strings travel with the feature. The toolkit design uses the single-branch form, with one dedicated localization branch and one squash-merged pull request.
 
@@ -49,12 +49,12 @@ In September 2026 the FontLab catalogs existed in two places. The approved catal
 
 The first step was a report, not a merge. A small script compared the approved catalog with the application's catalog, pairing messages by the same identity the upgrade uses (context, source and disambiguating comment) and sorting every difference into four sections:
 
-| Section | German count | Meaning |
-|---|---|---|
-| New, untranslated | 0 | Only in the application's catalog, with no target |
-| New, translated | 73 | Only in the application's catalog, translated there |
-| Changed | 2 | Same message in both, different target |
-| Removed | 63 | Only in the approved catalog |
+| Section           | German count | Meaning                                             |
+| ----------------- | ------------ | --------------------------------------------------- |
+| New, untranslated | 0            | Only in the application's catalog, with no target   |
+| New, translated   | 73           | Only in the application's catalog, translated there |
+| Changed           | 2            | Same message in both, different target              |
+| Removed           | 63           | Only in the approved catalog                        |
 
 The approved catalog had 10,474 messages; the application's had 10,484. The 73 new translated messages were the ones to review, because nobody on the localization side had read them. The founder's update of 29 September 2026 listed 35 corrections across the four languages, each stated as the current target and the target it should have.
 

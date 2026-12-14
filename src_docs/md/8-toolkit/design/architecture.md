@@ -1,6 +1,7 @@
 ---
 this_file: src_docs/md/8-toolkit/design/architecture.md
 ---
+
 # Toolkit architecture
 
 The toolkit takes a Qt application from English-only source to a reviewed,
@@ -12,11 +13,11 @@ all of it.
 
 ## Three layers
 
-| Layer | Owns | Never does |
-|---|---|---|
-| [abersetz](https://code.twardoch.com/abersetz/) | Text in, text out: engines, providers, chunking, vocabulary hints | Parse a catalog |
-| vexy-localizzy | Catalogs, memories, upgrades, QA, review, Qt tooling | Choose your words for you |
-| Your project | `localizzy.toml`, memories, style guidance, the reviewed catalogs | |
+| Layer                                           | Owns                                                              | Never does                |
+| ----------------------------------------------- | ----------------------------------------------------------------- | ------------------------- |
+| [abersetz](https://code.twardoch.com/abersetz/) | Text in, text out: engines, providers, chunking, vocabulary hints | Parse a catalog           |
+| vexy-localizzy                                  | Catalogs, memories, upgrades, QA, review, Qt tooling              | Choose your words for you |
+| Your project                                    | `localizzy.toml`, memories, style guidance, the reviewed catalogs |                           |
 
 The toolkit calls the engine through its Python API and hands it bounded
 batches; the engine never sees a file. Credentials, endpoints, models and
@@ -69,18 +70,18 @@ approved.
 A `Catalog` carries a source language, an optional target language, its
 units, its origin format and the retained original document. A `Unit` carries:
 
-| Field | Holds |
-|---|---|
-| `key` | A stable identifier derived from context and source |
-| `context`, `disambiguation` | Qt's context and comment, PO's `msgctxt`, and their equivalents |
-| `source`, `source_plural` | The source text and, where the format has one, its plural |
-| `target` | The translation of a scalar message |
-| `plural` | Native forms, indexed positionally (Qt, gettext) or by CLDR category, an ICU string where one was parsed, and length variants per form |
-| `variants` | Qt length variants of a scalar message |
-| `placeholders` | Detected tokens with their style: Qt, printf, brace, ICU, i18next, markup |
-| `notes`, `locations`, `max_length` | Comments, source references, a length budget |
-| `state` | One of the five states above |
-| `source_hash`, `record_id` | Identity used by caches and corpus records |
+| Field                              | Holds                                                                                                                                  |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `key`                              | A stable identifier derived from context and source                                                                                    |
+| `context`, `disambiguation`        | Qt's context and comment, PO's `msgctxt`, and their equivalents                                                                        |
+| `source`, `source_plural`          | The source text and, where the format has one, its plural                                                                              |
+| `target`                           | The translation of a scalar message                                                                                                    |
+| `plural`                           | Native forms, indexed positionally (Qt, gettext) or by CLDR category, an ICU string where one was parsed, and length variants per form |
+| `variants`                         | Qt length variants of a scalar message                                                                                                 |
+| `placeholders`                     | Detected tokens with their style: Qt, printf, brace, ICU, i18next, markup                                                              |
+| `notes`, `locations`, `max_length` | Comments, source references, a length budget                                                                                           |
+| `state`                            | One of the five states above                                                                                                           |
+| `source_hash`, `record_id`         | Identity used by caches and corpus records                                                                                             |
 
 Plural forms stay in the convention of their format. Qt numerus forms are
 positional and their count is Qt's, which is not always CLDR's; a converter

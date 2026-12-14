@@ -44,11 +44,11 @@ Multidimensional Quality Metrics provides the vocabulary judges and human review
 
 The typology is shared. The weights are not.
 
-| Scheme | Critical | Major | Minor | Decision rule |
-|---|---|---|---|---|
-| LISA QA model (as described by Jiménez-Crespo 2024) | 10 | 5 | 1 | project threshold on combined points; above it the text is judged unpublishable |
-| FontLab house specification | 100 | 10 | 1 | ship with no critical open and every major fixed or accepted by name; a count of minors is a planning figure, not a gate |
-| Lokalise translation scoring (as reported in the research corpus) | deducts 75 | deducts 15 | deducts 1 | score from 0 to 100; 80 or above approves automatically, below 80 goes to a human |
+| Scheme                                                            | Critical   | Major      | Minor     | Decision rule                                                                                                            |
+| ----------------------------------------------------------------- | ---------- | ---------- | --------- | ------------------------------------------------------------------------------------------------------------------------ |
+| LISA QA model (as described by Jiménez-Crespo 2024)               | 10         | 5          | 1         | project threshold on combined points; above it the text is judged unpublishable                                          |
+| FontLab house specification                                       | 100        | 10         | 1         | ship with no critical open and every major fixed or accepted by name; a count of minors is a planning figure, not a gate |
+| Lokalise translation scoring (as reported in the research corpus) | deducts 75 | deducts 15 | deducts 1 | score from 0 to 100; 80 or above approves automatically, below 80 goes to a human                                        |
 
 A worked example shows how far apart they land. Take a batch of twenty strings with one wrong term (major) and two misplaced spaces (minor). The Lokalise-style score is 100 minus 15 minus 2, which is 83, and the batch approves itself. Under the FontLab rule the batch cannot ship until someone fixes the term or records by name why it may stay. Under the LISA model it depends entirely on the threshold the project set. The same errors produce three decisions, and none of the three numbers says which string holds the wrong term. A score summarizes; it does not locate.
 

@@ -27,15 +27,15 @@ The bugs it exposes, in Dr International's list, fall into a handful of kinds:
 
 Pseudo-localization is not one transformation but several, and each targets a different failure. The table combines Dr International's features with the stress vectors in research/04 and the modes in the toolkit design.
 
-| Transformation | Example | What it reveals |
-|---|---|---|
-| Character replacement | *Settings* becomes *Šëţţīñğš* | Hard-coded text stays plain; encoding faults show as boxes or junk |
-| Length extension | Pad by a set ratio | Truncation, overflow, fixed-width controls |
-| Delimiters | Wrap each string in brackets | Where strings start and end; runtime assembly |
-| Dialog stretching | Widen dialog templates | Hard-coded dialog sizes |
-| Mnemonic and shortcut replacement | Swap hot-key letters | Code that depends on a particular letter |
-| Pseudo-mirroring | Flip layout direction only | Interfaces that cannot be mirrored |
-| Graphic and audio markers | Overlay the file name on an image | Media outside the localization scope |
+| Transformation                    | Example                           | What it reveals                                                    |
+| --------------------------------- | --------------------------------- | ------------------------------------------------------------------ |
+| Character replacement             | *Settings* becomes *Šëţţīñğš*     | Hard-coded text stays plain; encoding faults show as boxes or junk |
+| Length extension                  | Pad by a set ratio                | Truncation, overflow, fixed-width controls                         |
+| Delimiters                        | Wrap each string in brackets      | Where strings start and end; runtime assembly                      |
+| Dialog stretching                 | Widen dialog templates            | Hard-coded dialog sizes                                            |
+| Mnemonic and shortcut replacement | Swap hot-key letters              | Code that depends on a particular letter                           |
+| Pseudo-mirroring                  | Flip layout direction only        | Interfaces that cannot be mirrored                                 |
+| Graphic and audio markers         | Overlay the file name on an image | Media outside the localization scope                               |
 
 The expansion ratio is where sources give numbers. Research/04 recommends lengthening strings by thirty to fifty percent and cites Microsoft guidance of about forty percent for English source text; the toolkit design defaults to forty percent. Part 1 discusses real expansion rates in [109. Space and growth](../1-foundations/109-space-and-growth.md). For a pseudo-locale, the exact figure matters less than applying it uniformly, so that a failure points to the layout rather than to one translator's verbosity.
 

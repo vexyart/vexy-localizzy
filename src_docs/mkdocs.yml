@@ -6,12 +6,9 @@ site_author: Vexy
 repo_url: https://github.com/vexyart/vexy-localizzy
 repo_name: GitHub
 edit_uri: edit/main/src_docs/md/
-
 docs_dir: md
 site_dir: ../docs
-
 use_directory_urls: true
-
 theme:
   name: fly-january-remote
   custom_dir: overrides
@@ -40,7 +37,6 @@ theme:
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
-
 markdown_extensions:
   - abbr
   - admonition
@@ -87,7 +83,6 @@ markdown_extensions:
       clickable_checkbox: false
   - pymdownx.tilde
   - material.extensions.code_download
-
 plugins:
   - fly
   - meta
@@ -103,10 +98,8 @@ plugins:
       pattern: '^\d+-'
   - awesome-nav:
       filename: nav.yml
-
 hooks:
   - print_guide.py
-
 extra:
   fly:
     chrome: none

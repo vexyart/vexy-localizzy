@@ -1,6 +1,7 @@
 ---
 this_file: src_docs/md/8-toolkit/memories.md
 ---
+
 # Translating with memories
 
 `localizzy translate` fills a catalog from what is already known before it asks
@@ -8,9 +9,9 @@ a model. Each eligible message is decided in this order:
 
 1. **kept**: the catalog is already in the target language and the message has
    a complete translation that passes QA;
-2. **memory**: a direct-memory or glossary hit that passes the QA gate;
-3. **engine**: a validated, cached model batch;
-4. **pending**: no engine was configured, or no model returned a valid result.
+1. **memory**: a direct-memory or glossary hit that passes the QA gate;
+1. **engine**: a validated, cached model batch;
+1. **pending**: no engine was configured, or no model returned a valid result.
 
 ```sh
 localizzy translate app_de.ts --target de --out app_de.new.ts \
@@ -41,11 +42,11 @@ Sources match verbatim. Only Unicode NFC and CRLF-to-LF normalization apply, so
 case, spacing, punctuation, `&` accelerators and placeholders all count. Among
 the TUs with the same source, the match classes are:
 
-| Class | Condition | Written as (default) |
-|---|---|---|
-| `id` | `x-message-id` equals the message's TS `id` | finished |
-| `context` | same context and comment | finished |
-| `source` | every context gives the same target | unfinished |
+| Class     | Condition                                   | Written as (default) |
+| --------- | ------------------------------------------- | -------------------- |
+| `id`      | `x-message-id` equals the message's TS `id` | finished             |
+| `context` | same context and comment                    | finished             |
+| `source`  | every context gives the same target         | unfinished           |
 
 Targets that disagree give no hit and a `MEMORY-CONFLICT` finding. A numerus
 message needs TUs for exactly forms `0` to `n-1`, where `n` is the target
@@ -99,13 +100,13 @@ Before a memory hit is used, every form goes through `qa.check_text` with the
 placeholder policy of the catalog's format (`qa.formats.format_policy`). The
 same policy validates kept targets and engine batches.
 
-| Format | Placeholder check |
-|---|---|
-| TS, native JSON | Qt `%1`, `%L1`, `%n` |
-| PO | per entry, from its flags: `c-format` uses `msgfmt --check-format`, `python-brace-format` compares `{name}` fields, `qt-format` is Qt. An unflagged entry gets no placeholder check, as with `msgfmt`. |
-| i18next | `{{name}}` |
-| Android | Java/C printf through `msgfmt`, for strings that contain a conversion such as `%1$s` or `%d` |
-| XLIFF, TMX | the style detected in each unit's own source |
+| Format          | Placeholder check                                                                                                                                                                                      |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| TS, native JSON | Qt `%1`, `%L1`, `%n`                                                                                                                                                                                   |
+| PO              | per entry, from its flags: `c-format` uses `msgfmt --check-format`, `python-brace-format` compares `{name}` fields, `qt-format` is Qt. An unflagged entry gets no placeholder check, as with `msgfmt`. |
+| i18next         | `{{name}}`                                                                                                                                                                                             |
+| Android         | Java/C printf through `msgfmt`, for strings that contain a conversion such as `%1$s` or `%d`                                                                                                           |
+| XLIFF, TMX      | the style detected in each unit's own source                                                                                                                                                           |
 
 A major or critical finding, such as a missing `%1`, a
 changed tag or a lost accelerator, drops the hit and records
@@ -181,12 +182,12 @@ repeated run is served from the cache. Models are tried in order. See
 
 ## Exit codes
 
-| Code | Meaning |
-|---|---|
-| 0 | Every eligible message has a translation or candidate, and the report says `ready`. |
-| 1 | Not ready: some messages are still pending (for example after `--memory-only`), or an existing translation or engine result failed QA and needs review. |
-| 2 | Usage or configuration error: no `--endpoint` without `--memory-only`, a missing `--out`, an unknown match class, an unmatched memory language. |
-| 3 | The `translation` extra is not installed. |
+| Code | Meaning                                                                                                                                                 |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0    | Every eligible message has a translation or candidate, and the report says `ready`.                                                                     |
+| 1    | Not ready: some messages are still pending (for example after `--memory-only`), or an existing translation or engine result failed QA and needs review. |
+| 2    | Usage or configuration error: no `--endpoint` without `--memory-only`, a missing `--out`, an unknown match class, an unmatched memory language.         |
+| 3    | The `translation` extra is not installed.                                                                                                               |
 
 List flags take comma-separated values, for example `--direct-memory a.tmx,b.tmx`.
 Repeating a flag keeps only its last value.

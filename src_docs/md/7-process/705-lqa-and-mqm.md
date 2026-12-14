@@ -20,16 +20,16 @@ Before counting errors, record what the language is supposed to have. Jiménez-C
 
 The error typology in wide use is MQM, the Multidimensional Quality Metrics framework. Jiménez-Crespo describes how it merged with the TAUS Dynamic Quality Framework and lists its core issue types. The FontLab guide builds its house categories on the same core and gives each an example from its own catalog.
 
-| Family | What it covers | A FontLab example |
-|---|---|---|
-| Accuracy | Omission, addition, mistranslation, untranslated text | Invented specificity: *anchor cloud* for *cloud* |
-| Terminology | Wrong term, inconsistent term, one concept two ways | A term that contradicts the core memory |
-| Linguistic conventions | Grammar, spelling, punctuation, register | Wrong case after a placeholder |
-| Locale conventions | Numbers, dates, quotation marks, key names, units | A key name that is not the local one |
-| Style | Correct but reads as a translation | Headline style not applied |
-| Compliance | Platform and variety rules | A platform command that does not match the localized system |
-| Design and markup | Placeholders, tags, clipping, mnemonics | A duplicate mnemonic |
-| Audience | Suitability for the reader | A native word where professionals expect the loan |
+| Family                 | What it covers                                        | A FontLab example                                           |
+| ---------------------- | ----------------------------------------------------- | ----------------------------------------------------------- |
+| Accuracy               | Omission, addition, mistranslation, untranslated text | Invented specificity: *anchor cloud* for *cloud*            |
+| Terminology            | Wrong term, inconsistent term, one concept two ways   | A term that contradicts the core memory                     |
+| Linguistic conventions | Grammar, spelling, punctuation, register              | Wrong case after a placeholder                              |
+| Locale conventions     | Numbers, dates, quotation marks, key names, units     | A key name that is not the local one                        |
+| Style                  | Correct but reads as a translation                    | Headline style not applied                                  |
+| Compliance             | Platform and variety rules                            | A platform command that does not match the localized system |
+| Design and markup      | Placeholders, tags, clipping, mnemonics               | A duplicate mnemonic                                        |
+| Audience               | Suitability for the reader                            | A native word where professionals expect the loan           |
 
 Two entries need comment. MQM calls the last family *audience appropriateness*; Jiménez-Crespo notes that an earlier MQM draft called it *verity*, covering cases where a text is fluent and accurate yet wrong for the market, such as a support contact that does not exist in the target country. *Compliance* is not in the MQM core. Jiménez-Crespo reports it as a video-game customization for errors against platform guidelines, and the FontLab guide borrows it for mismatched operating-system commands and mixed dialects.
 
@@ -39,11 +39,11 @@ The FontLab table also settles a question that causes arguments in every review:
 
 A finding needs a severity as well as a family. Sources agree on the idea and disagree on the numbers.
 
-| Scheme | Critical | Major | Minor | Null | How the result is used |
-|---|---|---|---|---|---|
-| LISA QA model, as described by Jiménez-Crespo | 10 | 5 | 1 | none | Above a set threshold, the text is unpublishable |
-| MQM defaults, as described by Jiménez-Crespo | 100 | 10 | 1 | 0 | Weighted error total against a threshold |
-| FontLab house scale | 100 | 10 | 1 | 0 | No open criticals; every major fixed or accepted by name |
+| Scheme                                                   | Critical | Major    | Minor   | Null | How the result is used                                      |
+| -------------------------------------------------------- | -------- | -------- | ------- | ---- | ----------------------------------------------------------- |
+| LISA QA model, as described by Jiménez-Crespo            | 10       | 5        | 1       | none | Above a set threshold, the text is unpublishable            |
+| MQM defaults, as described by Jiménez-Crespo             | 100      | 10       | 1       | 0    | Weighted error total against a threshold                    |
+| FontLab house scale                                      | 100      | 10       | 1       | 0    | No open criticals; every major fixed or accepted by name    |
 | Lokalise translation scoring, as reported in research/04 | minus 75 | minus 15 | minus 1 | none | Score of 0 to 100; 80 or more may be approved automatically |
 
 The *null* severity records a change that is not an error, typically a synonym a reviewer prefers. It keeps preferential edits in the ledger without counting them against the translator. Jiménez-Crespo adds that, according to Lommel, weights have not been widely implemented in practice, which matches the FontLab rule of treating minor counts as a planning figure rather than a gate.
@@ -79,9 +79,9 @@ The same guide is cautious about back-translation. Translating the target back i
 The release rule then follows from the severity scale:
 
 1. No critical finding is open.
-2. Every major finding is fixed or accepted by a named person.
-3. Minor findings are counted for planning, not for release.
-4. Each pass has its own sign-off, and the linguistic sign-off names its reviewer.
+1. Every major finding is fixed or accepted by a named person.
+1. Minor findings are counted for planning, not for release.
+1. Each pass has its own sign-off, and the linguistic sign-off names its reviewer.
 
 The FontLab guide adds one more distinction that keeps sign-off honest: accepting a known issue for a release does not mean it was fixed, and the ledger should keep release disposition separate from repair status. Chapter [707](707-review-tools-and-people.md) turns to the people who give these sign-offs and the tools they use.
 

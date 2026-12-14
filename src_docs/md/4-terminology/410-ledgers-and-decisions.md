@@ -32,13 +32,13 @@ The German review of September 2026 wrote its ledgers as JSON files, one per are
 
 Every field has a job:
 
-| Field | Job |
-|---|---|
-| `id`, `context`, `source`, `comment` | Identify the message, so the entry still resolves after the catalog is regenerated |
-| `before` | The exact prior target; applying the change fails if the catalog no longer contains it |
-| `after` | The exact new target |
-| `why` | The reason, with its evidence: an issue number, a source function, an attestation |
-| file-level `scope` and `inputs` | What was reviewed and from which inputs, so the review can be reproduced |
+| Field                                | Job                                                                                    |
+| ------------------------------------ | -------------------------------------------------------------------------------------- |
+| `id`, `context`, `source`, `comment` | Identify the message, so the entry still resolves after the catalog is regenerated     |
+| `before`                             | The exact prior target; applying the change fails if the catalog no longer contains it |
+| `after`                              | The exact new target                                                                   |
+| `why`                                | The reason, with its evidence: an issue number, a source function, an attestation      |
+| file-level `scope` and `inputs`      | What was reviewed and from which inputs, so the review can be reproduced               |
 
 The `before` field is a guard as well as a record. The corrections of the founder's update of 29 September 2026 were applied to the catalogs with exact prior-target checks: a change applies only if the string still says what the reviewer saw. If someone else has changed it in the meantime, the change stops rather than overwriting their work.
 
@@ -48,12 +48,12 @@ Two practical notes from the same data. The German ledgers name the reason field
 
 A string can change several times, and each change can be right in its own moment. The ledgers keep the chain. The German label *Descender to UPM* in the paste preferences shows how:
 
-| Step | Translation | Recorded reason |
-|---|---|---|
-| Original catalog | *Unterlänge bis UPM* | |
-| German consistency review | *Geviert ab Unterlänge* | The code sets the target height to one em measured from the descender, which is not the coordinate range from descender to UPM; the ledger names the two functions it read |
-| Founder's review | *Unterlänge bis Gevierthöhe* | The founder: the label names a distance from one line to the other |
-| Build pulled for the 29 September update | message retired; new source *UPM height from descender* translated as *Gevierthöhe ab Unterlänge* | The English source itself was reworded in the product |
+| Step                                     | Translation                                                                                       | Recorded reason                                                                                                                                                            |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Original catalog                         | *Unterlänge bis UPM*                                                                              |                                                                                                                                                                            |
+| German consistency review                | *Geviert ab Unterlänge*                                                                           | The code sets the target height to one em measured from the descender, which is not the coordinate range from descender to UPM; the ledger names the two functions it read |
+| Founder's review                         | *Unterlänge bis Gevierthöhe*                                                                      | The founder: the label names a distance from one line to the other                                                                                                         |
+| Build pulled for the 29 September update | message retired; new source *UPM height from descender* translated as *Gevierthöhe ab Unterlänge* | The English source itself was reworded in the product                                                                                                                      |
 
 Read without the ledgers, the final German looks like a reversal of the founder's decision. Read with them, it is the consequence of a new English source: the message that the founder's rule applied to no longer exists, and the retired catalog keeps it. The FontLab principles describe this property: provenance follows the chain of ledgers by content, so a decision that returns a string to an earlier form is still traceable.
 
@@ -91,19 +91,19 @@ A large terminology change is applied by a program, and that program is part of 
 Three properties make such a program safe to run again:
 
 1. **Idempotence.** Running the rules on their own output changes nothing.
-2. **Guards.** Every change checks the exact prior text and refuses to apply otherwise.
-3. **A ledger as output.** The program writes what it changed, so the review reads the ledger rather than diffing the catalog by eye.
+1. **Guards.** Every change checks the exact prior text and refuses to apply otherwise.
+1. **A ledger as output.** The program writes what it changed, so the review reads the ledger rather than diffing the catalog by eye.
 
 ## A worked example: making a decision stick
 
 A reviewer changes Polish *pchnięcie* to *holowanie* for *Nudge*. To make it stick:
 
 1. **Core memory.** Update the unit: target *holowanie*, status approved, note naming the issue and the previous form.
-2. **Catalog and help.** Apply the change by message with prior-text guards, including derived forms such as *superholowanie* for Power Nudge.
-3. **Ledger.** Write every changed string with context, source, before and after, under the issue.
-4. **Guide.** Update the language guide's list of decisions, and search its prose for the old word.
-5. **Project memory.** Rebuild it from the corrected catalog.
-6. **Scan.** Search catalog, help and memories for *pchnięcie*, the variant *popychanie* that one tooltip used, and their inflected forms, and confirm that nothing but the retired catalog and the ledger's `before` fields still contains it.
+1. **Catalog and help.** Apply the change by message with prior-text guards, including derived forms such as *superholowanie* for Power Nudge.
+1. **Ledger.** Write every changed string with context, source, before and after, under the issue.
+1. **Guide.** Update the language guide's list of decisions, and search its prose for the old word.
+1. **Project memory.** Rebuild it from the corrected catalog.
+1. **Scan.** Search catalog, help and memories for *pchnięcie*, the variant *popychanie* that one tooltip used, and their inflected forms, and confirm that nothing but the retired catalog and the ledger's `before` fields still contains it.
 
 The next time a catalog is upgraded, the project memory supplies the new strings, the core memory supplies the term to the engine for anything new, and the old word has no way back in.
 

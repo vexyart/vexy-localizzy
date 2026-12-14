@@ -1,6 +1,7 @@
 ---
 this_file: README.md
 ---
+
 # Localizzy
 
 **Documentation:** https://vexy.dev/vexy-localizzy/
@@ -48,16 +49,16 @@ Requires Python 3.12 or later.
 uv tool install 'vexy-localizzy[translation,sources]'
 ```
 
-| Extra | Adds | Needed for |
-|---|---|---|
-| `translation` | abersetz, openai | `translate` and `upgrade` with an engine |
-| `sources` | Fluent, Java/Mozilla properties, OpenStep plists, CLDR population data | `tm extract` on those formats, `tm oss2tmx`, `tm norm` |
-| `review` | FastAPI, uvicorn | `review` |
-| `clang` | libclang | `qt scan --engine clang` |
-| `pofilter` | Translate Toolkit | `qa --layers pofilter` |
-| `llm` | openai, filelock | experimental classifiers and distillers |
-| `embeddings` | numpy, uubed | experimental embedding cache and retrieval |
-| `clustering` | numpy, scikit-learn | experimental clustering |
+| Extra         | Adds                                                                   | Needed for                                             |
+| ------------- | ---------------------------------------------------------------------- | ------------------------------------------------------ |
+| `translation` | abersetz, openai                                                       | `translate` and `upgrade` with an engine               |
+| `sources`     | Fluent, Java/Mozilla properties, OpenStep plists, CLDR population data | `tm extract` on those formats, `tm oss2tmx`, `tm norm` |
+| `review`      | FastAPI, uvicorn                                                       | `review`                                               |
+| `clang`       | libclang                                                               | `qt scan --engine clang`                               |
+| `pofilter`    | Translate Toolkit                                                      | `qa --layers pofilter`                                 |
+| `llm`         | openai, filelock                                                       | experimental classifiers and distillers                |
+| `embeddings`  | numpy, uubed                                                           | experimental embedding cache and retrieval             |
+| `clustering`  | numpy, scikit-learn                                                    | experimental clustering                                |
 
 Development: `uv sync --group dev --extra translation --extra sources --extra review`,
 then `./test.sh` (it also needs `npm --prefix review ci` and `npm --prefix icu ci`).
@@ -91,8 +92,7 @@ stay intact:
 localizzy pseudo app_de.ts app_xx.ts
 ```
 
-Check a catalog. The deterministic checks always run; `--layers
-pofilter,qe,judge` adds the optional ones:
+Check a catalog. The deterministic checks always run; `--layers pofilter,qe,judge` adds the optional ones:
 
 ```sh
 localizzy qa app_de.ts --plural-forms auto --format sarif --out qa.sarif
@@ -206,8 +206,7 @@ See [source corrections](src_docs/md/8-toolkit/formats.md#english-source-correct
 for conflict handling and the plural limitation.
 
 `localizzy inventory ROOT OUT` lists every TMX and TS file. The other `tm` commands (`extract`,
-`po2tmx`, `lproj2tmx`, `adobe2tmx`, `oss2tmx`, `norm`, `glossary_json`), `editorial
-review|apply`, `diff`, `shard`, `translate_json`, `qt extract|release|applang` and
+`po2tmx`, `lproj2tmx`, `adobe2tmx`, `oss2tmx`, `norm`, `glossary_json`), `editorial review|apply`, `diff`, `shard`, `translate_json`, `qt extract|release|applang` and
 `project translate|build_ui` are in the [CLI reference](src_docs/md/8-toolkit/cli.md).
 
 ## Memories
@@ -238,20 +237,20 @@ message. See [memories](src_docs/md/8-toolkit/memories.md).
 
 ## Python API
 
-| Task | Entry point |
-|---|---|
-| Translate a catalog | `vexy_localizzy.translate.translate_file` |
-| Upgrade a TS catalog | `vexy_localizzy.upgrade.upgrade`, `upgrade_ts` |
-| Correct English sources | `vexy_localizzy.sourcefix.prepare`, `apply` |
-| Read memories | `vexy_localizzy.memory` (`DirectMemory`, `Glossary`) |
-| Load, edit, write catalogs | `vexy_localizzy.formats`, `vexy_localizzy.conversion` |
-| Check text and catalogs | `vexy_localizzy.qa` |
-| Scan Qt sources | `vexy_localizzy.qt.scan.run` |
-| Pseudo-localize | `vexy_localizzy.pseudo.pseudo_catalog` |
-| Project configuration | `vexy_localizzy.project.load_config` |
-| Review and apply corrections | `vexy_localizzy.editorial` |
-| Extract TMX pairs | `vexy_localizzy.extract.single.extract` |
-| Voting corpus | `vexy_localizzy.corpus.store.Corpus` |
+| Task                         | Entry point                                           |
+| ---------------------------- | ----------------------------------------------------- |
+| Translate a catalog          | `vexy_localizzy.translate.translate_file`             |
+| Upgrade a TS catalog         | `vexy_localizzy.upgrade.upgrade`, `upgrade_ts`        |
+| Correct English sources      | `vexy_localizzy.sourcefix.prepare`, `apply`           |
+| Read memories                | `vexy_localizzy.memory` (`DirectMemory`, `Glossary`)  |
+| Load, edit, write catalogs   | `vexy_localizzy.formats`, `vexy_localizzy.conversion` |
+| Check text and catalogs      | `vexy_localizzy.qa`                                   |
+| Scan Qt sources              | `vexy_localizzy.qt.scan.run`                          |
+| Pseudo-localize              | `vexy_localizzy.pseudo.pseudo_catalog`                |
+| Project configuration        | `vexy_localizzy.project.load_config`                  |
+| Review and apply corrections | `vexy_localizzy.editorial`                            |
+| Extract TMX pairs            | `vexy_localizzy.extract.single.extract`               |
+| Voting corpus                | `vexy_localizzy.corpus.store.Corpus`                  |
 
 ## Documentation
 

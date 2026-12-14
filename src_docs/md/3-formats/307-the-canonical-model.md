@@ -33,16 +33,16 @@ class Unit(Record):
 
 Each field exists because at least one format carries it and at least one other format drops it:
 
-| Field | Carried by | Lost in |
-|---|---|---|
-| `context` | TS context, PO `msgctxt`, TMX property | flat JSON keyed by source |
-| `disambiguation` | TS `<comment>` | most formats, unless folded into context |
-| `notes` | TS extra comment, PO `#.`, XLIFF `<note>` | JSON, Android |
-| `plural` | TS numerus, PO `msgstr[n]`, Android and i18next categories | any format that holds one string per key |
-| `placeholders` | inline codes in XLIFF, `<xliff:g>` in Android | plain text formats, where only syntax marks them |
-| `max_length` | XLIFF, as a custom attribute that CAT tools may strip | PO, i18next JSON |
-| `state` | TS type, PO fuzzy, XLIFF state | Android, JSON |
-| `variants` | TS `<lengthvariant>` | PO, which keeps only the first |
+| Field            | Carried by                                                 | Lost in                                          |
+| ---------------- | ---------------------------------------------------------- | ------------------------------------------------ |
+| `context`        | TS context, PO `msgctxt`, TMX property                     | flat JSON keyed by source                        |
+| `disambiguation` | TS `<comment>`                                             | most formats, unless folded into context         |
+| `notes`          | TS extra comment, PO `#.`, XLIFF `<note>`                  | JSON, Android                                    |
+| `plural`         | TS numerus, PO `msgstr[n]`, Android and i18next categories | any format that holds one string per key         |
+| `placeholders`   | inline codes in XLIFF, `<xliff:g>` in Android              | plain text formats, where only syntax marks them |
+| `max_length`     | XLIFF, as a custom attribute that CAT tools may strip      | PO, i18next JSON                                 |
+| `state`          | TS type, PO fuzzy, XLIFF state                             | Android, JSON                                    |
+| `variants`       | TS `<lengthvariant>`                                       | PO, which keeps only the first                   |
 
 Placeholders deserve their own field even though every format stores them inside the text. The specification's reason is practical: when the placeholder inventory is parsed once, on the way in, the placeholder protocol for machine translation and the quality checks can compare inventories instead of running a regular expression over strings every time they need to know what `%1` is. The model records each placeholder's token, its syntax and its kind. The syntax values are `qt`, `printf`, `python_brace`, `icu`, `i18next` and `html`, and the kinds are argument, tag, accelerator and numerus. A Qt `&` accelerator is a placeholder of kind accelerator, so a check can treat a lost mnemonic the way it treats a lost `%1`. [Chapter 606](../6-machine-translation/606-the-placeholder-protocol.md) shows the inventory at work.
 
@@ -72,13 +72,13 @@ The `source_hash` field is a SHA-256 digest of source, context and disambiguatio
 
 The model's states are `untranslated`, `needs_review`, `translated`, `approved` and `vanished`. No single format has all five, so each adapter maps its own vocabulary and refuses the mappings it cannot make honestly:
 
-| Canonical state | Qt TS | Gettext PO | XLIFF 2.x |
-|---|---|---|---|
-| untranslated | unfinished | empty, or fuzzy when text exists | `initial` |
-| needs_review | unfinished | `fuzzy` | refused |
-| translated | finished | translated | `translated` |
-| approved | finished | translated | `final` |
-| vanished | vanished | obsolete `#~` | refused |
+| Canonical state | Qt TS      | Gettext PO                       | XLIFF 2.x    |
+| --------------- | ---------- | -------------------------------- | ------------ |
+| untranslated    | unfinished | empty, or fuzzy when text exists | `initial`    |
+| needs_review    | unfinished | `fuzzy`                          | refused      |
+| translated      | finished   | translated                       | `translated` |
+| approved        | finished   | translated                       | `final`      |
+| vanished        | vanished   | obsolete `#~`                    | refused      |
 
 The table shows where approval information dies. Qt and PO cannot distinguish translated from approved, so a catalog that needs a second reviewer's approval has to keep it in canonical JSON. XLIFF 2 has no "needs review" and no "vanished"; the adapter refuses to write them rather than choose a nearby state.
 

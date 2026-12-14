@@ -45,16 +45,16 @@ The root carries two language attributes. `sourcelanguage` names the language of
 
 A `<message>` holds more than the fixture shows. The element ownership table in the vexy-localizzy upgrade documentation lists the children Qt writes, in Qt's own order:
 
-| Element | What it holds |
-|---|---|
-| `<location>` | File and line where `lupdate` found the string; may be absolute or relative |
-| `<source>` | The source text, a literal from code |
-| `<oldsource>` | The previous source, kept when a changed string was matched to an old one |
-| `<comment>` | The disambiguation string, the second argument of `tr()` |
-| `<oldcomment>` | The previous disambiguation |
-| `<extracomment>` | The developer note written as `//:` in code |
-| `<translatorcomment>` | A note the translator adds in Linguist |
-| `<translation>` | The target text, or `<numerusform>` and `<lengthvariant>` children |
+| Element                   | What it holds                                                                     |
+| ------------------------- | --------------------------------------------------------------------------------- |
+| `<location>`              | File and line where `lupdate` found the string; may be absolute or relative       |
+| `<source>`                | The source text, a literal from code                                              |
+| `<oldsource>`             | The previous source, kept when a changed string was matched to an old one         |
+| `<comment>`               | The disambiguation string, the second argument of `tr()`                          |
+| `<oldcomment>`            | The previous disambiguation                                                       |
+| `<extracomment>`          | The developer note written as `//:` in code                                       |
+| `<translatorcomment>`     | A note the translator adds in Linguist                                            |
+| `<translation>`           | The target text, or `<numerusform>` and `<lengthvariant>` children                |
 | `<userdata>`, `<extra-*>` | Metadata for downstream tools; `//~ key value` in code becomes an `extra` element |
 
 Two attributes complete the message: `numerus="yes"` for a plural message, and an optional `id` for messages that use `qtTrId()` and explicit IDs written with `//=` in code.
@@ -75,14 +75,14 @@ A plural message holds one `<numerusform>` per plural form of the target languag
 
 The number of forms also comes from Qt, and here the sources disagree. The format notes of the earlier FontLab tooling state that the forms align with CLDR categories and give French three forms (one, many, other) and Russian four (one, few, many, other). The numerus table in vexy-localizzy (`formats/qt_numerus.py`), which was read from Qt's `numerus.cpp` on the 5.15 branch, gives different counts, and the research synthesis agrees with it for Russian:
 
-| Language | Qt 5.15 numerus forms | CLDR cardinal categories |
-|---|---|---|
-| German | 2 | one, other |
-| French | 2 | one, many, other |
-| Polish | 3 | one, few, many, other |
-| Russian | 3 | one, few, many, other |
-| Japanese | 1 | other |
-| Arabic | 6 | zero, one, two, few, many, other |
+| Language | Qt 5.15 numerus forms | CLDR cardinal categories         |
+| -------- | --------------------- | -------------------------------- |
+| German   | 2                     | one, other                       |
+| French   | 2                     | one, many, other                 |
+| Polish   | 3                     | one, few, many, other            |
+| Russian  | 3                     | one, few, many, other            |
+| Japanese | 1                     | other                            |
+| Arabic   | 6                     | zero, one, two, few, many, other |
 
 The FontLab Polish catalog was checked by a three-form plural gate and compiled fully by `lrelease`, which is consistent with the Qt count. The safe rule is to take the count from Qt, not from CLDR, and to check it for the Qt version you ship: `lupdate -list-languages` lists the supported languages with their expected plural-form counts. A `.ts` file with the wrong number of forms is a file Qt cannot use correctly.
 
@@ -92,12 +92,12 @@ One more trap sits in the source language. English also has plural forms. Withou
 
 The `type` attribute of `<translation>` carries the review state:
 
-| `type` | Meaning | Compiled by `lrelease`? |
-|---|---|---|
-| absent | Finished | Yes |
-| `unfinished` | New, changed or not yet approved | No, by default the source text is shown |
-| `vanished` | The source string no longer exists in code (Qt 5 and later) | No |
-| `obsolete` | The older marking for a string removed from code | No |
+| `type`       | Meaning                                                     | Compiled by `lrelease`?                 |
+| ------------ | ----------------------------------------------------------- | --------------------------------------- |
+| absent       | Finished                                                    | Yes                                     |
+| `unfinished` | New, changed or not yet approved                            | No, by default the source text is shown |
+| `vanished`   | The source string no longer exists in code (Qt 5 and later) | No                                      |
+| `obsolete`   | The older marking for a string removed from code            | No                                      |
 
 `lrelease` emits only finished translations. An unfinished translation falls back to the source at run time, which makes the state field a release control, not a comment. Several `lrelease` options turn this into a gate: `-nounfinished` excludes unfinished text, `-fail-on-unfinished` stops the build, and `-markuntranslated` prefixes untranslated strings in a QA build so that they are easy to spot on screen.
 
@@ -130,8 +130,8 @@ Copying the structure is wrong. Qt expects three forms for Polish, so the Polish
 Check three things whenever a tool prepares a `.ts` file for a new language:
 
 1. The `language` attribute is set, so that tools and `lrelease` know the target.
-2. Every numerus message has exactly the Qt count of forms, and none is empty.
-3. Every `%n`, `%1` and `&` accelerator in the source appears in each form where the language needs it.
+1. Every numerus message has exactly the Qt count of forms, and none is empty.
+1. Every `%n`, `%1` and `&` accelerator in the source appears in each form where the language needs it.
 
 The FontLab catalogs pass the same gates at scale: about ten thousand five hundred active messages per language, all finished, compiled by `lrelease` with no unfinished entries.
 

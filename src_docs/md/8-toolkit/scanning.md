@@ -1,6 +1,7 @@
 ---
 this_file: src_docs/md/8-toolkit/scanning.md
 ---
+
 # Scanning Qt source
 
 `lupdate` is a static analyser. It never runs the code, so it extracts only
@@ -22,20 +23,20 @@ unless `--noui`, `.ui` files.
 
 ## Rules
 
-| Rule | Severity | What it catches |
-|---|---|---|
-| `QT-CTX-001` | critical | A class derived from `QObject`, `QWidget`, `QDialog`, `QMainWindow`, `QFrame` or `QAbstractItemModel` calls `tr()` but lacks `Q_OBJECT` |
-| `QT-TR-002` | critical | `tr()` or `translate()` with a non-literal first argument |
-| `QT-HARD-003` | major | A string literal passed to `setText`, `setWindowTitle`, `setToolTip`, `setPlaceholderText`, `setStatusTip`, `setWhatsThis`, `addItem`, `setTitle` or `setLabel` without `tr()` |
-| `QT-NS-004` | major | `Q_DECLARE_TR_FUNCTIONS` with a qualified name, or inside a named namespace |
-| `QT-STATIC-005` | major | `tr()` in a `static` initializer |
-| `QT-ARG-006` | minor | Chained `.arg(a).arg(b)` |
-| `QT-CONCAT-007` | minor | A `tr()` result joined with `+` |
-| `QT-NOOP-008` | minor | `QT_TR_NOOP` outside any class or struct body |
-| `QT-UI-009` | major | A user-visible `.ui` property (text, title, tool tip, window title, status tip, placeholder, What's This) marked `notr="true"` |
-| `QT-UTF8-010` | info | A source file that is not UTF-8 |
-| `QT-TRUTF8-011` | minor | `trUtf8()`, removed in Qt 6 |
-| `QT-CLANG-012` | major | The clang engine could not build a complete syntax tree for a file |
+| Rule            | Severity | What it catches                                                                                                                                                                |
+| --------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `QT-CTX-001`    | critical | A class derived from `QObject`, `QWidget`, `QDialog`, `QMainWindow`, `QFrame` or `QAbstractItemModel` calls `tr()` but lacks `Q_OBJECT`                                        |
+| `QT-TR-002`     | critical | `tr()` or `translate()` with a non-literal first argument                                                                                                                      |
+| `QT-HARD-003`   | major    | A string literal passed to `setText`, `setWindowTitle`, `setToolTip`, `setPlaceholderText`, `setStatusTip`, `setWhatsThis`, `addItem`, `setTitle` or `setLabel` without `tr()` |
+| `QT-NS-004`     | major    | `Q_DECLARE_TR_FUNCTIONS` with a qualified name, or inside a named namespace                                                                                                    |
+| `QT-STATIC-005` | major    | `tr()` in a `static` initializer                                                                                                                                               |
+| `QT-ARG-006`    | minor    | Chained `.arg(a).arg(b)`                                                                                                                                                       |
+| `QT-CONCAT-007` | minor    | A `tr()` result joined with `+`                                                                                                                                                |
+| `QT-NOOP-008`   | minor    | `QT_TR_NOOP` outside any class or struct body                                                                                                                                  |
+| `QT-UI-009`     | major    | A user-visible `.ui` property (text, title, tool tip, window title, status tip, placeholder, What's This) marked `notr="true"`                                                 |
+| `QT-UTF8-010`   | info     | A source file that is not UTF-8                                                                                                                                                |
+| `QT-TRUTF8-011` | minor    | `trUtf8()`, removed in Qt 6                                                                                                                                                    |
+| `QT-CLANG-012`  | major    | The clang engine could not build a complete syntax tree for a file                                                                                                             |
 
 Why each one breaks translation:
 
@@ -109,13 +110,13 @@ rule id: critical maps to `error`, major to `warning`, minor and info to
 `note`. Code-scanning services read it directly; see
 [continuous localization](ci.md).
 
-| Exit | Meaning |
-|---|---|
-| 0 | No critical finding, coverage at or above `--min-coverage` |
-| 1 | A critical finding, or coverage below the threshold |
-| 2 | Unknown engine or format, a missing source path, no source paths given or configured, a missing `--out` directory, `--min-coverage` with no C++ files to measure, a missing or invalid `--compile-commands` file |
-| 3 | `--engine clang` or `both` without the `clang` extra |
-| 130 | Interrupted with Ctrl+C |
+| Exit | Meaning                                                                                                                                                                                                          |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0    | No critical finding, coverage at or above `--min-coverage`                                                                                                                                                       |
+| 1    | A critical finding, or coverage below the threshold                                                                                                                                                              |
+| 2    | Unknown engine or format, a missing source path, no source paths given or configured, a missing `--out` directory, `--min-coverage` with no C++ files to measure, a missing or invalid `--compile-commands` file |
+| 3    | `--engine clang` or `both` without the `clang` extra                                                                                                                                                             |
+| 130  | Interrupted with Ctrl+C                                                                                                                                                                                          |
 
 The report is written before the exit, so a failing run still leaves its
 SARIF or JSON file behind.

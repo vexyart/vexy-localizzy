@@ -22,13 +22,13 @@ A translation management system, or TMS, holds source strings, memories, glossar
 
 Research/05 compares three systems as they stood in 2025 and 2026. Its prices and model lists change too quickly to reproduce here; the structural differences are more durable:
 
-| Concern | Crowdin | Lokalise | Weblate |
-|---|---|---|---|
-| Format coverage | Over 100 formats, Qt `.ts` native | About 80, the major ones | The Translate Toolkit formats |
-| Quality scoring | Third-party app or external prompt | Built-in MQM-style score on higher plans | External prompt |
-| Repository integration | GitHub Action | Push and pull actions | Webhooks and a git remote |
-| Hosting | Hosted | Hosted | Hosted or self-hosted (GPLv3) |
-| Per-seat fees | No | Yes, on lower tiers | No, when self-hosted |
+| Concern                | Crowdin                            | Lokalise                                 | Weblate                       |
+| ---------------------- | ---------------------------------- | ---------------------------------------- | ----------------------------- |
+| Format coverage        | Over 100 formats, Qt `.ts` native  | About 80, the major ones                 | The Translate Toolkit formats |
+| Quality scoring        | Third-party app or external prompt | Built-in MQM-style score on higher plans | External prompt               |
+| Repository integration | GitHub Action                      | Push and pull actions                    | Webhooks and a git remote     |
+| Hosting                | Hosted                             | Hosted                                   | Hosted or self-hosted (GPLv3) |
+| Per-seat fees          | No                                 | Yes, on lower tiers                      | No, when self-hosted          |
 
 The research synthesis recommends Crowdin for a Qt desktop product because of its native `.ts` support, Lokalise where score-based routing matters, and self-hosted Weblate where data must stay on premises or per-word billing is unwelcome. The toolkit design treats all three as optional: the project runs on git, a command-line tool and a model provider, and a TMS would be a sync target, not the owner of the translations.
 
@@ -54,15 +54,15 @@ The deliverable that turns an evaluation into work is the localization kit. Esse
 
 The founder's update of 29 September 2026 is small enough to scope completely. Suppose it had gone to a vendor instead of being handled in house. The request would have needed to state:
 
-| Item | Content |
-|---|---|
-| Languages | German, Latin American Spanish, French, Polish |
-| Catalog work | 73 messages new since the last approved catalog, already translated by developers, to be reviewed; 63 removed messages to retire, not translate |
-| Polish terminology | A founder's term list applied across the catalog, the Help Panel and the welcome tips |
-| Reference | Core and project memories per language, the language guides, the running build |
-| Deliverables | Corrected `.ts` catalogs, an exact ledger of every change with prior text and reason, updated memories |
-| Acceptance | Validator and `lrelease` pass with every message finished; no retired term left in catalog or help |
-| Owner of source questions | Named in the request |
+| Item                      | Content                                                                                                                                         |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Languages                 | German, Latin American Spanish, French, Polish                                                                                                  |
+| Catalog work              | 73 messages new since the last approved catalog, already translated by developers, to be reviewed; 63 removed messages to retire, not translate |
+| Polish terminology        | A founder's term list applied across the catalog, the Help Panel and the welcome tips                                                           |
+| Reference                 | Core and project memories per language, the language guides, the running build                                                                  |
+| Deliverables              | Corrected `.ts` catalogs, an exact ledger of every change with prior text and reason, updated memories                                          |
+| Acceptance                | Validator and `lrelease` pass with every message finished; no retired term left in catalog or help                                              |
+| Owner of source questions | Named in the request                                                                                                                            |
 
 Three lines in that table are there because of what went wrong elsewhere. The ledger is required because a vendor's corrections are only reusable if the next reviewer can see why they were made. The acceptance line names machine checks, which are necessary, and says nothing about whether the Polish is idiomatic, which is why the independent review described in chapter [704](704-the-qa-gate.md) still happened. And the retired messages are listed so that nobody is paid to translate strings the code no longer contains.
 

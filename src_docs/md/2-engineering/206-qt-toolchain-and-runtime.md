@@ -11,29 +11,29 @@ Marking strings is half of Qt localization. The other half is the chain of tools
 The Qt pipeline has four steps:
 
 1. `lupdate` scans the sources and forms and creates or updates one `.ts` XML catalog per language, keeping existing translations.
-2. Translators edit the `.ts` files, in Qt Linguist or through another tool after conversion.
-3. `lrelease` compiles each `.ts` into a binary `.qm` file with fast lookup.
-4. The program loads the `.qm` files with `QTranslator` and installs them.
+1. Translators edit the `.ts` files, in Qt Linguist or through another tool after conversion.
+1. `lrelease` compiles each `.ts` into a binary `.qm` file with fast lookup.
+1. The program loads the `.qm` files with `QTranslator` and installs them.
 
 `lconvert` sits beside the chain and converts between `.ts`, `.po`, XLIFF and `.qm`, or merges several `.qm` files into one ([308](../3-formats/308-conversion-tools.md)). The research corpus recommends one division of labor: commit the `.ts` files, because they hold human work; treat `.qm` files as build artifacts; run `lupdate` in continuous integration with `-no-obsolete` and `-locations none` or `relative`, so that line numbers do not churn the diff; and run `lrelease` in packaging rather than in every developer build.
 
 A typical application keeps one `.ts` per language for the whole program. Lupdate already groups messages by context inside the file, so there is no need for one file per window. Very large applications with independent libraries or plugins may keep one file per language per module, so that each module ships and updates its own translations.
 
-| `lupdate` option | Effect |
-|---|---|
-| `-no-obsolete` | Drop messages no longer in the source |
-| `-locations none` or `relative` | Keep `<location>` data out of version-control noise |
-| `-I <path>` | Resolve namespaced classes; see [205](205-qt-instrumentation.md) |
-| `-pluralonly` | Write only plural messages, for a source-language plurals catalog |
-| `-warnings-are-errors` | Fail continuous integration on extraction problems |
+| `lupdate` option                | Effect                                                            |
+| ------------------------------- | ----------------------------------------------------------------- |
+| `-no-obsolete`                  | Drop messages no longer in the source                             |
+| `-locations none` or `relative` | Keep `<location>` data out of version-control noise               |
+| `-I <path>`                     | Resolve namespaced classes; see [205](205-qt-instrumentation.md)  |
+| `-pluralonly`                   | Write only plural messages, for a source-language plurals catalog |
+| `-warnings-are-errors`          | Fail continuous integration on extraction problems                |
 
-| `lrelease` option | Effect |
-|---|---|
-| `-nounfinished` | Leave out translations not marked finished |
-| `-fail-on-unfinished` | Fail the build if any are present |
-| `-fail-on-invalid` | Fail on accelerator, whitespace, punctuation or place-marker mismatches |
-| `-removeidentical` | Drop entries whose translation equals the source |
-| `-markuntranslated <prefix>` | Prefix untranslated text, useful in test builds |
+| `lrelease` option            | Effect                                                                  |
+| ---------------------------- | ----------------------------------------------------------------------- |
+| `-nounfinished`              | Leave out translations not marked finished                              |
+| `-fail-on-unfinished`        | Fail the build if any are present                                       |
+| `-fail-on-invalid`           | Fail on accelerator, whitespace, punctuation or place-marker mismatches |
+| `-removeidentical`           | Drop entries whose translation equals the source                        |
+| `-markuntranslated <prefix>` | Prefix untranslated text, useful in test builds                         |
 
 The sources disagree on one point that matters for release gating. The research corpus, following one of its drafts, says that `lrelease` includes only translations marked finished. The help text of `lrelease` 6.11.2 lists `-nounfinished` as "Do not include unfinished translations", which implies the opposite default, and a test run for this chapter confirms it: a two-message catalog with one finished and one unfinished translation compiled with plain `lrelease` reported "1 finished and 1 unfinished", and converting the `.qm` back with `lconvert` showed both translations present. With `-nounfinished`, only the finished one remained. So pass `-nounfinished` or `-fail-on-unfinished` explicitly when the build must not ship unreviewed text. The same help text marks `-idbased` as deprecated and no longer required.
 

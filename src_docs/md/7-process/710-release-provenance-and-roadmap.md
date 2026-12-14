@@ -14,11 +14,11 @@ The FontLab writing guide restates the delivery test for a product that installs
 
 The FontLab review records draw the same line for catalogs. After recording that every catalog compiled with all messages finished, the review README adds that catalog creation or successful compilation alone does not establish completed translation or runtime availability. A release note for a localized build should therefore say three separate things: which messages are finished, which were reviewed and by what kind of review, and which runtime checks were run on which build.
 
-| Claim | Evidence that supports it | Evidence that does not |
-|---|---|---|
-| Every message is translated | The native compiler reports all messages finished | A translation management system at 100 percent |
-| The translation was reviewed | A ledger or sign-off naming the pass and reviewer | A finished state in the catalog |
-| The build shows the translation | A runtime check on the delivered package | A successful compile |
+| Claim                           | Evidence that supports it                         | Evidence that does not                         |
+| ------------------------------- | ------------------------------------------------- | ---------------------------------------------- |
+| Every message is translated     | The native compiler reports all messages finished | A translation management system at 100 percent |
+| The translation was reviewed    | A ledger or sign-off naming the pass and reviewer | A finished state in the catalog                |
+| The build shows the translation | A runtime check on the delivered package          | A successful compile                           |
 
 ## Provenance: what to keep
 
@@ -27,10 +27,10 @@ Provenance is the record of where each translated string came from and why it ch
 The FontLab and vexy-localizzy records keep five kinds of provenance:
 
 1. **Change ledgers.** Every change to a shipped translation is recorded with the previous text, the new text and the reason, keyed by message id. The FontLab writing guide makes this a condition of a finished review.
-2. **Origin sidecars.** Each catalog message has a record of where its current translation came from. When a record is refined, the prior origin is kept under `previous`. When the incoming data had no origin, the record says so explicitly with `previous: null` and `previous_absent: true`; no origin is invented.
-3. **Upgrade reports.** Each upgrade writes a report with the path, SHA-256 hash and message count of the fresh, approved, new and retired catalogs, one outcome per fresh message, the memories used, and two invariants that must hold before anything is written.
-4. **Translation records.** The vexy-localizzy translation cache keys each batch on every field that influenced it, including context, glossary and examples with their provenance, and records the requested model, the model the provider reported, and the request digests.
-5. **Baselines.** The original incoming files and their hashes are kept, so every later state can be compared with the starting point.
+1. **Origin sidecars.** Each catalog message has a record of where its current translation came from. When a record is refined, the prior origin is kept under `previous`. When the incoming data had no origin, the record says so explicitly with `previous: null` and `previous_absent: true`; no origin is invented.
+1. **Upgrade reports.** Each upgrade writes a report with the path, SHA-256 hash and message count of the fresh, approved, new and retired catalogs, one outcome per fresh message, the memories used, and two invariants that must hold before anything is written.
+1. **Translation records.** The vexy-localizzy translation cache keys each batch on every field that influenced it, including context, glossary and examples with their provenance, and records the requested model, the model the provider reported, and the request digests.
+1. **Baselines.** The original incoming files and their hashes are kept, so every later state can be compared with the starting point.
 
 An excerpt of the upgrade report's shape shows what a release audit can check without reading any translation:
 
@@ -54,13 +54,13 @@ Provenance has one subtlety that the FontLab review met in practice. Some decisi
 
 A release audit asks whether the records and the files agree. The verification of the 29 September update, recorded in the project's work log, is a compact example:
 
-| Check | Result |
-|---|---|
-| Validator: active messages per catalog | 10,484, none unfinished, no errors |
-| `lrelease`: finished messages per catalog | 10,484 |
-| Scan of catalog and help for every retired term | Clean |
-| Project test suite | Passes |
-| Independent review of the scripted changes | Three defects found, fixed and verified again |
+| Check                                           | Result                                        |
+| ----------------------------------------------- | --------------------------------------------- |
+| Validator: active messages per catalog          | 10,484, none unfinished, no errors            |
+| `lrelease`: finished messages per catalog       | 10,484                                        |
+| Scan of catalog and help for every retired term | Clean                                         |
+| Project test suite                              | Passes                                        |
+| Independent review of the scripted changes      | Three defects found, fixed and verified again |
 
 The last row is the one the other checks could not produce, and chapter [704](704-the-qa-gate.md) describes what it found. An audit that stops at the first four rows certifies that the files are consistent with each other. It does not certify that they are right.
 
@@ -72,12 +72,12 @@ Esselink and the FontLab guide disagree on one point of reporting. Esselink advi
 
 The original toolkit specification planned four phases:
 
-| Phase | Planned scope |
-|---|---|
-| P0 | Canonical model, TS and `.ui` parsing, a localizability scan, extraction and conversion with round-trip tests |
-| P1 | Translation with context, placeholder protocol and delta processing; deterministic QA; pseudo-localization |
-| P2 | A review tool, estimation and judge layers, a golden-set benchmark, the CI pipeline |
-| P3 | Deferred: assisted source instrumentation, TMS integration, automated model re-benchmarking |
+| Phase | Planned scope                                                                                                 |
+| ----- | ------------------------------------------------------------------------------------------------------------- |
+| P0    | Canonical model, TS and `.ui` parsing, a localizability scan, extraction and conversion with round-trip tests |
+| P1    | Translation with context, placeholder protocol and delta processing; deterministic QA; pseudo-localization    |
+| P2    | A review tool, estimation and judge layers, a golden-set benchmark, the CI pipeline                           |
+| P3    | Deferred: assisted source instrumentation, TMS integration, automated model re-benchmarking                   |
 
 What was built by the end of September 2026 differs from the plan in structure more than in scope. The specification put everything in one package. The work of September 2026 split it into three layers: [abersetz](https://code.twardoch.com/abersetz/) as the translation engine, vexy-localizzy as the localization software (memories, memory-aware translation, the ten-tier TS upgrade, byte-preserving TS edits, deterministic QA and the browser reviewer), and a project layer that knows FontLab's catalogs, languages and memories. The review tool changed shape too. The specification planned to grow it from a prototype single-page application; the shipped reviewer is a packaged browser application with a filesystem store, revision checks and an append-only journal. Its design notes record a browser verification against the design concept at desktop, laptop and phone sizes, and state that this interface acceptance does not imply the rest of the planned pipeline is complete.
 
@@ -88,11 +88,11 @@ The work log is equally direct about what remained open. On 28 September 2026 it
 Research/05 closes with a staged rollout for a team starting from nothing, and its order agrees with the FontLab experience once scope is added. Adapted for a team that owns its catalogs in git:
 
 1. **Extraction and a deterministic gate.** Native extraction, a parser-based check of placeholders, markup and plurals, and the native compiler in CI. These prevent broken builds.
-2. **Identity-aware upgrades and ledgers.** Keep reviewed translations across source changes and record every change with its reason. These keep review effort proportional to change.
-3. **A full review of every entry in each existing language.** Before trusting a residual model, find out what the catalog actually contains. For FontLab the German pass changed about one message in five.
-4. **A review surface with states and reasons.** Drafts that are not approvals, approvals that leave a trace, and conflicts that do not overwrite.
-5. **Machine translation behind memories.** Engines for what no memory covers, with provenance recorded per batch.
-6. **Pseudo-localization, sampled judgment and TMS integration**, when volume justifies them.
+1. **Identity-aware upgrades and ledgers.** Keep reviewed translations across source changes and record every change with its reason. These keep review effort proportional to change.
+1. **A full review of every entry in each existing language.** Before trusting a residual model, find out what the catalog actually contains. For FontLab the German pass changed about one message in five.
+1. **A review surface with states and reasons.** Drafts that are not approvals, approvals that leave a trace, and conflicts that do not overwrite.
+1. **Machine translation behind memories.** Engines for what no memory covers, with provenance recorded per batch.
+1. **Pseudo-localization, sampled judgment and TMS integration**, when volume justifies them.
 
 The research synthesis adds a short list of things not to do, and three of them are worth repeating at the end of a book about process: do not write your own format converter where a maintained one exists, do not gate quality on BLEU, and do not ship machine pretranslations without human review for any language that brings in more than about five percent of revenue. The FontLab practice adds a fourth. Do not call a translation done because a tool says so. Say which review it had, name who gave it, and keep the evidence where the next person will look.
 

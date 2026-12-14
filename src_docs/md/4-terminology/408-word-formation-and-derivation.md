@@ -10,10 +10,10 @@ A glossary entry looks like one word, but in an inflected language it stands for
 
 Once a language has a noun for a concept, the verb and the adjective should come from that noun, not from the English. The Polish decisions of the founder's update of 29 September 2026 made the rule explicit for two loans:
 
-| Noun | Verb | Adjective | Not |
-|---|---|---|---|
-| *kerning* | *kernować* | *kernowy*: *klasa kernowa*, *para kernowa*, *wyjątek kernowy* | *kerningować*, *kerningowy* |
-| *hinting*, *autohinting* | *hintować* | *hintowy* | *hintingować*, *hintingowy* |
+| Noun                     | Verb       | Adjective                                                     | Not                         |
+| ------------------------ | ---------- | ------------------------------------------------------------- | --------------------------- |
+| *kerning*                | *kernować* | *kernowy*: *klasa kernowa*, *para kernowa*, *wyjątek kernowy* | *kerningować*, *kerningowy* |
+| *hinting*, *autohinting* | *hintować* | *hintowy*                                                     | *hintingować*, *hintingowy* |
 
 The English *-ing* is a noun ending, and Polish needs its own endings for the verb and the adjective. Building them on the full English noun, *kerning-owy*, doubles the suffix and produces a word that sounds like a machine assembled it. Building them on the root, *kern-owy*, produces a word a Polish type designer can say. The same logic gave *autohinting* rather than *automatyczny hinting*: the profession says the English loan, so the noun stays, and the derived forms follow the root.
 
@@ -80,11 +80,11 @@ The lessons are practical. Generate the full paradigm of the old term before rep
 A reviewer decides that Polish should say *hintować* and *hintowy*. The procedure:
 
 1. **Record the family** in the core memory note: noun *hinting*, *autohinting*; verb *hintować*; adjective *hintowy*; rejected *hintingować*, *hintingowy*, *automatyczny hinting*.
-2. **List the paradigm** of each rejected form: every case of *hintingowy* in three genders and two numbers, every person and tense of *hintingować* the catalog uses.
-3. **Replace by message**, not by global substitution, so each change is checked in its sentence and logged with its context.
-4. **Run the rule twice** and confirm the second run is empty.
-5. **Scan** the catalog, the help and the welcome tips for any surviving rejected stem.
-6. **Review in context** a sample of the changed strings in the running application, especially labels near their width limit.
+1. **List the paradigm** of each rejected form: every case of *hintingowy* in three genders and two numbers, every person and tense of *hintingować* the catalog uses.
+1. **Replace by message**, not by global substitution, so each change is checked in its sentence and logged with its context.
+1. **Run the rule twice** and confirm the second run is empty.
+1. **Scan** the catalog, the help and the welcome tips for any surviving rejected stem.
+1. **Review in context** a sample of the changed strings in the running application, especially labels near their width limit.
 
 ## Sources
 

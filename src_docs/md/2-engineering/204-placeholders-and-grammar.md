@@ -28,14 +28,14 @@ C gained the same ability in the 1990s. O'Donnell describes the X/Open extension
 
 > "Relying on identical substitution markers (such as three %s on lines 4 and 12) is useless because it is not possible to express the fact that one %s should be moved to a different location in the final string." (Roturier 2015)
 
-| System | Marker | Reorderable? | Notes |
-|---|---|---|---|
-| C `printf` | `%s`, `%d` | No | Positional `%1$s` exists in X/Open and gettext |
-| Python | `%(name)s`, `{name}` | Yes | Named markers carry meaning |
-| Qt | `%1` to `%99`, `%L1`, `%n` | Yes | `%n` is the plural count; `%L1` formats a number for the locale |
-| .NET | `{0}`, `{1:N2}` | Yes | Index plus optional format |
-| ICU MessageFormat | `{name}`, `{count, plural, ...}` | Yes | Selection logic lives inside the message |
-| i18next | `{{name}}` | Yes | Escaped by default |
+| System            | Marker                           | Reorderable? | Notes                                                           |
+| ----------------- | -------------------------------- | ------------ | --------------------------------------------------------------- |
+| C `printf`        | `%s`, `%d`                       | No           | Positional `%1$s` exists in X/Open and gettext                  |
+| Python            | `%(name)s`, `{name}`             | Yes          | Named markers carry meaning                                     |
+| Qt                | `%1` to `%99`, `%L1`, `%n`       | Yes          | `%n` is the plural count; `%L1` formats a number for the locale |
+| .NET              | `{0}`, `{1:N2}`                  | Yes          | Index plus optional format                                      |
+| ICU MessageFormat | `{name}`, `{count, plural, ...}` | Yes          | Selection logic lives inside the message                        |
+| i18next           | `{{name}}`                       | Yes          | Escaped by default                                              |
 
 A placeholder moves grammar out of the code only if the translator knows what it stands for. Dr International asks developers to document every possible value of a variable. The FontLab writing guide gives the reason in one example: "%1 to %2" may be a date range, a copy destination or a numeric span, and each needs a different preposition in German or Polish. Which value fills `%1` is fixed by the code; the translator can move it but cannot swap two values because the target reads better.
 
@@ -46,9 +46,9 @@ Some values should never be placeholders in prose. Dr International quotes a mes
 A placeholder that stands for a noun breaks agreement with everything around it. The FontLab guide's examples are "This is not a valid %1" and "%1 already exists. Replace it?": the adjective *valid* and the pronoun *it* depend on the gender, and sometimes the case, of a noun the message never sees. German, French, Spanish and Polish all inflect for it. There are four honest remedies, in order of preference:
 
 1. **Recast as label and value.** "%1: invalid value" or "Invalid value: %1" keeps the noun out of the sentence's grammar.
-2. **Choose words that do not agree.** A verb phrase often avoids the adjective entirely.
-3. **Ask for one message per case.** If the program knows the kind of object, it can select a complete sentence: ICU's `select` argument exists for this ([107](../1-foundations/107-plurals-gender-and-message-formats.md)).
-4. **Report the source string.** When none of these fits, the defect is in the code, and a guessed gender will be wrong for some values.
+1. **Choose words that do not agree.** A verb phrase often avoids the adjective entirely.
+1. **Ask for one message per case.** If the program knows the kind of object, it can select a complete sentence: ICU's `select` argument exists for this ([107](../1-foundations/107-plurals-gender-and-message-formats.md)).
+1. **Report the source string.** When none of these fits, the defect is in the code, and a guessed gender will be wrong for some values.
 
 Counts are the special case of the same problem. Never add "s" in code, and never choose between two strings with `if (n == 1)`: most languages have more categories than English, and the category boundaries differ. In Qt, pass the count as the third argument of `tr()` and use `%n`; in ICU, use a `plural` argument. [505](../5-interface/505-plurals-in-practice.md) and [506](../5-interface/506-placeholders-and-agreement.md) take both problems through the translator's side.
 

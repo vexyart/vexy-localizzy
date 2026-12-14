@@ -26,14 +26,14 @@ The FontLab writing guide states the rule: check the provider's data terms befor
 
 This book does not summarize any provider's policy. Policies change, and a summary would be out of date before it was read. What does not change is the list of questions a team should be able to answer, in writing, for each endpoint it uses:
 
-| Question | Why it matters |
-|---|---|
-| Is request content retained, and for how long? | retained strings are unreleased product information held by someone else |
-| May it be used to train or improve models? | trained-in strings can resurface outside the company's control |
-| Where is it processed and stored? | jurisdiction and data protection law, which Roturier notes can determine whether and how content is localized |
-| Who can access it, including for abuse monitoring? | a human reader at the provider is a disclosure |
-| Who owns the output? | the translated catalog must be the company's to ship and relicense |
-| Do the answers differ by account type or contract? | the same model may come with different terms through different channels |
+| Question                                           | Why it matters                                                                                                |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Is request content retained, and for how long?     | retained strings are unreleased product information held by someone else                                      |
+| May it be used to train or improve models?         | trained-in strings can resurface outside the company's control                                                |
+| Where is it processed and stored?                  | jurisdiction and data protection law, which Roturier notes can determine whether and how content is localized |
+| Who can access it, including for abuse monitoring? | a human reader at the provider is a disclosure                                                                |
+| Who owns the output?                               | the translated catalog must be the company's to ship and relicense                                            |
+| Do the answers differ by account type or contract? | the same model may come with different terms through different channels                                       |
 
 Record the answers with the date they were checked and the document they came from. A decision that exists only in someone's memory will not survive the next change of provider.
 
@@ -61,13 +61,13 @@ The default is the sidecar report only, so shipped catalogs carry no extra diff.
 
 A worked audit shows what this buys. Suppose a German user reports that a menu item reads oddly, and support asks why the catalog says what it says.
 
-| Question | Where the answer is |
-|---|---|
-| Was this text a kept translation, a memory hit or engine output? | the message's row in the run's provenance report |
-| If memory, which file and unit, and was the match by ID, context or source? | the same row: memory file, unit IDs, match class |
-| If engine, which model produced it and with what glossary terms? | requested and reported model, glossary terms, request digest |
-| Exactly what did the model receive? | the cached request under that digest |
-| Who approved it, when, and with what reason? | the review journal or the project's ledger ([410](../4-terminology/410-ledgers-and-decisions.md)) |
+| Question                                                                    | Where the answer is                                                                               |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Was this text a kept translation, a memory hit or engine output?            | the message's row in the run's provenance report                                                  |
+| If memory, which file and unit, and was the match by ID, context or source? | the same row: memory file, unit IDs, match class                                                  |
+| If engine, which model produced it and with what glossary terms?            | requested and reported model, glossary terms, request digest                                      |
+| Exactly what did the model receive?                                         | the cached request under that digest                                                              |
+| Who approved it, when, and with what reason?                                | the review journal or the project's ledger ([410](../4-terminology/410-ledgers-and-decisions.md)) |
 
 Without those records, the only possible answer is a guess, and a correction made on a guess can reintroduce the error it fixes.
 

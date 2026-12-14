@@ -10,12 +10,12 @@ Every localization guide warns that translations grow. The warning is right, and
 
 The figures have been repeated for a quarter of a century, and they are not the same figure.
 
-| Source | Recommendation |
-|---|---|
-| Esselink (2000) | Add about 30% extra space to each control; German *Bearbeiten* (Edit) and *Wiedergabe* (View) grow by 100% |
-| Dr International (2002) | Leave about 30% extra room, but for strings under 10 characters leave at least 400% |
-| Research corpus (2026) | Most European languages expand 30 to 50% from English; German, Russian and Finnish are at the extreme |
-| FontLab principles (2026) | Plan about a third for sentences and up to double for single words; in dense panels, no growth at all |
+| Source                    | Recommendation                                                                                             |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Esselink (2000)           | Add about 30% extra space to each control; German *Bearbeiten* (Edit) and *Wiedergabe* (View) grow by 100% |
+| Dr International (2002)   | Leave about 30% extra room, but for strings under 10 characters leave at least 400%                        |
+| Research corpus (2026)    | Most European languages expand 30 to 50% from English; German, Russian and Finnish are at the extreme      |
+| FontLab principles (2026) | Plan about a third for sentences and up to double for single words; in dense panels, no growth at all      |
 
 The disagreement is mostly about string length. Short strings grow proportionally more, because a single long word replaces a single short one and there is no sentence to absorb the difference. Dr International's example is the *OK* button: Spanish uses *aceptar*, which the book calls 250 percent bigger, so a 30 percent allowance leaves room for one extra letter. Esselink's menu examples make the same point from the other side: a 30 percent rule and a 100 percent observation sit on the same page of Esselink's book. The FontLab principles state the reconciliation outright: a budget "tells a developer how much room to leave; it never approves a control". Only looking at the translated control does that.
 
@@ -25,12 +25,12 @@ Growth is not universal either. Roturier (2015) notes that French and German ten
 
 The FontLab localization project holds four catalogs of the FontLab interface, each with 10,418 translated singular messages. The Polish one is a machine draft that, according to the Polish guide, awaits a native editorial pass. Counting characters, with mnemonic ampersands removed, gives the ratio of translation length to English length:
 
-| Language | Whole catalog | Strings of 1 to 10 characters: median, 90th percentile | 11 to 20 | 21 to 50 | Over 50 |
-|---|---|---|---|---|---|
-| German | 1.18 | 1.14, 1.90 | 1.20, 1.59 | 1.17, 1.48 | 1.11, 1.35 |
-| Spanish | 1.17 | 1.17, 2.00 | 1.21, 1.64 | 1.15, 1.47 | 1.06, 1.30 |
-| French | 1.26 | 1.17, 1.90 | 1.31, 1.75 | 1.29, 1.58 | 1.17, 1.38 |
-| Polish | 1.14 | 1.14, 1.80 | 1.14, 1.55 | 1.12, 1.42 | 1.07, 1.24 |
+| Language | Whole catalog | Strings of 1 to 10 characters: median, 90th percentile | 11 to 20   | 21 to 50   | Over 50    |
+| -------- | ------------- | ------------------------------------------------------ | ---------- | ---------- | ---------- |
+| German   | 1.18          | 1.14, 1.90                                             | 1.20, 1.59 | 1.17, 1.48 | 1.11, 1.35 |
+| Spanish  | 1.17          | 1.17, 2.00                                             | 1.21, 1.64 | 1.15, 1.47 | 1.06, 1.30 |
+| French   | 1.26          | 1.17, 1.90                                             | 1.31, 1.75 | 1.29, 1.58 | 1.17, 1.38 |
+| Polish   | 1.14          | 1.14, 1.80                                             | 1.14, 1.55 | 1.12, 1.42 | 1.07, 1.24 |
 
 Three readings matter more than the averages.
 
@@ -45,9 +45,9 @@ These are character counts. A character count is not a width, which is the next 
 A string that fits on paper can still fail on screen, for reasons no ratio captures.
 
 1. **Proportional fonts.** *Illegal* and *Wimmelbild* have similar lengths and very different widths. A width limit must be checked in the shipped font at the shipped size.
-2. **Scripts and fallback.** Text drawn in a fallback font has different widths and a different line height (chapter [108](108-scripts-direction-and-fonts.md)). The FontLab runtime-review page lists the symptom: accented capitals such as *Ą*, *Ę*, *Ż*, *É* and *Ä* clipped at the top, which points to line height and font metrics rather than to the translation.
-3. **Inserted values.** Dr International (2002) advises adding a line of room for each variable in a text box, because the length of the inserted text is unknown. Its example, *Welcome to the %s Registration wizard*, needs the whole first line before the variable is filled.
-4. **System settings.** The same book notes that users can scale system fonts and resize dialogs. A layout tested at one scale is tested at one scale.
+1. **Scripts and fallback.** Text drawn in a fallback font has different widths and a different line height (chapter [108](108-scripts-direction-and-fonts.md)). The FontLab runtime-review page lists the symptom: accented capitals such as *Ą*, *Ę*, *Ż*, *É* and *Ä* clipped at the top, which points to line height and font metrics rather than to the translation.
+1. **Inserted values.** Dr International (2002) advises adding a line of room for each variable in a text box, because the length of the inserted text is unknown. Its example, *Welcome to the %s Registration wizard*, needs the whole first line before the variable is filled.
+1. **System settings.** The same book notes that users can scale system fonts and resize dialogs. A layout tested at one scale is tested at one scale.
 
 A translation brief that states a limit must say which unit it uses: bytes, characters, or rendered width in a named font. Chapter [104](104-characters-and-encodings.md) explains why the first two already differ.
 

@@ -1,6 +1,7 @@
 ---
 this_file: src_docs/md/8-toolkit/editorial.md
 ---
+
 # Editorial review
 
 A shipped translation drifts: a term changes, a label is longer than it needs
@@ -136,13 +137,13 @@ and after. The command prints the same counts and the skipped ids by reason.
 
 ## Exit codes
 
-| Exit | Meaning |
-|---|---|
-| 0 | Done |
-| 1 | `review`: a batch failed; rerun to resume |
-| 2 | Missing endpoint or model, a missing file, an unknown severity or family, a malformed or ambiguous candidates file, an existing ledger without `--force`, an output that is an input |
-| 130 | Interrupted with Ctrl+C |
-| 3 | The `llm` extra is missing |
+| Exit | Meaning                                                                                                                                                                              |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 0    | Done                                                                                                                                                                                 |
+| 1    | `review`: a batch failed; rerun to resume                                                                                                                                            |
+| 2    | Missing endpoint or model, a missing file, an unknown severity or family, a malformed or ambiguous candidates file, an existing ledger without `--force`, an output that is an input |
+| 130  | Interrupted with Ctrl+C                                                                                                                                                              |
+| 3    | The `llm` extra is missing                                                                                                                                                           |
 
 Editorial review complements the [QA checks](quality.md) and the
 [reviewer](review.md); it does not replace either. A model that edits its own

@@ -1,6 +1,7 @@
 ---
 this_file: src_docs/md/8-toolkit/project.md
 ---
+
 # Project configuration
 
 The general commands take every path as an argument. A project that runs them
@@ -77,17 +78,17 @@ make `qt extract` merge straight into the approved catalogs the way plain
 
 For `localizzy project upgrade es` with the file above:
 
-| Item | Resolved to |
-|---|---|
-| APPROVED | `i18n/app_es.ts` |
-| FRESH | `i18n/fresh/app_es.ts` (or `--fresh`) |
-| NEW | `i18n/app_es.new.ts` (or `--out`) |
-| RETIRED | `i18n/retired/app_es-<fresh>-<approved>.ts` |
-| Report | `i18n/upgrade/app_es.json` |
-| Direct memories | `i18n/memories/es-ui.tmx` |
+| Item              | Resolved to                                       |
+| ----------------- | ------------------------------------------------- |
+| APPROVED          | `i18n/app_es.ts`                                  |
+| FRESH             | `i18n/fresh/app_es.ts` (or `--fresh`)             |
+| NEW               | `i18n/app_es.new.ts` (or `--out`)                 |
+| RETIRED           | `i18n/retired/app_es-<fresh>-<approved>.ts`       |
+| Report            | `i18n/upgrade/app_es.json`                        |
+| Direct memories   | `i18n/memories/es-ui.tmx`                         |
 | Glossary memories | `i18n/memories/es-core.tmx` plus any `--glossary` |
-| Catalog language | `es_MX` |
-| Memory language | `es-419` |
+| Catalog language  | `es_MX`                                           |
+| Memory language   | `es-419`                                          |
 
 A code absent from `[languages]` uses the code for both tags. A configured
 memory that does not exist is reported on stderr and skipped, except by
@@ -119,8 +120,7 @@ approved catalog, leaving out pairs that the glossary memories already serve.
 
 The engine model comes from `--model`, else the first `fallback_models`
 entry; the rest of that list are the fallbacks. Without either, a command that
-needs the engine stops with `No model: pass --model or list fallback_models
-under [translate]`. `[translate].style_file` is resolved against the directory
+needs the engine stops with `No model: pass --model or list fallback_models under [translate]`. `[translate].style_file` is resolved against the directory
 of `localizzy.toml`.
 
 The general commands (`upgrade`, `translate`, `tm build_ui`) still take

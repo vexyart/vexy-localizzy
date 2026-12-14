@@ -22,14 +22,14 @@ The writing guide's runtime-review page adds the cases where the label is right 
 
 Every source agrees that translations grow. They disagree on how much, and the disagreement is instructive because the figures describe different things.
 
-| Source | Planning figure |
-|---|---|
+| Source                                                     | Planning figure                                                                                                                                  |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Uren, Howard and Perinotti (1993), quoting the Windows SDK | by source length: 200% extra space for 1 to 10 characters, 100% for 11 to 20, 80% for 21 to 30, 60% for 31 to 50, 40% for 51 to 70, 30% above 70 |
-| Esselink (2000) | most European languages longer than English, often by as much as 30% |
-| Dr International (2002) | allow about 30% additional room |
-| Research synthesis (2026) | most European languages 30 to 50%, German, Russian and Finnish at the extreme |
-| FontLab principles (2026) | about a third for sentences, up to double for single words |
-| FontLab language guides | German a tenth to a third; Spanish a fifth to a quarter; French a sixth to a fifth; Polish comparable to German |
+| Esselink (2000)                                            | most European languages longer than English, often by as much as 30%                                                                             |
+| Dr International (2002)                                    | allow about 30% additional room                                                                                                                  |
+| Research synthesis (2026)                                  | most European languages 30 to 50%, German, Russian and Finnish at the extreme                                                                    |
+| FontLab principles (2026)                                  | about a third for sentences, up to double for single words                                                                                       |
+| FontLab language guides                                    | German a tenth to a third; Spanish a fifth to a quarter; French a sixth to a fifth; Polish comparable to German                                  |
 
 The Windows table and the FontLab principles say the same thing in two resolutions: short strings grow proportionally more than long ones, because a single English word can have a much longer equivalent (*Edit*, *Bearbeiten*) while a long sentence averages out. The flat thirty percent of Esselink and Dr International is a figure for sentences. All of these are planning budgets for developers deciding how much room to leave. The principles say it directly: a budget never approves a control, which only a review of the running interface can do.
 
@@ -38,11 +38,11 @@ The strict case is a panel that allows no growth. The FontLab Measurements panel
 **Worked example: measuring preference labels.** In September 2026 the FontLab preference labels were checked by measurement rather than by eye. A script rendered every preference label, choice and the sidebar caption with Qt's own font metrics (`QFontMetricsF` in Qt 5.15.19, offscreen, at the 11-point size the forms declare) and compared each width with a budget inferred from screenshots: 210 logical pixels for a label with an icon, 232 without, 150 for the sidebar caption, with 2 pixels of tolerance. That covered 1,416 cases across four languages.
 
 | Language | Labels changed | Over budget before | Over budget after |
-|---|---|---|---|
-| English | 15 | 15 | 0 |
-| German | 45 | 33 | 0 |
-| French | 57 | 51 | 0 |
-| Spanish | 46 | 24 | 0 |
+| -------- | -------------- | ------------------ | ----------------- |
+| English  | 15             | 15                 | 0                 |
+| German   | 45             | 33                 | 0                 |
+| French   | 57             | 51                 | 0                 |
+| Spanish  | 46             | 24                 | 0                 |
 
 Two things in this table deserve attention. English itself had fifteen labels over budget, so the source needed shortening before the translations could be judged. And French, for which its guide plans the smallest growth of the three, a sixth to a fifth, had the most overruns. The report is careful about its limits: the budgets are screening assumptions, not measured allocations in a running window; the report also recorded 13-point widths as a stress check and notes that larger fonts at unchanged column widths can still clip; and no full visual test of the application was performed. Measurement narrows the review. It does not replace it.
 
@@ -65,13 +65,13 @@ Tools can bring the screen closer to the translator. Roturier (2015) describes i
 The runtime-review page describes a pass that finds most of what the catalog review cannot. In order:
 
 1. Record the application version, platform, interface language, formatting locale, keyboard layout and fallback behavior.
-2. Open every dialog in every state, because dynamic dialogs show more than the catalog. Enter invalid data to trigger long and assembled messages.
-3. Compare each menu command with the title of the dialog it opens, and count menus, options and commands against the English build.
-4. Check tab order, every combo box's full list, and the mnemonics in each menu, including items inserted at run time.
-5. Run each plural message with the language's test numbers ([505](505-plurals-in-practice.md)).
-6. Trace each English leftover to its resource and its fallback decision.
-7. Test on a target-language operating system, so its own words and messages are distinguishable from the application's.
-8. Record each case as passed, failed or not checked. An empty failure list does not prove that review happened.
+1. Open every dialog in every state, because dynamic dialogs show more than the catalog. Enter invalid data to trigger long and assembled messages.
+1. Compare each menu command with the title of the dialog it opens, and count menus, options and commands against the English build.
+1. Check tab order, every combo box's full list, and the mnemonics in each menu, including items inserted at run time.
+1. Run each plural message with the language's test numbers ([505](505-plurals-in-practice.md)).
+1. Trace each English leftover to its resource and its fallback decision.
+1. Test on a target-language operating system, so its own words and messages are distinguishable from the application's.
+1. Record each case as passed, failed or not checked. An empty failure list does not prove that review happened.
 
 Two findings from 29 September 2026 show what such a session would catch in minutes. The Polish draft's menu bar had *P* marked in both *Plik* and *Pomoc*, and *K* in both *Tekst* and *Kontur*; on Windows, pressing Alt+P on that build would show the collision at once. And the German Help Panel described a *Power-Verschiebung* mode that the interface calls *Power-Schub* ([507](507-registers-of-the-interface.md)); a reviewer following the help article in the application would look for the label and not find it. Both were found by script against the catalogs. Neither had yet been seen on screen, and that is the step this chapter asks for: attach each finding to the surface that owns it, fix it there, and repeat the original case in the corrected build before closing it.
 

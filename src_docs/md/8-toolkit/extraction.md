@@ -1,6 +1,7 @@
 ---
 this_file: src_docs/md/8-toolkit/extraction.md
 ---
+
 # Extract translation-memory pairs
 
 `localizzy tm extract INPUT OUTPUT` produces a plain-text TMX from selected bilingual
@@ -149,4 +150,3 @@ The converters exit 1 when any file failed. `oss2tmx` and `norm` need the
 packaged `oss_apps.toml` (or `--registry`) into `--cache`, by default
 `OUTPUT/_src`, and reuses them unless `--refresh` is given. Run `localizzy tm COMMAND --help` for every flag, or see the
 [CLI reference](cli.md).
-

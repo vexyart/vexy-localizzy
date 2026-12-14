@@ -13,9 +13,9 @@ Dr International (2002) states the principle in one sentence: because a world-re
 Everything else in this chapter follows from that design:
 
 1. Store numbers as numbers, dates as instants or calendar values, money as an amount with a currency code, and measurements in one declared unit.
-2. Convert to text only at the moment of display, with a locale-aware formatter.
-3. Parse user input with the same locale's rules, and convert it back to the neutral form at once.
-4. Keep formatted values out of translation catalogs. A message receives a placeholder; the program fills it with a value formatted for the reader's locale.
+1. Convert to text only at the moment of display, with a locale-aware formatter.
+1. Parse user input with the same locale's rules, and convert it back to the neutral form at once.
+1. Keep formatted values out of translation catalogs. A message receives a placeholder; the program fills it with a value formatted for the reader's locale.
 
 The last rule is the one translators notice. Qt marks locale-aware numeric placeholders with an `L`: the research corpus gives `tr("Total: %L1").arg(4321.56)`, which shows `4,321.56` in U.S. English and `4.321,56` in German. The translator writes the words around `%L1` and never the number.
 
@@ -23,15 +23,15 @@ The last rule is the one translators notice. Qt marks locale-aware numeric place
 
 O'Donnell (1994) observed that American software typically hard-codes the comma for thousands and the period for decimals, which fails for most of Europe and South America. Current locale data encodes the differences. The table below was produced by the `Intl.NumberFormat` API in Node.js 26 for the value 1234567.891; other runtimes with other versions of the locale data may differ in detail.
 
-| Locale | Output | Notes |
-|---|---|---|
-| `en-US` | `1,234,567.891` | comma groups, period decimal |
-| `de-DE` | `1.234.567,891` | period groups, comma decimal |
+| Locale  | Output          | Notes                                               |
+| ------- | --------------- | --------------------------------------------------- |
+| `en-US` | `1,234,567.891` | comma groups, period decimal                        |
+| `de-DE` | `1.234.567,891` | period groups, comma decimal                        |
 | `fr-FR` | `1 234 567,891` | groups separated by U+202F, a narrow no-break space |
-| `pl-PL` | `1 234 567,891` | groups separated by U+00A0, a no-break space |
-| `de-CH` | `1'234'567.891` | apostrophe groups, period decimal |
-| `en-IN` | `12,34,567.891` | groups of two after the first three |
-| `ar-EG` | `١٬٢٣٤٬٥٦٧٫٨٩١` | Arabic-Indic digits and separators |
+| `pl-PL` | `1 234 567,891` | groups separated by U+00A0, a no-break space        |
+| `de-CH` | `1'234'567.891` | apostrophe groups, period decimal                   |
+| `en-IN` | `12,34,567.891` | groups of two after the first three                 |
+| `ar-EG` | `١٬٢٣٤٬٥٦٧٫٨٩١` | Arabic-Indic digits and separators                  |
 
 Three lessons sit in that table. The group separator in French and Polish is a no-break space, so a translator who retypes a number with an ordinary space lets it break across lines. Grouping is not always in threes; Baldurs (2025) lists India's pattern, though its example, `1,23,456`, does not correspond to the value 1,234.56 it claims to illustrate, which shows how easily hand-written examples go wrong. And the digits themselves change: O'Donnell notes that many Middle Eastern countries use digits they call Hindi numbers, and that Thailand has its own.
 
@@ -52,12 +52,12 @@ O'Donnell's examples of eras stop at Heisei, which began in 1989; Japan has chan
 
 For display, ask the formatter for a style rather than a pattern. The same date, March 5, 2026, in the `short` and `long` styles of Node.js 26:
 
-| Locale | Short | Long |
-|---|---|---|
-| `en-US` | `3/5/26` | `March 5, 2026` |
-| `de-DE` | `05.03.26` | `5. März 2026` |
-| `fr-FR` | `05/03/2026` | `5 mars 2026` |
-| `pl-PL` | `5.03.2026` | `5 marca 2026` |
+| Locale  | Short        | Long            |
+| ------- | ------------ | --------------- |
+| `en-US` | `3/5/26`     | `March 5, 2026` |
+| `de-DE` | `05.03.26`   | `5. März 2026`  |
+| `fr-FR` | `05/03/2026` | `5 mars 2026`   |
+| `pl-PL` | `5.03.2026`  | `5 marca 2026`  |
 
 The Polish long form puts the month in the genitive, *marca* rather than the dictionary form *marzec*. A program that assembles a date from a translated month name and a number gets this wrong in every language that inflects; a formatter gets it right because the locale data carries both forms.
 
@@ -96,8 +96,8 @@ A German translation reads:
 Walk through what each party did:
 
 1. **The developer** passed four values, each formatted by the locale at run time. The count and size use `%L`, so a German reader sees `1.234` and `12,5`. The date and price are formatted in code by the locale's formatters and passed as text. The currency comes from the licence record, not from the user's locale.
-2. **The translator** moved the placeholders to where German grammar wants them and wrote no digits, no date and no currency sign. A translator who "helpfully" writes `12,5 MB` into the catalog has frozen one value into every export.
-3. **The reviewer** checked the running German build with a Swiss formatting locale and saw Swiss number formatting inside German text, which is correct: chapter [105](105-locales-and-cldr.md) explains why the interface language and the formatting locale are separate settings.
+1. **The translator** moved the placeholders to where German grammar wants them and wrote no digits, no date and no currency sign. A translator who "helpfully" writes `12,5 MB` into the catalog has frozen one value into every export.
+1. **The reviewer** checked the running German build with a Swiss formatting locale and saw Swiss number formatting inside German text, which is correct: chapter [105](105-locales-and-cldr.md) explains why the interface language and the formatting locale are separate settings.
 
 One defect remains, and it belongs to the source, not the translation: *glyphs* needs a plural form for one glyph. Chapter [107](107-plurals-gender-and-message-formats.md) takes up that problem.
 

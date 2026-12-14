@@ -1,6 +1,7 @@
 ---
 this_file: tests/fixtures/legacy_golden/README.md
 ---
+
 # Legacy converter goldens
 
 These files are the outputs of the old converter scripts (`tools/ts2tmx.py`,
@@ -11,6 +12,7 @@ parsed records: header `srclang`, `tuid`, props, segments, languages and the
 output filename set. It does not compare bytes.
 
 No input is product data:
+
 - `inputs/ts`, `inputs/po` and `inputs/oss` are hand-written text files.
 - The Adobe folder and the Apple bundle contain binary resources. These are PMST
   tables, a Pascal-string `.rsrc`, a Mach-O stub, a UTF-16 `.dat` and a binary

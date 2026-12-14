@@ -10,11 +10,11 @@ Once a pipeline knows what to send ([603](603-context-engineering.md)) and what 
 
 The 2026 research corpus is unanimous that a team should not pick one model. It proposes routing by tier:
 
-| Tier | Strings | Kind of model named in the corpus |
-|---|---|---|
-| A, critical | legal, marketing, brand, transcreation | the vendors' flagship models |
-| B, technical | ICU logic, nested placeholders, code in text | reasoning models, or flagship models with extended thinking |
-| C, high volume | simple buttons, drafts | small, fast, inexpensive models |
+| Tier           | Strings                                      | Kind of model named in the corpus                           |
+| -------------- | -------------------------------------------- | ----------------------------------------------------------- |
+| A, critical    | legal, marketing, brand, transcreation       | the vendors' flagship models                                |
+| B, technical   | ICU logic, nested placeholders, code in text | reasoning models, or flagship models with extended thinking |
+| C, high volume | simple buttons, drafts                       | small, fast, inexpensive models                             |
 
 The toolkit design turns that into a routing file: rules evaluated top to bottom, first match wins, with conditions such as "has a plural and at least two placeholders" or "context name matches `About*`", and a default rule that sends everything else to the cheapest tier. The corpus's model names and context-window figures are a snapshot of 2025 and 2026 and will date quickly; the corpus says so itself.
 
@@ -56,12 +56,12 @@ A low temperature reduces variation. It does not make a hosted model determinist
 
 The research corpus gives these figures for 2025 and 2026. It flags the per-character prices as projections from a document whose citations could not be resolved, so treat the whole table as directional.
 
-| Item | Figure reported in the research corpus |
-|---|---|
-| Neural MT services | about 10 to 25 US dollars per million characters, depending on provider |
-| Raw language-model pretranslation of documentation | about 0.26 to 0.57 US dollars per 1,000 words, more for mobile XML with code metadata |
-| Language-model judging, run only on strings that pass deterministic checks | about 5 to 15 percent of translation spend |
-| Trend from 2024 to 2026 | roughly a fivefold cost reduction per unit of quality |
+| Item                                                                       | Figure reported in the research corpus                                                |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Neural MT services                                                         | about 10 to 25 US dollars per million characters, depending on provider               |
+| Raw language-model pretranslation of documentation                         | about 0.26 to 0.57 US dollars per 1,000 words, more for mobile XML with code metadata |
+| Language-model judging, run only on strings that pass deterministic checks | about 5 to 15 percent of translation spend                                            |
+| Trend from 2024 to 2026                                                    | roughly a fivefold cost reduction per unit of quality                                 |
 
 Two conclusions follow, and they are this book's reasoning rather than figures from the sources. If the per-word prices are even roughly right, the engine is unlikely to be the largest cost of a machine-assisted localization; the human review of its output is. And the measures that cut engine spend, memory-first filling, per-batch glossaries and exact caching, also cut review, because every string that was not regenerated is a string nobody has to reread. Roturier (2015) made the volume argument for statistical systems: at low volumes, the effort of deploying machine translation did not justify the loss in quality. With hosted models the deployment effort is small, but the review effort per string is not, and that is the cost a team should plan around.
 

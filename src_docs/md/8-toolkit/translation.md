@@ -1,6 +1,7 @@
 ---
 this_file: src_docs/md/8-toolkit/translation.md
 ---
+
 # Translation batches and cache
 
 Install `vexy-localizzy[translation]` for the published [abersetz](https://code.twardoch.com/abersetz/) 1.0.28 engine
@@ -122,8 +123,7 @@ completed slots and stay untranslated. Generated complete messages stay
 
 Pass `reviewed=` to reuse approved targets only when source/context and native
 shape match and current QA passes. Inconsistent target/variant aliases are
-rejected. For intentional unchanged labels, supply `invariants={key:
-InvariantApproval(source_hash=..., reason=...)}` using `compute_source_hash(unit)`.
+rejected. For intentional unchanged labels, supply `invariants={key: InvariantApproval(source_hash=..., reason=...)}` using `compute_source_hash(unit)`.
 Unchanged generated text otherwise receives a review finding.
 
 `ready` requires all eligible messages to have acceptable candidates or explicit

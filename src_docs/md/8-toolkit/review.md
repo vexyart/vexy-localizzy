@@ -1,6 +1,7 @@
 ---
 this_file: src_docs/md/8-toolkit/review.md
 ---
+
 # Browser catalog review
 
 Install `vexy-localizzy[review]` for the loopback server and filesystem store.
@@ -129,8 +130,7 @@ ts.dump(saved.catalog, output_ts)
 Supply the native plural keys for each configured catalog. `targets` must contain
 every slot for the edited message: `scalar`, `variant:0`, or native plural keys
 such as `0`, `1` and `2:0` for a plural length variant. Edits cannot change source
-text, metadata or the native target shape. Configure `policies={catalog_id:
-TextPolicy(...)}` when a catalog uses a different placeholder syntax.
+text, metadata or the native target shape. Configure `policies={catalog_id: TextPolicy(...)}` when a catalog uses a different placeholder syntax.
 
 Drafts remain `needs_review`; approval sets `approved`. Both actions reject
 structural QA failures. Approval of unchanged text additionally requires a

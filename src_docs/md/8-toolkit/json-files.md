@@ -1,6 +1,7 @@
 ---
 this_file: src_docs/md/8-toolkit/json-files.md
 ---
+
 # Translating JSON text files
 
 Help panels, tips and similar files are not catalogs: they are flat JSON
@@ -75,11 +76,11 @@ item of a failed batch gets requests of its own, in three steps:
 
 1. **Whole.** The item alone, in one request. Its batch neighbours usually
    pass here. An item that already went alone and was rejected skips this step.
-2. **Paragraphs.** The text is split at blank lines and each paragraph goes
+1. **Paragraphs.** The text is split at blank lines and each paragraph goes
    in its own request. A `<pre>…</pre>` block is not sent: it stays as it is,
    untranslated. Blank lines and indentation are kept. In titles mode the
    title is one more piece.
-3. **Masked.** A paragraph that still fails is sent with its markup replaced
+1. **Masked.** A paragraph that still fails is sent with its markup replaced
    by numbered tokens: every HTML tag and comment, inline code span and
    Markdown link target becomes `[[1]]`, `[[2]]` and so on, and the
    instructions say that each token must appear exactly once. The markup is
@@ -113,13 +114,13 @@ existing output without a sidecar entry is kept as `adopted`; new ones are
 `machine`. In titles mode an output without a sidecar can only be paired with
 the English file by position, which is refused when their lengths differ.
 
-| Exit | Meaning |
-|---|---|
-| 0 | Every item translated; output and sidecar written |
-| 1 | Not complete; finished items are in the partial file |
-| 2 | Missing endpoint or model, a missing or malformed file, a bad language tag or status |
-| 3 | The `translation` extra is missing |
-| 130 | Interrupted with Ctrl+C; the partial file keeps the finished batches |
+| Exit | Meaning                                                                              |
+| ---- | ------------------------------------------------------------------------------------ |
+| 0    | Every item translated; output and sidecar written                                    |
+| 1    | Not complete; finished items are in the partial file                                 |
+| 2    | Missing endpoint or model, a missing or malformed file, a bad language tag or status |
+| 3    | The `translation` extra is missing                                                   |
+| 130  | Interrupted with Ctrl+C; the partial file keeps the finished batches                 |
 
 The same files can then go through [editorial review](editorial.md) with
 `--source-json`, and a flat [vocabulary](vocabulary.md) export becomes a

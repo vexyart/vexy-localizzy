@@ -18,19 +18,19 @@ Roturier (2015) lists why developers often fail to supply it. They expect the tr
 
 The research corpus aggregates the fields that repay the effort. The toolkit design maps them onto a catalog. The table below combines both, with the Qt field that usually carries each one.
 
-| Field | What it resolves | Where it comes from in a Qt project |
-|---|---|---|
-| Source string and target locale | the task itself | `<source>`, the catalog's `language` |
-| Context or key | module and intent | `<context><name>`, usually the class name |
-| Disambiguation and developer comment | verb or noun, what a placeholder holds | `tr()` disambiguation, `//:` comments, `<comment>`, `<extracomment>` |
-| UI element type | button, menu item, tooltip, title | inferred from context and comment, or declared |
-| Length budget | overflow | a declared maximum or length variants |
-| Placeholder and markup inventory | what must survive unchanged | parsed from the source (see [606](606-the-placeholder-protocol.md)) |
-| Sibling strings | register and terminology within one screen | other messages in the same context |
-| Glossary hits | approved renderings of product terms | the core memory (see [605](605-glossary-enforcement.md)) |
-| Style guidance | register, headline compression, typography | the language's style sheet |
-| Memory examples | how similar strings were translated before | project memory, retrieved examples with provenance |
-| Screenshot | layout, neighbours, visible space | captured from the running build |
+| Field                                | What it resolves                           | Where it comes from in a Qt project                                  |
+| ------------------------------------ | ------------------------------------------ | -------------------------------------------------------------------- |
+| Source string and target locale      | the task itself                            | `<source>`, the catalog's `language`                                 |
+| Context or key                       | module and intent                          | `<context><name>`, usually the class name                            |
+| Disambiguation and developer comment | verb or noun, what a placeholder holds     | `tr()` disambiguation, `//:` comments, `<comment>`, `<extracomment>` |
+| UI element type                      | button, menu item, tooltip, title          | inferred from context and comment, or declared                       |
+| Length budget                        | overflow                                   | a declared maximum or length variants                                |
+| Placeholder and markup inventory     | what must survive unchanged                | parsed from the source (see [606](606-the-placeholder-protocol.md))  |
+| Sibling strings                      | register and terminology within one screen | other messages in the same context                                   |
+| Glossary hits                        | approved renderings of product terms       | the core memory (see [605](605-glossary-enforcement.md))             |
+| Style guidance                       | register, headline compression, typography | the language's style sheet                                           |
+| Memory examples                      | how similar strings were translated before | project memory, retrieved examples with provenance                   |
+| Screenshot                           | layout, neighbours, visible space          | captured from the running build                                      |
 
 The research corpus reports that hierarchical keys such as `export_dialog.format_selector.label`, compared with flat keys such as `label_03`, are the change with the highest return for AI translation quality without touching the model or the prompt. Qt projects rarely have such keys. Their equivalent is a meaningful context name plus a disambiguation string and a comment, which is why [205](../2-engineering/205-qt-instrumentation.md) spends so long on `tr()` comments. A comment written for a human translator is read by the model too.
 

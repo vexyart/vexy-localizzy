@@ -10,12 +10,12 @@ Chapter [107](../1-foundations/107-plurals-gender-and-message-formats.md) explai
 
 CLDR defines up to six plural categories (`zero`, `one`, `two`, `few`, `many`, `other`), and only `other` is mandatory. The category names are selectors defined per language, not numeric ranges: French `one` covers 0 and 1, Polish `few` covers 22 but not 12. Qt numerus messages instead carry a fixed list of forms per language, chosen by Qt's own plural rules from the integer passed as `n`. The two systems agree for most languages and most numbers. They disagree exactly where translators are least likely to look.
 
-| Language | CLDR categories | Qt forms | Numbers to test |
-|---|---|---|---|
-| German | one, other | 2 | 0, 1, 2, 21 |
-| Spanish | one, many, other | 2 | 0, 1, 2, 21 |
-| French | one, many, other | 2 | 0, 1, 1.5, 2, 21 |
-| Polish | one, few, many, other | 3 | 0, 1, 2, 5, 12, 22, 25, 102 |
+| Language | CLDR categories       | Qt forms | Numbers to test             |
+| -------- | --------------------- | -------- | --------------------------- |
+| German   | one, other            | 2        | 0, 1, 2, 21                 |
+| Spanish  | one, many, other      | 2        | 0, 1, 2, 21                 |
+| French   | one, many, other      | 2        | 0, 1, 1.5, 2, 21            |
+| Polish   | one, few, many, other | 3        | 0, 1, 2, 5, 12, 22, 25, 102 |
 
 The Polish row is the instructive one. Qt's three Polish forms are: exactly one; numbers ending in 2, 3 or 4 except 12, 13 and 14; everything else. CLDR adds a fourth category, `other`, for fractions, which take the genitive singular: *1,5 pliku* (1.5 files), not *1,5 plików*. Qt has no form for it because `%n` is an integer. The FontLab research synthesis records that sources cite Polish as having three forms or four, and traces the disagreement to whether the fraction category is counted. Both counts are right about different systems.
 
@@ -67,9 +67,9 @@ Zero and fractions each need a decision of their own. An explicit zero message (
 The FontLab review settled on a fixed list of test values per language, shown in the table above, and on four rules for reading numerus messages.
 
 1. Every form contains `%n` if the source does. The FontLab quality specification lists this among the automated checks, and vexy-localizzy's default Qt policy checks exact `%n` and `%Ln` multiplicity in every form.
-2. The number of forms matches the target language, and no form is empty. A Polish message with two forms is incomplete however good the wording.
-3. No `one` form prints a literal *1* in a language where `one` covers other values. French `one` includes 0 in CLDR; the interface-strings page asks reviewers to reject such a branch.
-4. The whole sentence agrees for each test value: noun, adjective, verb and participle. Read the rendered message for 0, 1, 2, 5, 12, 22 and 25 rather than the forms in isolation.
+1. The number of forms matches the target language, and no form is empty. A Polish message with two forms is incomplete however good the wording.
+1. No `one` form prints a literal *1* in a language where `one` covers other values. French `one` includes 0 in CLDR; the interface-strings page asks reviewers to reject such a branch.
+1. The whole sentence agrees for each test value: noun, adjective, verb and participle. Read the rendered message for 0, 1, 2, 5, 12, 22 and 25 rather than the forms in isolation.
 
 The first two rules are structural and belong to a script. vexy-localizzy's catalog check visits every native plural form of every active message and fails on missing or extra forms and empty targets. Its browser reviewer asks for the plural positions of each catalog and shows every form for editing. The last two rules need a reader who knows the language. The final check belongs to the native compiler: after `lrelease` has built the binary catalog, a build of the application run with the test values shows which form each number selects.
 

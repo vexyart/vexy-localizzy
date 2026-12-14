@@ -14,12 +14,12 @@ Jiménez-Crespo uses Hall's image of culture as an iceberg to explain why adapta
 
 For software, the scholar Tercedor, as Jiménez-Crespo reports, identified the levels open to adaptation:
 
-| Level | Examples in an application |
-|---|---|
+| Level                  | Examples in an application                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------ |
 | Linguistic and textual | How the user is addressed, register, references to songs or books, the structure of a legal text |
-| Visual and iconic | Icons, photographs, colors, pictograms |
-| Technical | Keyboard layouts, scripts, measurement, paper sizes: the content of locale data |
-| Cognitive | Navigation, metaphors, mental models, interaction |
+| Visual and iconic      | Icons, photographs, colors, pictograms                                                           |
+| Technical              | Keyboard layouts, scripts, measurement, paper sizes: the content of locale data                  |
+| Cognitive              | Navigation, metaphors, mental models, interaction                                                |
 
 The icon row has the best-known failures. Jiménez-Crespo cites the *My Briefcase* icon of early Windows, whose purpose users did not understand, and the house icon for a browser's *Home* command, which Spanish localizes as *Página principal* (start page) and French as *Accueil* (welcome). An icon is a word nobody can translate.
 
@@ -51,34 +51,34 @@ The practical rule is organizational. Legal adaptation is decided by someone acc
 
 Localization has always been priced by units of work, and Esselink's (2000) description of a quotation is still the best map of where the money goes:
 
-| Item | How it was charged in 2000 | Note |
-|---|---|---|
-| Software translation | per source word | usually 20 to 30% above the documentation rate, sometimes double when resizing and linguistic testing are included |
-| Help and documentation translation | per source word | reduced by translation memory matches |
-| Terminology research | per hour or per term | |
-| Engineering | per dialog box or per hour | resizing, hot keys, compiling |
-| Testing | per hour or per help topic | |
-| Desktop publishing and graphics | per page, per screen or per hour | |
-| Project management | 10 to 15% of the total | plus 2 to 5% for communication at some vendors |
+| Item                               | How it was charged in 2000       | Note                                                                                                               |
+| ---------------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Software translation               | per source word                  | usually 20 to 30% above the documentation rate, sometimes double when resizing and linguistic testing are included |
+| Help and documentation translation | per source word                  | reduced by translation memory matches                                                                              |
+| Terminology research               | per hour or per term             |                                                                                                                    |
+| Engineering                        | per dialog box or per hour       | resizing, hot keys, compiling                                                                                      |
+| Testing                            | per hour or per help topic       |                                                                                                                    |
+| Desktop publishing and graphics    | per page, per screen or per hour |                                                                                                                    |
+| Project management                 | 10 to 15% of the total           | plus 2 to 5% for communication at some vendors                                                                     |
 
 Two of Esselink's notes still matter. Volumes should be analysed against existing memories as new, changed and unchanged words, because reuse drives the price. And localization usually counts source words, while in some countries translators charged per target line of about 55 characters, so quotations from different traditions do not compare directly.
 
 The largest cost is set before any of these lines: how well the product was internationalized. Uren, Howard and Perinotti (1993) described retrofitting as repeating every step for every language. Dr International (2002) argued that delaying international work is expensive. Baldurs (2025) puts numbers on the difference and attributes them to LISA research:
 
-| When internationalization happens | Cost, as a share of the original development budget |
-|---|---|
-| During initial development | about 15 to 25% |
-| Retrofitted into an existing application | 50 to 100% |
+| When internationalization happens        | Cost, as a share of the original development budget |
+| ---------------------------------------- | --------------------------------------------------- |
+| During initial development               | about 15 to 25%                                     |
+| Retrofitted into an existing application | 50 to 100%                                          |
 
 The book gives no citation for the figures, so treat them as an order of magnitude, but the direction agrees with the older books.
 
 The 2026 research corpus describes a different cost structure. Machine drafts cost little per word, so the budget moves to context preparation, automated checks and the human review of the strings that need judgment. Its recommendations include three thresholds:
 
-| Signal | Threshold | Action |
-|---|---|---|
-| Model spend as a share of localization spend | above about 30% | re-architect the pipeline |
-| Human approval rate of a model's drafts for one language | below about 70% | rotate the model out |
-| A language's share of revenue | above 5% | never ship machine pre-translations without human review |
+| Signal                                                   | Threshold       | Action                                                   |
+| -------------------------------------------------------- | --------------- | -------------------------------------------------------- |
+| Model spend as a share of localization spend             | above about 30% | re-architect the pipeline                                |
+| Human approval rate of a model's drafts for one language | below about 70% | rotate the model out                                     |
+| A language's share of revenue                            | above 5%        | never ship machine pre-translations without human review |
 
 Its subscription prices for translation management systems are dated to 2025 and 2026 and marked "verify current"; any figure of that kind will be stale by the time you read it. vexy-localizzy's own design reflects the same economics: it fills a catalog from kept translations and memories before it asks a model, so that only new text reaches the engine (Part [6](../6-machine-translation/604-memory-first-pipelines.md)).
 
@@ -87,8 +87,8 @@ Its subscription prices for translation management systems are dated to 2025 and
 A team plans a Polish release of a font editor whose content, as recorded for the FontLab Polish draft in the writing styleguide, comprises an interface catalog of 10,474 messages, 115 Help Panel articles and 51 welcome tips. For each item the team decides one of three things, using the levels of localization from chapter [102](102-what-localization-is.md).
 
 1. **Translate.** The interface catalog and the Help Panel. The cost drivers are terminology and review, not typing: the Polish guide lists dozens of term decisions, from *matryca* for a master to *firet* for the em, many of them checked against published Polish usage and some still waiting for attestation.
-2. **Adapt.** Screenshots in the help, rebuilt from the Polish build; the tips that refer to examples, whose sample text should show Polish diacritics; and any store page, where Roturier's warning about English screenshots applies. Feature names follow the principles page: translated where Polish has an established equivalent (*Smart* as *sprytny*), kept where it does not (Genius, Fusion).
-3. **Leave.** OpenType feature tags, glyph names, file names, Python identifiers and every other literal the interface-strings guide protects, plus the legal texts unless counsel supplies a Polish version.
+1. **Adapt.** Screenshots in the help, rebuilt from the Polish build; the tips that refer to examples, whose sample text should show Polish diacritics; and any store page, where Roturier's warning about English screenshots applies. Feature names follow the principles page: translated where Polish has an established equivalent (*Smart* as *sprytny*), kept where it does not (Genius, Fusion).
+1. **Leave.** OpenType feature tags, glyph names, file names, Python identifiers and every other literal the interface-strings guide protects, plus the legal texts unless counsel supplies a Polish version.
 
 Then add up the work, not the words: the review hours for terminology, the engineering to rebuild screenshots, and the runtime review of every dialog. The sum is the cost of a Polish edition users will trust. Parts [4](../4-terminology/401-what-this-part-knows.md) and [7](../7-process/708-vendors-tms-and-projects.md) take the terminology and the project management further.
 
